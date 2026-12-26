@@ -58,6 +58,22 @@ function typeLabel(row){
 }
 function picture(row){const btn=el('button',null,'thumb'),img=el('img');img.alt=row.treeTitle||row.name;img.loading='lazy';img.onerror=()=>{btn.hidden=true};btn.append(img);img.src=row.treeImg;btn.onclick=()=>{$('large').src=img.src;$('large').alt=img.alt;$('caption').textContent=img.alt;$('photo').showModal()};return btn}
 function score(row){if(!editing)return badge(row.rating);const node=el('select');node.setAttribute('aria-label','Оценка');for(let n=5;n>=1;n--)node.append(el('option',n));node.value=row.rating;node.onchange=()=>{row.rating=node.value;save(reviewKey,reviews)};return node}
+const teaName=value=>String(value??'').trim().toLowerCase().replace(/\s+/g,' ');
+const receiptRows=new Map();
+const receiptPrefix='sostoyanie-2026-12-26-';
+let highlighted=null;
+function showReceiptRow(target){
+ tab(false);detail(true);
+ if(highlighted)highlighted.style.removeProperty('background-color');
+ highlighted=target;target.style.backgroundColor='var(--deep)';
+ target.focus({preventScroll:true});target.scrollIntoView({block:'center',inline:'nearest'});
+}
+function priceCell(row){
+ const cell=td(field(row,'pricePerGram','nowrap'),field(row,'pricePack','nowrap'));
+ const target=receiptRows.get(teaName(row.name));
+ if(!editing&&target){const link=el('a','Из чека «Состояние»');link.href='#'+target.id;cell.append(link)}
+ return cell;
+}
 function render(){const q=$('search').value.trim().toLowerCase(),rating=$('rating').value,body=$('reviews');body.replaceChildren();$('reviewsTab').textContent=`Оценки чаёв (${reviews.length})`;
  const rows=editing?reviews:reviews.filter(row=>{
   const matchBuy=String(row.mustBuy??'').trim().toLowerCase().replace(/\s+/g,' ')==='надо брать';
@@ -66,7 +82,7 @@ function render(){const q=$('search').value.trim().toLowerCase(),rating=$('ratin
  }).sort(compare);
  for(const row of rows){
  const tr=el('tr'),tea=el('div',null,'tea'),title=el('div');if(row.treeImg)tea.append(picture(row));title.append(field(row,'name','tea-name'));const type=typeLabel(row);if(type)title.append(type);title.append(field(row,'sub'));tea.append(title);
- tr.append(td(field(row,'date','nowrap')),td(tea),td(field(row,'pricePerGram','nowrap'),field(row,'pricePack','nowrap')),td(field(row,'place')),td(field(row,'brewing')),td(field(row,'taste')),td(field(row,'state')),td(score(row)),td(field(row,'mustBuy','badge buy')));
+ tr.append(td(field(row,'date','nowrap')),td(tea),priceCell(row),td(field(row,'place')),td(field(row,'brewing')),td(field(row,'taste')),td(field(row,'state')),td(score(row)),td(field(row,'mustBuy','badge buy')));
  if(editing){const del=el('button','Удалить');del.onclick=()=>{if(confirm(`Удалить «${row.name}» из локальной таблицы?`)){reviews.splice(reviews.indexOf(row),1);save(reviewKey,reviews);render()}};tr.append(td(del))}body.append(tr)}
  if(!body.rows.length){const tr=el('tr'),cell=td(reviews.length?'Нет отзывов по этим фильтрам':'Записей пока нет');cell.colSpan=editing?10:9;tr.append(cell);body.append(tr)}}
 function edit(on){editing=on;$('editbar').hidden=$('actions').hidden=!on;for(const control of [$('search'),$('rating'),buyFilter,sortOrder])control.disabled=on;$('edit').textContent=on?'Готово':'Редактировать';$('edit').setAttribute('aria-pressed',String(on));for(const node of labels){if(on)node.contentEditable='plaintext-only';else node.removeAttribute('contenteditable')}render()}
@@ -76,9 +92,17 @@ $('reset').onclick=()=>{if(!confirm('Сбросить локальные пра�
 const fmt=n=>n.toLocaleString('ru-RU');
 $('openReceipt').append(el('strong',receipt.shop),el('span',`${receipt.date} · ${receipt.items.length} позиций · ${fmt(receipt.total)} ₽`),el('span','Открыть чек →'));
 $('receiptTitle').textContent=`${receipt.shop} · ${receipt.date}`;let sum=0;
-for(const [name,weight,price] of receipt.items){const tr=el('tr');tr.append(td(name),td(`${weight} г`),td(`${fmt(price)} ₽`),td(`${fmt(price/weight)} ₽/г`));$('items').append(tr);sum+=price}
+for(const [i,[name,weight,price]] of receipt.items.entries()){
+ const tr=el('tr');tr.id=receiptPrefix+(i+1);tr.tabIndex=-1;
+ tr.append(td(name),td(`${weight} г`),td(`${fmt(price)} ₽`),td(`${fmt(price/weight)} ₽/г`));$('items').append(tr);sum+=price;
+ receiptRows.set(teaName(name),tr);
+}
 $('total').textContent=`Итого по чеку: ${fmt(receipt.total)} ₽ · Сумма строк: ${fmt(sum)} ₽`;
 function detail(on){$('openReceipt').hidden=on;$('detail').hidden=!on;(on?$('back'):$('openReceipt')).focus()}
 $('openReceipt').onclick=()=>detail(true);$('back').onclick=()=>detail(false);
 function tab(on){if(!on&&editing)edit(false);$('reviewsPanel').hidden=$('filters').hidden=!on;$('receiptsPanel').hidden=on;$('reviewsTab').setAttribute('aria-pressed',String(on));$('receiptsTab').setAttribute('aria-pressed',String(!on))}
-$('reviewsTab').onclick=()=>tab(true);$('receiptsTab').onclick=()=>tab(false);render();
+$('reviewsTab').onclick=()=>tab(true);$('receiptsTab').onclick=()=>tab(false);
+function followReceiptHash(){const id=location.hash.slice(1);if(id.startsWith(receiptPrefix)){const target=$(id);if(target?.parentElement===$('items'))showReceiptRow(target)}}
+$('reviews').addEventListener('click',event=>{const link=event.target.closest('a');if(link&&link.hash===location.hash&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){event.preventDefault();followReceiptHash()}});
+window.addEventListener('hashchange',followReceiptHash);
+render();followReceiptHash();
