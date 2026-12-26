@@ -7,12 +7,16 @@
 <link rel="stylesheet" href="./site.css">
 <style>
 .catalog-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:12px}
-.catalog-grid li{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:start;gap:12px;padding:12px;scroll-margin-top:12px}
+.catalog-grid li{display:grid;grid-template-columns:88px minmax(0,1fr);align-content:start;align-items:start;gap:12px;padding:12px;scroll-margin-top:12px}
 .catalog-grid h2{margin:0 0 6px;font-size:1.04rem;overflow-wrap:anywhere}
 .catalog-grid p{margin:0;font-size:.85rem}
 .catalog-grid img{display:block;width:88px;height:72px;object-fit:cover;border-radius:8px}
 .catalog-search{width:min(100%,28rem);min-height:44px;box-sizing:border-box;font:inherit}
 .catalog-back{display:inline-flex;align-items:center;min-height:44px}
+.catalog-history{grid-column:1/-1}
+.catalog-history summary{cursor:pointer;min-height:44px;line-height:1.3;padding:11px 0;box-sizing:border-box}
+.catalog-history p{font-size:.96rem;line-height:1.5}
+.catalog-history a{display:inline-flex;align-items:center;min-height:44px}
 </style>
 </head>
 <body><main>
@@ -46,18 +50,32 @@ async function read(path, key) {
   if (data.version !== 1 || !Array.isArray(data[key])) throw new Error(key);
   return data[key];
 }
-function imageURL(value) {
+function httpsURL(value) {
   try { const url = new URL(value); return url.protocol === 'https:' ? url.href : ''; }
   catch { return ''; }
 }
+function historyBlock(history) {
+  const details = make('details');
+  details.className = 'catalog-history';
+  details.append(make('summary', 'История и происхождение'), make('p', history.text));
+  const source = httpsURL(history.source);
+  if (source) {
+    const link = make('a', 'Источник: ' + new URL(source).hostname.replace(/^www\./, ''));
+    link.href = source;
+    details.append(link);
+  }
+  return details;
+}
 async function init() {
-  const [receipts, reviews] = await Promise.all([
+  const [receipts, reviews, histories] = await Promise.all([
     read('./data/purchases.json', 'purchases'),
-    read('./data/reviews.json', 'reviews').catch(() => [])
+    read('./data/reviews.json', 'reviews').catch(() => []),
+    read('./data/tea-histories.json', 'histories').catch(() => null)
   ]);
+  const notes = new Map((histories || []).map(h => [`${h.purchaseId}-${h.itemId}`, h]));
   const photos = new Map();
   for (const review of reviews) {
-    const url = imageURL(review.treeImg);
+    const url = httpsURL(review.treeImg);
     if (url && review.purchaseId && review.itemId) photos.set(`${review.purchaseId}-${review.itemId}`, {url, alt:review.treeTitle});
   }
   const teas = receipts.flatMap(receipt => receipt.items.map(item => ({id:`${receipt.id}-${item.id}`, name:item.name, shop:receipt.shop})));
@@ -91,9 +109,12 @@ async function init() {
       const info = make('div');
       info.append(make('h2', tea.name), make('p', tea.shop), caption);
       card.append(img, info);
+      const history = notes.get(tea.id);
+      if (history?.text) card.append(historyBlock(history));
       results.append(card);
     }
-    status.textContent = matches.length ? `Показано: ${matches.length} из ${teas.length}` : `Поиск ничего не нашёл. Всего позиций: ${teas.length}.`;
+    const count = matches.length ? `Показано: ${matches.length} из ${teas.length}` : `Поиск ничего не нашёл. Всего позиций: ${teas.length}.`;
+    status.textContent = histories === null ? `${count} Не удалось загрузить истории чаёв.` : count;
   }
   search.disabled = false;
   search.addEventListener('input', render);
