@@ -34,3 +34,10 @@ body{margin:0;padding:clamp(12px,4vw,48px);background:radial-gradient(ellipse at
   #reviews .tea-name{font-size:21px;line-height:1.2}
   #reviews .nowrap,#reviews .badge{white-space:normal}
 }
+
+/* The failed image button is hidden by site.js. Preserve its space. */
+.tea:not(:has(>.thumb:not([hidden])))::before{
+  content:'Фото недоступно';display:grid;place-items:center;flex:none;
+  width:64px;height:64px;padding:4px;border:1px dashed var(--line);border-radius:8px;
+  background:var(--paper);color:var(--soft);text-align:center;font-size:10px;line-height:1.2;
+}
