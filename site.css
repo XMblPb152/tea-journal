@@ -7,3 +7,30 @@ body{margin:0;padding:clamp(12px,4vw,48px);background:radial-gradient(ellipse at
 .bar,.controls,nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.bar{justify-content:space-between;margin-bottom:14px}nav{background:#dce4d7;padding:4px;border-radius:11px}button,input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 11px}button{cursor:pointer}button:hover{border-color:var(--jade)}button[aria-pressed=true]{background:var(--jade);border-color:var(--jade);color:#fff4db}:focus-visible{outline:2px solid var(--seal);outline-offset:3px}.editbar{padding:10px;margin-bottom:12px;border:1px dashed var(--jade);border-radius:9px}[contenteditable]{background:#fffaf0;outline:1px dashed var(--jade);min-height:1.45em}.masthead [contenteditable]{background:#223f33}
 .scroll{overflow:auto}table{width:100%;min-width:1020px;border-collapse:collapse;font-size:14px}td,th{padding:13px;text-align:left;vertical-align:top;border-bottom:1px solid #e6decb}th{background:var(--deep);color:var(--jade);white-space:nowrap}td{color:var(--soft)}tbody tr:nth-child(even){background:#f9f4e8}tbody tr:hover{background:#f2ead8}.tea{display:flex;align-items:flex-start;gap:10px;min-width:215px}.tea-name{font-size:18px;font-weight:bold;color:var(--ink)}.thumb{padding:0;flex:none;width:64px;height:64px;overflow:hidden;cursor:zoom-in}.thumb img{display:block;width:100%;height:100%;object-fit:cover}.nowrap{white-space:nowrap}.badge{display:inline-block;padding:2px 8px;border:1px solid var(--line);border-radius:7px;background:var(--deep);white-space:nowrap}.badge[data-score='5'],.buy{background:#dfeadf;color:var(--jade)}.badge[data-score='4']{background:#f3e5cb;color:#784814}.badge[data-score='1'],.badge[data-score='2']{background:#f2dddd;color:var(--seal)}
 .legend,.summary,.receipt{padding:16px}.legend{margin-top:16px;border-top:3px solid var(--gold)}.legend ul{display:flex;flex-wrap:wrap;gap:8px 14px;list-style:none;padding:0;margin:8px 0 0}.legend li{display:flex;align-items:center;gap:7px}.receipt{display:block;text-align:left;width:min(100%,390px);border-left:4px solid var(--gold)}.receipt strong,.receipt span{display:block}.receipt strong{font:700 23px Georgia,serif}.receipt-table{min-width:520px}.summary{margin:0;background:var(--deep)}dialog{max-width:min(660px,94vw);padding:12px;background:var(--card);border:1px solid var(--line);border-radius:14px}dialog::backdrop{background:#172d25c9}dialog img{max-width:100%;max-height:68vh;display:block;margin:auto}dialog form{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}footer{text-align:center;color:var(--soft);font-size:13px;margin-top:20px}@media(max-width:600px){#filters,#search{width:100%}.masthead p{font-size:14px}}
+
+@media(max-width:720px){
+  .masthead{padding-block:20px;margin-bottom:16px}
+  #reviewsPanel>.scroll{position:relative;overflow:visible;background:none;border:0;box-shadow:none}
+  #reviewsPanel table{display:block;min-width:0}
+  #reviewsPanel thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  #reviews{display:grid;gap:14px}
+  #reviews tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;padding:14px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;box-shadow:0 5px 16px #29271a0e}
+  #reviews td{display:block;grid-column:1/-1;min-width:0;padding:0;border:0;overflow-wrap:anywhere}
+  #reviews td:nth-child(2){grid-row:1}
+  #reviews td:nth-child(8){grid-row:2;grid-column:1}
+  #reviews td:nth-child(9){grid-row:2;grid-column:2;align-self:end}
+  #reviews td:nth-child(1):not([colspan]){grid-row:3;grid-column:1}
+  #reviews td:nth-child(3){grid-row:3;grid-column:2}
+  #reviews td:nth-child(n+4):nth-child(-n+7){padding-top:7px;border-top:1px solid #e6decb}
+  #reviews td::before{display:block;color:var(--jade);font-size:12px;font-weight:650}
+  #reviews td:nth-child(1):not([colspan])::before{content:'Дата'}
+  #reviews td:nth-child(3)::before{content:'Цена'}
+  #reviews td:nth-child(4)::before{content:'Место'}
+  #reviews td:nth-child(5)::before{content:'Заваривание'}
+  #reviews td:nth-child(6)::before{content:'Аромат и вкус'}
+  #reviews td:nth-child(7)::before{content:'Состояние'}
+  #reviews td:nth-child(8)::before{content:'Оценка из 5'}
+  #reviews .tea{min-width:0}
+  #reviews .tea-name{font-size:21px;line-height:1.2}
+  #reviews .nowrap,#reviews .badge{white-space:normal}
+}
