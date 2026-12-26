@@ -29,12 +29,20 @@
     item.value = value;
     select.append(item);
   }
-  const tea = field('name', 'Чай из покупки', 'select');
+  const tea = field('name', 'Чай', 'select');
   option(tea, '', 'Выбрать чай');
+  option(tea, 'custom', 'Другой чай — ввести название');
   const group = make('optgroup');
   group.label = `${receipt.shop} · ${receipt.date}`;
   receipt.items.forEach(([name], index) => option(group, String(index), name));
   tea.append(group);
+  const customLabel = make('label', 'Название чая');
+  const customName = make('input');
+  customName.type = 'text';
+  customName.style.cssText = 'display:block;width:100%;font:inherit';
+  customLabel.append(customName);
+  customLabel.hidden = true;
+  form.append(customLabel);
   const price = make('output');
   form.append(price);
   field('date', 'Дата чаепития', 'input', 'date');
@@ -68,14 +76,17 @@
   panel.prepend(open, notice, dialog);
   function current() {
     const row = Object.fromEntries(Object.entries(fields).map(([key, {node}]) => [key, node.value.trim()]));
-    const item = row.name === '' ? null : receipt.items[Number(row.name)];
-    const [name, weight, cost] = item || ['', 0, 0];
+    const custom = row.name === 'custom';
+    const item = row.name === '' || custom ? null : receipt.items[Number(row.name)];
+    const [name, weight, cost] = item || [custom ? customName.value.trim() : '', 0, 0];
     return {...row, name, sub: '', pricePerGram: item ? `${fmt(cost / weight)} ₽/г` : '', pricePack: item ? `${weight} г = ${fmt(cost)} ₽` : ''};
   }
   function refresh() {
+    const custom = tea.value === 'custom';
+    customLabel.hidden = !custom;
     const row = current();
-    price.textContent = row.name ? `Цена по чеку: ${row.pricePack} · ${row.pricePerGram}` : 'Цена появится после выбора чая.';
-    const blanks = Object.entries(fields).filter(([key]) => !row[key]).map(([, {label}]) => label);
+    price.textContent = custom ? 'Для чая не из списка цена не подставляется.' : row.name ? `Цена по чеку: ${row.pricePack} · ${row.pricePerGram}` : 'Цена появится после выбора чая из чека.';
+    const blanks = Object.entries(fields).filter(([key]) => !row[key]).map(([key, {label}]) => key === 'name' && custom ? 'Название чая' : label);
     missing.textContent = blanks.length ? `Не заполнено: ${blanks.join(', ')}.` : 'Все поля заполнены.';
     saveButton.disabled = download.disabled = !row.name;
   }
