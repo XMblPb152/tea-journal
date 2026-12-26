@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Чайный дневник · 茶記</title>
+  <title>Чайные Дегустации Дяди Серёжи · 茶記</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet" />
@@ -52,7 +52,7 @@
     }
 
     .page {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
     }
 
@@ -65,12 +65,11 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       box-shadow: var(--shadow);
-      margin-bottom: 28px;
+      margin-bottom: 26px;
       overflow: hidden;
     }
 
-    .header::before,
-    .header::after {
+    .header::before {
       content: "";
       position: absolute;
       inset: 8px;
@@ -82,6 +81,8 @@
     .header-top {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
       gap: 14px;
       margin-bottom: 10px;
     }
@@ -90,8 +91,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border: 2px solid var(--seal);
       border-radius: 6px;
       color: var(--seal);
@@ -103,20 +104,21 @@
       background: rgba(158, 42, 43, 0.04);
       transform: rotate(-3deg);
       user-select: none;
+      flex-shrink: 0;
     }
 
     .title {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(32px, 5vw, 48px);
+      font-size: clamp(28px, 4.6vw, 46px);
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       color: var(--ink);
     }
 
     .subtitle {
       font-size: 15px;
       color: var(--ink-soft);
-      max-width: 560px;
+      max-width: 600px;
       margin: 6px auto 0;
     }
 
@@ -139,7 +141,7 @@
       background: linear-gradient(90deg, transparent, var(--border), transparent);
     }
 
-    /* Controls & Tabs */
+    /* Toolbar */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -184,7 +186,8 @@
     }
 
     .search-input,
-    .rating-select {
+    .rating-select,
+    .btn {
       font-family: inherit;
       font-size: 14px;
       color: var(--ink);
@@ -193,16 +196,78 @@
       border-radius: 8px;
       padding: 8px 13px;
       outline: none;
-      transition: border-color 0.2s ease;
+      transition: all 0.2s ease;
     }
 
     .search-input {
-      width: 240px;
+      width: 230px;
     }
 
     .search-input:focus,
     .rating-select:focus {
       border-color: var(--jade);
+    }
+
+    .btn {
+      cursor: pointer;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      background: var(--paper-deep);
+    }
+
+    .btn-primary {
+      background: var(--jade);
+      color: #fbf7ee;
+      border-color: var(--jade);
+    }
+
+    .btn-primary:hover {
+      background: #2e4a37;
+    }
+
+    .btn-danger {
+      color: var(--seal);
+      border-color: rgba(158, 42, 43, 0.35);
+    }
+
+    .btn-danger:hover {
+      background: var(--seal-soft);
+    }
+
+    .edit-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      background: rgba(56, 89, 66, 0.08);
+      border: 1px dashed rgba(56, 89, 66, 0.45);
+      border-radius: 10px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+
+    body.editing .edit-bar {
+      display: flex;
+    }
+
+    .edit-bar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .save-status {
+      font-size: 12.5px;
+      color: var(--jade);
+      font-weight: 500;
     }
 
     /* Panels */
@@ -230,7 +295,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 960px;
+      min-width: 1020px;
       font-size: 14px;
     }
 
@@ -242,13 +307,13 @@
       letter-spacing: 0.02em;
       color: var(--ink);
       background: var(--paper-deep);
-      padding: 14px 14px;
+      padding: 14px 13px;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
 
     tbody td {
-      padding: 15px 14px;
+      padding: 15px 13px;
       border-bottom: 1px solid var(--border-light);
       vertical-align: top;
       color: var(--ink-soft);
@@ -262,12 +327,50 @@
       background: rgba(168, 108, 37, 0.045);
     }
 
+    /* Editable highlighting */
+    body.editing [contenteditable="true"] {
+      outline: 1px dashed rgba(56, 89, 66, 0.55);
+      outline-offset: 2px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.65);
+      padding: 2px 4px;
+    }
+
+    body.editing [contenteditable="true"]:focus {
+      outline: 2px solid var(--jade);
+      background: #ffffff;
+    }
+
+    .tea-cell {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 220px;
+    }
+
+    .tree-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--paper-deep);
+      flex-shrink: 0;
+      cursor: zoom-in;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tree-thumb:hover {
+      transform: scale(1.06);
+      box-shadow: 0 4px 12px rgba(36, 28, 21, 0.16);
+    }
+
     .tea-name {
       font-family: "Cormorant Garamond", Georgia, serif;
       font-size: 19px;
       font-weight: 700;
       color: var(--ink);
-      line-height: 1.25;
+      line-height: 1.22;
       margin-bottom: 3px;
     }
 
@@ -344,6 +447,26 @@
       border: 1px solid rgba(158, 42, 43, 0.3);
     }
 
+    .score-edit-select {
+      display: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--jade);
+      background: #fff;
+      color: var(--ink);
+    }
+
+    body.editing .score-badge-live {
+      display: none;
+    }
+
+    body.editing .score-edit-select {
+      display: inline-block;
+    }
+
     .buy-badge {
       display: inline-block;
       padding: 4px 10px;
@@ -356,9 +479,30 @@
       border: 1px solid rgba(56, 89, 66, 0.28);
     }
 
+    .row-actions-col {
+      display: none;
+      width: 44px;
+      text-align: center;
+    }
+
+    body.editing .row-actions-col {
+      display: table-cell;
+    }
+
+    .delete-row-btn {
+      border: 1px solid rgba(158, 42, 43, 0.35);
+      background: var(--seal-soft);
+      color: var(--seal);
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
     /* Legend */
     .legend {
-      margin-top: 26px;
+      margin-top: 24px;
       background: var(--paper-card);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -392,6 +536,92 @@
       border-radius: 8px;
     }
 
+    /* Receipts (Чеки) */
+    .receipts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .receipt-card {
+      background: var(--paper-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .receipt-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--amber);
+      box-shadow: 0 14px 32px rgba(36, 28, 21, 0.09);
+    }
+
+    .receipt-shop {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .receipt-date {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .receipt-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .receipt-total {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 16px;
+    }
+
+    .receipt-open-hint {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--jade);
+    }
+
+    .receipt-detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .receipt-detail-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .receipt-detail-sub {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
     .summary-bar {
       padding: 14px 18px;
       background: var(--paper-deep);
@@ -402,6 +632,56 @@
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 10px;
+    }
+
+    /* Lightbox modal for tea tree photo */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 18, 12, 0.72);
+      backdrop-filter: blur(3px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--paper-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 680px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-img {
+      width: 100%;
+      max-height: 68vh;
+      object-fit: cover;
+      display: block;
+      background: var(--paper-deep);
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+    }
+
+    .modal-caption {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
     }
 
     .footer {
@@ -438,9 +718,9 @@
     <header class="header">
       <div class="header-top">
         <span class="seal" aria-hidden="true">茶<br />記</span>
-        <h1 class="title">Чайный дневник</h1>
+        <h1 class="title" data-editable-text="siteTitle">Чайные Дегустации Дяди Серёжи</h1>
       </div>
-      <p class="subtitle">
+      <p class="subtitle" data-editable-text="siteSubtitle">
         Личный журнал дегустаций китайского чая: особенности заварки, вкусовой профиль, состояние и оценки
       </p>
       <div class="ornament">品茶 · 靜心 · 記錄</div>
@@ -448,8 +728,8 @@
 
     <div class="toolbar">
       <div class="tabs" role="tablist">
-        <button class="tab-btn active" data-tab="reviews" role="tab" aria-selected="true">Оценки чаёв (2)</button>
-        <button class="tab-btn" data-tab="collection" role="tab" aria-selected="false">Коллекция и цены (17)</button>
+        <button class="tab-btn active" data-tab="reviews" role="tab" aria-selected="true" id="tabReviewsBtn">Оценки чаёв (2)</button>
+        <button class="tab-btn" data-tab="receipts" role="tab" aria-selected="false">Чеки (1)</button>
       </div>
 
       <div class="filters" id="reviewFilters">
@@ -462,6 +742,18 @@
           <option value="2">2 — не повторять</option>
           <option value="1">1 — говночай</option>
         </select>
+        <button class="btn" id="toggleEditBtn" type="button">✎ Редактировать</button>
+      </div>
+    </div>
+
+    <div class="edit-bar" id="editBar">
+      <div>
+        <strong>Режим редактирования включён:</strong> кликните на любой текст, заголовок или ячейку таблицы, чтобы изменить.
+        <span class="save-status" id="saveStatus"></span>
+      </div>
+      <div class="edit-bar-actions">
+        <button class="btn btn-primary" id="addRowBtn" type="button">+ Добавить чай</button>
+        <button class="btn btn-danger" id="resetEditsBtn" type="button">Сбросить правки</button>
       </div>
     </div>
 
@@ -473,7 +765,7 @@
             <thead>
               <tr>
                 <th>Дата отзыва</th>
-                <th>Чай</th>
+                <th>Чай и дерево</th>
                 <th>Цена</th>
                 <th>Место</th>
                 <th>Особенности заварки</th>
@@ -481,111 +773,354 @@
                 <th>Состояние</th>
                 <th>Оценка</th>
                 <th>Надо брать</th>
+                <th class="row-actions-col"></th>
               </tr>
             </thead>
-            <tbody id="reviewsBody">
-              <tr data-rating="5">
-                <td class="date-cell">2026-12-26</td>
-                <td>
-                  <div class="tea-name">Те Лохань «Железный архат»</div>
-                  <div class="tea-sub">Тёмный утёсный улун · Уишань (Фуцзянь)</div>
-                </td>
-                <td>
-                  <div class="price-main">40 ₽/г</div>
-                  <div class="price-sub">25 г = 1000 ₽</div>
-                </td>
-                <td><span class="place-pill">Дома</span></td>
-                <td>90–95 °C (до 100 °C для сильного огня), 5–7 г/100 мл; первый пролив 5–15 сек, сливать до капли</td>
-                <td>Хлебная корочка, жареные орехи, каштан, пряности, карамель, минеральность</td>
-                <td>Согревающее, снимает усталость, расслабляет, дарит чистое и собранное созерцательное состояние</td>
-                <td><span class="score-badge score-5">5</span></td>
-                <td><span class="buy-badge">Надо брать</span></td>
-              </tr>
-              <tr data-rating="4">
-                <td class="date-cell">2026-12-26</td>
-                <td>
-                  <div class="tea-name">Юу Сян Лао Цун</div>
-                  <div class="tea-sub">Ю Хуа Сян · Фэнхуан Дань Цун, старые кусты</div>
-                </td>
-                <td>
-                  <div class="price-main">38 ₽/г</div>
-                  <div class="price-sub">65 г = 2470 ₽</div>
-                </td>
-                <td><span class="place-pill">Дома</span></td>
-                <td>90–95 °C, 5–7 г/100 мл; лить по стенке, первые проливы 2–7 сек, сливать до капли (при передержке уходит в горечь)</td>
-                <td>Цветки помело и грейпфрута, белые цветы, мёд, лёгкая терпкость</td>
-                <td>Бодрящее, веселящее, мягко расслабляющее</td>
-                <td><span class="score-badge score-4">4</span></td>
-                <td><span class="buy-badge">Надо брать</span></td>
-              </tr>
-            </tbody>
+            <tbody id="reviewsBody"></tbody>
           </table>
         </div>
       </div>
 
       <section class="legend">
-        <h2 class="legend-title">Шкала оценок</h2>
+        <h2 class="legend-title" data-editable-text="legendTitle">Шкала оценок</h2>
         <div class="legend-grid">
-          <div class="legend-item"><span class="score-badge score-5">5</span><span>супер</span></div>
-          <div class="legend-item"><span class="score-badge score-4">4</span><span>хороший</span></div>
-          <div class="legend-item"><span class="score-badge score-3">3</span><span>норм под настроение или за свои деньги</span></div>
-          <div class="legend-item"><span class="score-badge score-2">2</span><span>не повторять</span></div>
-          <div class="legend-item"><span class="score-badge score-1">1</span><span>говночай</span></div>
+          <div class="legend-item"><span class="score-badge score-5">5</span><span data-editable-text="scale5">супер</span></div>
+          <div class="legend-item"><span class="score-badge score-4">4</span><span data-editable-text="scale4">хороший</span></div>
+          <div class="legend-item"><span class="score-badge score-3">3</span><span data-editable-text="scale3">норм под настроение или за свои деньги</span></div>
+          <div class="legend-item"><span class="score-badge score-2">2</span><span data-editable-text="scale2">не повторять</span></div>
+          <div class="legend-item"><span class="score-badge score-1">1</span><span data-editable-text="scale1">говночай</span></div>
         </div>
       </section>
     </section>
 
-    <!-- Collection Panel -->
-    <section class="panel" id="panel-collection">
-      <div class="table-card">
-        <div class="table-wrap">
-          <table style="min-width: 640px;">
-            <thead>
-              <tr>
-                <th>Чай</th>
-                <th>Вес</th>
-                <th>Стоимость</th>
-                <th>Цена за 1 г</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><div class="tea-name">Е Шэн Ябао Бай Ча (2026)</div></td><td>33 г</td><td>528 ₽</td><td class="price-main">16 ₽/г</td></tr>
-              <tr><td><div class="tea-name">Е Шен Ябао Бай Ча (2025)</div></td><td>68 г</td><td>2040 ₽</td><td class="price-main">30 ₽/г</td></tr>
-              <tr><td><div class="tea-name">Е Шен Ябао Хун Ча</div></td><td>50 г</td><td>1000 ₽</td><td class="price-main">20 ₽/г</td></tr>
-              <tr><td><div class="tea-name">Синжэнь Сян Дан Цун «аромат миндаля»</div></td><td>25 г</td><td>550 ₽</td><td class="price-main">22 ₽/г</td></tr>
-              <tr><td><div class="tea-name">Таожэнь Сян Дан Цун «аромат персика»</div></td><td>25 г</td><td>775 ₽</td><td class="price-main">31 ₽/г</td></tr>
-              <tr><td><div class="tea-name">Фен Хуан Дан Цун Данчи</div></td><td>25 г</td><td>875 ₽</td><td class="price-main">35 ₽/г</td></tr>
-              <tr><td><div class="tea-name">Юу Сян Лао Цун</div></td><td>65 г</td><td>2470 ₽</td><td class="price-main">38 ₽/г</td></tr>
-              <tr><td><div class="tea-name">Юй Лан Сян Дань Цун «Нефритовая орхидея» (HOJO)</div></td><td>25 г</td><td>1925 ₽</td><td class="price-main">77 ₽/г</td></tr>
-              <tr><td><div class="tea-name">Да Хун Пао (угольный хун пэй)</div></td><td>25 г</td><td>750 ₽</td><td class="price-main">30 ₽/г</td></tr>
-              <tr><td><div class="tea-name">Бан Тянь Яо «Небесный пояс»</div></td><td>25 г</td><td>1000 ₽</td><td class="price-main">40 ₽/г</td></tr>
-              <tr><td><div class="tea-name">Те Лохань «Железный архат»</div></td><td>25 г</td><td>1000 ₽</td><td class="price-main">40 ₽/г</td></tr>
-              <tr><td><div class="tea-name">Да Хун Пао Тяньси Юнлэ Чансы «Девятиглавый лотос»</div></td><td>25 г</td><td>1350 ₽</td><td class="price-main">54 ₽/г</td></tr>
-              <tr><td><div class="tea-name">Гу Шу Иньчжень «Серебряные иглы» (2025)</div></td><td>50 г</td><td>600 ₽</td><td class="price-main">12 ₽/г</td></tr>
-              <tr><td><div class="tea-name">Шу Пуэр «Чайное общество»</div></td><td>200 г</td><td>3400 ₽</td><td class="price-main">17 ₽/г</td></tr>
-              <tr><td><div class="tea-name">Шу Пуэр Цзиньмай Шань (2018)</div></td><td>100 г</td><td>1400 ₽</td><td class="price-main">14 ₽/г</td></tr>
-              <tr><td><div class="tea-name">Лао Ча Тоу</div></td><td>50 г</td><td>350 ₽</td><td class="price-main">7 ₽/г</td></tr>
-              <tr><td><div class="tea-name">Менхай (2018)</div></td><td>50 г</td><td>800 ₽</td><td class="price-main">16 ₽/г</td></tr>
-            </tbody>
-          </table>
+    <!-- Receipts (Чеки) Panel -->
+    <section class="panel" id="panel-receipts">
+      <!-- List of receipts -->
+      <div id="receiptsListView">
+        <div class="receipts-grid" id="receiptsGrid"></div>
+      </div>
+
+      <!-- Single receipt detail -->
+      <div id="receiptDetailView" style="display: none;">
+        <div class="receipt-detail-header">
+          <div>
+            <h2 class="receipt-detail-title" id="receiptDetailTitle"></h2>
+            <div class="receipt-detail-sub" id="receiptDetailSub"></div>
+          </div>
+          <button class="btn" id="backToReceiptsBtn" type="button">← Все чеки</button>
         </div>
-        <div class="summary-bar">
-          <span>Позиций в коллекции: <strong>17</strong></span>
-          <span>Итого по списку из магазина: <strong>19 938 ₽</strong> (сумма строк: 20 813 ₽)</span>
+
+        <div class="table-card">
+          <div class="table-wrap">
+            <table style="min-width: 640px;">
+              <thead>
+                <tr>
+                  <th>Чай</th>
+                  <th>Вес</th>
+                  <th>Стоимость</th>
+                  <th>Цена за 1 г</th>
+                </tr>
+              </thead>
+              <tbody id="receiptItemsBody"></tbody>
+            </table>
+          </div>
+          <div class="summary-bar" id="receiptSummaryBar"></div>
         </div>
       </div>
     </section>
 
     <footer class="footer">
-      Чайный дневник · XMblPb152/tea-journal
+      Чайные Дегустации Дяди Серёжи · XMblPb152/tea-journal
     </footer>
   </div>
 
+  <!-- Tree Photo Lightbox -->
+  <div class="modal" id="treeModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <img class="modal-img" id="modalImg" src="" alt="" />
+      <div class="modal-footer">
+        <div class="modal-caption" id="modalCaption"></div>
+        <button class="btn" id="closeModalBtn" type="button">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
   <script>
+    const FALLBACK_TREE_SVG =
+      "data:image/svg+xml;utf8," +
+      encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" fill="#ede4d3"/><path d="M40 66V38" stroke="#5c4d3e" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="30" r="16" fill="#385942" opacity="0.85"/><circle cx="29" cy="36" r="10" fill="#4f7458" opacity="0.85"/><circle cx="51" cy="36" r="10" fill="#4f7458" opacity="0.85"/></svg>'
+      );
+
+    const DEFAULT_REVIEWS = [
+      {
+        date: "2026-12-26",
+        name: "Те Лохань «Железный архат»",
+        sub: "Тёмный утёсный улун · Уишань (Фуцзянь)",
+        treeImg: "https://d2u1z1lopyfwlx.cloudfront.net/thumbnails/730b90b7-bd59-5fbe-845a-d0dd8590c91b/d2af60bc-b839-50ac-a580-94b1f1850676.jpg",
+        treeTitle: "Утёсные кусты Те Лохань в горах Уишань",
+        pricePerGram: "40 ₽/г",
+        pricePack: "25 г = 1000 ₽",
+        place: "Дома",
+        brewing: "90–95 °C (до 100 °C для сильного огня), 5–7 г/100 мл; первый пролив 5–15 сек, сливать до капли",
+        taste: "Хлебная корочка, жареные орехи, каштан, пряности, карамель, минеральность",
+        state: "Согревающее, снимает усталость, расслабляет, дарит чистое и собранное созерцательное состояние",
+        rating: "5",
+        mustBuy: "Надо брать",
+      },
+      {
+        date: "2026-12-26",
+        name: "Юу Сян Лао Цун",
+        sub: "Ю Хуа Сян · Фэнхуан Дань Цун, старые кусты",
+        treeImg: "https://d2u1z1lopyfwlx.cloudfront.net/thumbnails/2a61ffda-4d2b-50aa-ac4f-c5595b687e87/7b299fe4-c8de-5b6b-93ce-6ae2d94a3053.jpg",
+        treeTitle: "Старое чайное дерево Лао Цун в горах Фэнхуан (Гуандун)",
+        pricePerGram: "38 ₽/г",
+        pricePack: "65 г = 2470 ₽",
+        place: "Дома",
+        brewing: "90–95 °C, 5–7 г/100 мл; лить по стенке, первые проливы 2–7 сек, сливать до капли (при передержке уходит в горечь)",
+        taste: "Цветки помело и грейпфрута, белые цветы, мёд, лёгкая терпкость",
+        state: "Бодрящее, веселящее, мягко расслабляющее",
+        rating: "4",
+        mustBuy: "Надо брать",
+      },
+    ];
+
+    const RECEIPTS = [
+      {
+        id: "sostoyanie-2026-12-26",
+        shop: "Магазин «Состояние»",
+        date: "26.12.2026",
+        totalLabel: "19 938 ₽",
+        sumNote: "сумма строк: 20 813 ₽",
+        items: [
+          { name: "Е Шэн Ябао Бай Ча (2026)", weight: "33 г", price: "528 ₽", perGram: "16 ₽/г" },
+          { name: "Е Шен Ябао Бай Ча (2025)", weight: "68 г", price: "2040 ₽", perGram: "30 ₽/г" },
+          { name: "Е Шен Ябао Хун Ча", weight: "50 г", price: "1000 ₽", perGram: "20 ₽/г" },
+          { name: "Синжэнь Сян Дан Цун «аромат миндаля»", weight: "25 г", price: "550 ₽", perGram: "22 ₽/г" },
+          { name: "Таожэнь Сян Дан Цун «аромат персика»", weight: "25 г", price: "775 ₽", perGram: "31 ₽/г" },
+          { name: "Фен Хуан Дан Цун Данчи", weight: "25 г", price: "875 ₽", perGram: "35 ₽/г" },
+          { name: "Юу Сян Лао Цун", weight: "65 г", price: "2470 ₽", perGram: "38 ₽/г" },
+          { name: "Юй Лан Сян Дань Цун «Нефритовая орхидея» (HOJO)", weight: "25 г", price: "1925 ₽", perGram: "77 ₽/г" },
+          { name: "Да Хун Пао (угольный хун пэй)", weight: "25 г", price: "750 ₽", perGram: "30 ₽/г" },
+          { name: "Бан Тянь Яо «Небесный пояс»", weight: "25 г", price: "1000 ₽", perGram: "40 ₽/г" },
+          { name: "Те Лохань «Железный архат»", weight: "25 г", price: "1000 ₽", perGram: "40 ₽/г" },
+          { name: "Да Хун Пао Тяньси Юнлэ Чансы «Девятиглавый лотос»", weight: "25 г", price: "1350 ₽", perGram: "54 ₽/г" },
+          { name: "Гу Шу Иньчжень «Серебряные иглы» (2025)", weight: "50 г", price: "600 ₽", perGram: "12 ₽/г" },
+          { name: "Шу Пуэр «Чайное общество»", weight: "200 г", price: "3400 ₽", perGram: "17 ₽/г" },
+          { name: "Шу Пуэр Цзиньмай Шань (2018)", weight: "100 г", price: "1400 ₽", perGram: "14 ₽/г" },
+          { name: "Лао Ча Тоу", weight: "50 г", price: "350 ₽", perGram: "7 ₽/г" },
+          { name: "Менхай (2018)", weight: "50 г", price: "800 ₽", perGram: "16 ₽/г" },
+        ],
+      },
+    ];
+
+    const STORAGE_REVIEWS_KEY = "uncle_serega_tea_reviews_v1";
+    const STORAGE_TEXTS_KEY = "uncle_serega_tea_texts_v1";
+
+    let isEditing = false;
+    let reviews = loadReviews();
+
+    function loadReviews() {
+      try {
+        const raw = localStorage.getItem(STORAGE_REVIEWS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_REVIEWS));
+    }
+
+    function saveReviews() {
+      try {
+        localStorage.setItem(STORAGE_REVIEWS_KEY, JSON.stringify(reviews));
+        flashSaved();
+      } catch (e) {}
+    }
+
+    function loadCustomTexts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_TEXTS_KEY);
+        if (!raw) return;
+        const map = JSON.parse(raw);
+        document.querySelectorAll("[data-editable-text]").forEach((el) => {
+          const key = el.dataset.editableText;
+          if (map[key]) el.textContent = map[key];
+        });
+      } catch (e) {}
+    }
+
+    function saveCustomTexts() {
+      const map = {};
+      document.querySelectorAll("[data-editable-text]").forEach((el) => {
+        map[el.dataset.editableText] = el.textContent.trim();
+      });
+      try {
+        localStorage.setItem(STORAGE_TEXTS_KEY, JSON.stringify(map));
+        flashSaved();
+      } catch (e) {}
+    }
+
+    function flashSaved() {
+      const status = document.getElementById("saveStatus");
+      status.textContent = " · Сохранено в браузере";
+      clearTimeout(flashSaved._t);
+      flashSaved._t = setTimeout(() => {
+        status.textContent = "";
+      }, 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    const reviewsBody = document.getElementById("reviewsBody");
+    const tabReviewsBtn = document.getElementById("tabReviewsBtn");
+
+    function renderReviews() {
+      tabReviewsBtn.textContent = `Оценки чаёв (${reviews.length})`;
+      reviewsBody.innerHTML = "";
+
+      reviews.forEach((item, idx) => {
+        const tr = document.createElement("tr");
+        tr.dataset.rating = item.rating;
+        tr.dataset.index = idx;
+
+        const imgSrc = item.treeImg || FALLBACK_TREE_SVG;
+        const imgTitle = item.treeTitle || `Чайное дерево: ${item.name}`;
+
+        tr.innerHTML = `
+          <td class="date-cell"><span data-field="date">${escapeHtml(item.date)}</span></td>
+          <td>
+            <div class="tea-cell">
+              <img class="tree-thumb" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(imgTitle)}" title="${escapeHtml(imgTitle)}" onerror="this.onerror=null;this.src='${FALLBACK_TREE_SVG}';" />
+              <div>
+                <div class="tea-name" data-field="name">${escapeHtml(item.name)}</div>
+                <div class="tea-sub" data-field="sub">${escapeHtml(item.sub)}</div>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div class="price-main" data-field="pricePerGram">${escapeHtml(item.pricePerGram)}</div>
+            <div class="price-sub" data-field="pricePack">${escapeHtml(item.pricePack)}</div>
+          </td>
+          <td><span class="place-pill" data-field="place">${escapeHtml(item.place)}</span></td>
+          <td><div data-field="brewing">${escapeHtml(item.brewing)}</div></td>
+          <td><div data-field="taste">${escapeHtml(item.taste)}</div></td>
+          <td><div data-field="state">${escapeHtml(item.state)}</div></td>
+          <td>
+            <span class="score-badge score-badge-live score-${escapeHtml(item.rating)}">${escapeHtml(item.rating)}</span>
+            <select class="score-edit-select" aria-label="Оценка">
+              ${["5", "4", "3", "2", "1"]
+                .map((v) => `<option value="${v}" ${item.rating === v ? "selected" : ""}>${v}</option>`)
+                .join("")}
+            </select>
+          </td>
+          <td><span class="buy-badge" data-field="mustBuy">${escapeHtml(item.mustBuy)}</span></td>
+          <td class="row-actions-col">
+            <button class="delete-row-btn" type="button" title="Удалить запись">×</button>
+          </td>
+        `;
+
+        // Tree photo zoom
+        const imgEl = tr.querySelector(".tree-thumb");
+        imgEl.addEventListener("click", () => openModal(imgEl.src, imgTitle));
+
+        // Editable text fields
+        tr.querySelectorAll("[data-field]").forEach((el) => {
+          el.contentEditable = isEditing ? "true" : "false";
+          el.addEventListener("input", () => {
+            reviews[idx][el.dataset.field] = el.textContent.trim();
+            saveReviews();
+          });
+        });
+
+        // Rating select in edit mode
+        const sel = tr.querySelector(".score-edit-select");
+        sel.addEventListener("change", () => {
+          reviews[idx].rating = sel.value;
+          tr.dataset.rating = sel.value;
+          const badge = tr.querySelector(".score-badge-live");
+          badge.textContent = sel.value;
+          badge.className = `score-badge score-badge-live score-${sel.value}`;
+          saveReviews();
+        });
+
+        // Delete row
+        tr.querySelector(".delete-row-btn").addEventListener("click", () => {
+          if (confirm(`Удалить «${reviews[idx].name}» из таблицы оценок?`)) {
+            reviews.splice(idx, 1);
+            saveReviews();
+            renderReviews();
+          }
+        });
+
+        reviewsBody.appendChild(tr);
+      });
+
+      applyFilters();
+    }
+
+    // Edit mode toggle
+    const toggleEditBtn = document.getElementById("toggleEditBtn");
+    function setEditing(enabled) {
+      isEditing = enabled;
+      document.body.classList.toggle("editing", enabled);
+      toggleEditBtn.textContent = enabled ? "✓ Готово" : "✎ Редактировать";
+      toggleEditBtn.classList.toggle("btn-primary", enabled);
+
+      document.querySelectorAll("[data-editable-text]").forEach((el) => {
+        el.contentEditable = enabled ? "true" : "false";
+      });
+      reviewsBody.querySelectorAll("[data-field]").forEach((el) => {
+        el.contentEditable = enabled ? "true" : "false";
+      });
+    }
+
+    toggleEditBtn.addEventListener("click", () => setEditing(!isEditing));
+
+    document.querySelectorAll("[data-editable-text]").forEach((el) => {
+      el.addEventListener("input", saveCustomTexts);
+    });
+
+    document.getElementById("addRowBtn").addEventListener("click", () => {
+      const today = new Date().toISOString().slice(0, 10);
+      reviews.unshift({
+        date: today,
+        name: "Новый чай",
+        sub: "Тип и регион",
+        treeImg: FALLBACK_TREE_SVG,
+        treeTitle: "Чайное дерево",
+        pricePerGram: "— ₽/г",
+        pricePack: "—",
+        place: "Дома",
+        brewing: "Температура, вес и особенности проливов",
+        taste: "Ноты аромата и вкуса",
+        state: "Ощущения и эффект",
+        rating: "4",
+        mustBuy: "Надо брать",
+      });
+      saveReviews();
+      renderReviews();
+    });
+
+    document.getElementById("resetEditsBtn").addEventListener("click", () => {
+      if (confirm("Сбросить локальные правки в браузере к исходной версии с GitHub?")) {
+        localStorage.removeItem(STORAGE_REVIEWS_KEY);
+        localStorage.removeItem(STORAGE_TEXTS_KEY);
+        location.reload();
+      }
+    });
+
+    // Tabs
     const tabButtons = document.querySelectorAll(".tab-btn");
     const panels = {
       reviews: document.getElementById("panel-reviews"),
-      collection: document.getElementById("panel-collection"),
+      receipts: document.getElementById("panel-receipts"),
     };
     const reviewFilters = document.getElementById("reviewFilters");
 
@@ -600,17 +1135,20 @@
           el.classList.toggle("active", key === target);
         });
         reviewFilters.style.display = target === "reviews" ? "flex" : "none";
+        if (target === "receipts") {
+          showReceiptsList();
+        }
       });
     });
 
+    // Search & Rating Filter
     const searchInput = document.getElementById("searchInput");
     const ratingFilter = document.getElementById("ratingFilter");
-    const reviewsBody = document.getElementById("reviewsBody");
-    const rows = Array.from(reviewsBody.querySelectorAll("tr"));
 
     function applyFilters() {
       const q = searchInput.value.trim().toLowerCase();
       const rating = ratingFilter.value;
+      const rows = Array.from(reviewsBody.querySelectorAll("tr:not(.empty-row-wrap)"));
       let visible = 0;
 
       const existingEmpty = reviewsBody.querySelector(".empty-row-wrap");
@@ -628,13 +1166,103 @@
       if (visible === 0) {
         const tr = document.createElement("tr");
         tr.className = "empty-row-wrap";
-        tr.innerHTML = '<td colspan="9" class="empty-row">По вашему фильтру записей не найдено</td>';
+        tr.innerHTML = '<td colspan="10" class="empty-row">По вашему фильтру записей не найдено</td>';
         reviewsBody.appendChild(tr);
       }
     }
 
     searchInput.addEventListener("input", applyFilters);
     ratingFilter.addEventListener("change", applyFilters);
+
+    // Receipts (Чеки)
+    const receiptsGrid = document.getElementById("receiptsGrid");
+    const receiptsListView = document.getElementById("receiptsListView");
+    const receiptDetailView = document.getElementById("receiptDetailView");
+    const receiptDetailTitle = document.getElementById("receiptDetailTitle");
+    const receiptDetailSub = document.getElementById("receiptDetailSub");
+    const receiptItemsBody = document.getElementById("receiptItemsBody");
+    const receiptSummaryBar = document.getElementById("receiptSummaryBar");
+
+    function renderReceiptsList() {
+      receiptsGrid.innerHTML = "";
+      RECEIPTS.forEach((r) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "receipt-card";
+        card.innerHTML = `
+          <div class="receipt-shop">${escapeHtml(r.shop)}</div>
+          <div class="receipt-date">Дата покупки: ${escapeHtml(r.date)}</div>
+          <div class="receipt-meta">
+            <span>Позиций: <strong>${r.items.length}</strong></span>
+            <span class="receipt-total">${escapeHtml(r.totalLabel)}</span>
+          </div>
+          <span class="receipt-open-hint">Открыть чек →</span>
+        `;
+        card.addEventListener("click", () => openReceipt(r));
+        receiptsGrid.appendChild(card);
+      });
+    }
+
+    function openReceipt(r) {
+      receiptDetailTitle.textContent = r.shop;
+      receiptDetailSub.textContent = `Чек от ${r.date}`;
+      receiptItemsBody.innerHTML = r.items
+        .map(
+          (item) => `
+          <tr>
+            <td><div class="tea-name">${escapeHtml(item.name)}</div></td>
+            <td>${escapeHtml(item.weight)}</td>
+            <td>${escapeHtml(item.price)}</td>
+            <td class="price-main">${escapeHtml(item.perGram)}</td>
+          </tr>
+        `
+        )
+        .join("");
+
+      receiptSummaryBar.innerHTML = `
+        <span>Позиций в чеке: <strong>${r.items.length}</strong></span>
+        <span>Итого по чеку: <strong>${escapeHtml(r.totalLabel)}</strong> (${escapeHtml(r.sumNote)})</span>
+      `;
+
+      receiptsListView.style.display = "none";
+      receiptDetailView.style.display = "block";
+    }
+
+    function showReceiptsList() {
+      receiptDetailView.style.display = "none";
+      receiptsListView.style.display = "block";
+    }
+
+    document.getElementById("backToReceiptsBtn").addEventListener("click", showReceiptsList);
+
+    // Lightbox modal
+    const treeModal = document.getElementById("treeModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalCaption = document.getElementById("modalCaption");
+
+    function openModal(src, caption) {
+      modalImg.src = src;
+      modalImg.alt = caption;
+      modalCaption.textContent = caption;
+      treeModal.classList.add("open");
+    }
+
+    function closeModal() {
+      treeModal.classList.remove("open");
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    treeModal.addEventListener("click", (e) => {
+      if (e.target === treeModal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    // Init
+    loadCustomTexts();
+    renderReviews();
+    renderReceiptsList();
   </script>
 </body>
 </html>
