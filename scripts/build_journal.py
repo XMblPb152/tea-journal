@@ -3,6 +3,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+SOURCES = {'other': 'Без чека', 'cafe': 'Кафе', 'retail': 'Розница'}
 
 def read(name):
     return (ROOT / name).read_text(encoding='utf-8')
@@ -30,6 +31,18 @@ def section(text, start, end, content):
         raise ValueError(f'Unrecognized section: {start}')
     return before + start + content + end + after
 
+def standalone(review):
+    name = review.get('name', '')
+    source = review.get('source', 'other')
+    vendor = review.get('vendor', '')
+    kopecks = review.get('priceKopecks')
+    if not isinstance(name, str) or not name.strip() or not isinstance(source, str) or source not in SOURCES or not isinstance(vendor, str):
+        raise ValueError(f'Invalid standalone review: {review["id"]}')
+    if kopecks is not None and (type(kopecks) is not int or not 0 <= kopecks <= 2**53 - 1):
+        raise ValueError(f'Invalid price in kopecks: {review["id"]}')
+    price = '' if kopecks is None else f'{money(kopecks / 100)} ₽'
+    return dict(name=name.strip(), source=source, vendor=vendor.strip(), priceKopecks=kopecks, pricePack=price, pricePerGram='')
+
 purchases = load('data/purchases.json', 'purchases')
 reviews = load('data/reviews.json', 'reviews')
 if len(purchases) != 1:
@@ -53,26 +66,36 @@ site_reviews, journal_rows = [], []
 seen = set()
 fields = ('date', 'type', 'sub', 'treeImg', 'treeTitle', 'place', 'brewing', 'taste', 'state', 'mustBuy')
 for review in reviews:
-    if review['id'] in seen or review['purchaseId'] != purchase['id'] or review['itemId'] not in items:
-        raise ValueError(f'Duplicate review or missing receipt item: {review["id"]}')
-    seen.add(review['id'])
+    key = review['id']
+    if key in seen:
+        raise ValueError(f'Duplicate review: {key}')
+    seen.add(key)
     date.fromisoformat(review['date'])
     if type(review['rating']) is not int or not 1 <= review['rating'] <= 5:
-        raise ValueError(f'Invalid rating: {review["id"]}')
-    item = items[review['itemId']]
-    per_gram = f'{money(item["price"] / item["grams"])} ₽/г'
-    pack = f'{item["grams"]} г = {money(item["price"])} ₽'
-    row = {key: review.get(key, '') for key in fields}
+        raise ValueError(f'Invalid rating: {key}')
+    row = {field: review.get(field, '') for field in fields}
     if not all(isinstance(value, str) for value in row.values()):
-        raise ValueError(f'Expected text review fields: {review["id"]}')
-    row.update(name=item['name'], rating=str(review['rating']), pricePerGram=per_gram, pricePack=pack)
+        raise ValueError(f'Expected text review fields: {key}')
+    row['rating'] = str(review['rating'])
+    if review.get('purchaseId') is None and review.get('itemId') is None:
+        row.update(standalone(review))
+        origin = ' · '.join(filter(None, (SOURCES[row['source']], row['vendor'])))
+        price = ' · '.join(filter(None, (row['pricePack'], origin)))
+    else:
+        if review.get('purchaseId') != purchase['id'] or review.get('itemId') not in items:
+            raise ValueError(f'Missing receipt item: {key}')
+        item = items[review['itemId']]
+        per_gram = f'{money(item["price"] / item["grams"])} ₽/г'
+        pack = f'{item["grams"]} г = {money(item["price"])} ₽'
+        row.update(name=item['name'], pricePerGram=per_gram, pricePack=pack)
+        price = f'{per_gram} ({pack})'
     site_reviews.append(row)
     alias = review.get('alias', '')
-    name = f'{item["name"]} ({alias})' if alias else item['name']
-    journal_rows.append((row['date'], name, row['sub'] or row['type'], f'{per_gram} ({pack})', row['place'], row['brewing'], row['taste'], row['state'], row['rating'], row['mustBuy']))
+    name = f'{row["name"]} ({alias})' if alias else row['name']
+    journal_rows.append((row['date'], name, row['sub'] or row['type'], price, row['place'], row['brewing'], row['taste'], row['state'], row['rating'], row['mustBuy']))
 
 note = '<!-- Данные формируются из data/purchases.json и data/reviews.json. -->'
-review_table = table(('Дата отзыва', 'Чай', 'Тип и регион', 'Цена (₽/г)', 'Место чаепития', 'Особенности заварки', 'Аромат и вкус', 'Состояние', 'Оценка', 'Надо брать'), journal_rows)
+review_table = table(('Дата отзыва', 'Чай', 'Тип и регион', 'Цена и покупка', 'Место чаепития', 'Особенности заварки', 'Аромат и вкус', 'Состояние', 'Оценка', 'Надо брать'), journal_rows)
 readme = section(read('README.md'), '## Таблица оценок', '## Шкала оценок', f'\n\n{note}\n\n{review_table}\n\n')
 collection_table = table(('Чай', 'Вес', 'Цена', 'Цена за 1 г'), ((name, f'{grams} г', f'{money(cost)} ₽', f'{money(cost / grams)} ₽/г') for name, grams, cost in receipt_rows))
 collection = section(read('collection.md'), '# Коллекция и цены', 'Итого по списку из магазина:', f'\n\nЗакупка и цены на чаи (источник цен для таблицы оценок в [README.md](README.md)).\n\n{note}\n\n{collection_table}\n\n')
