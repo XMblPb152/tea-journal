@@ -1,31 +1,8 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Мой чай</title><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="tea-portal.css"><link rel="stylesheet" href="portal-nav.css"><script defer src="tea-portal.js"></script>
-<style>
-.personal-profile{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;padding:8px 12px;margin-bottom:8px}.personal-profile p{margin:0;min-width:0;overflow-wrap:anywhere}.personal-profile a{display:inline-flex;align-items:center;min-height:44px}.personal-views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.personal-views a{padding-inline:4px}.personal-views a[aria-current=location]{background:var(--jade);color:var(--card)}
-</style></head><body data-page="personal"><main>
-<nav class="site-nav" aria-label="Разделы сайта"><a href="./">Главная</a><a href="catalog.html">Каталог</a><a href="club.html">Клуб</a><a href="my-tea.html" aria-current="page">Мой чай</a></nav>
-<header class="card masthead"><a class="site-brand" href="./">Чайные дегустации Дяди Серёжи</a><h1>Мой чай</h1><p>Корзина, избранное и личные чеки в этом браузере</p></header>
-<div class="card personal-profile section-anchor" id="personal-navigation"><p id="status" role="status">Загрузка локального профиля…</p><a id="open-profile" href="#tea-profile">Сменить имя</a></div>
-<nav class="section-nav personal-views" id="personal-views" aria-label="Разделы личной страницы"><a href="#cart">Корзина</a><a href="#saved-teas">Избранное</a><a href="#my-receipts">Чеки</a></nav>
-<section class="card portal-card section-anchor" id="cart"><h2 tabindex="-1">Корзина «Состояния»</h2><ul id="basket"></ul><p id="total"></p><button id="download" type="button" disabled>Скачать заказ (.txt)</button> <button id="telegram" type="button" disabled>Открыть заказ в Telegram</button><p><a href="catalog.html">Перейти в каталог</a></p><p>Получатель: <a href="https://t.me/KindKengoo">@KindKengoo</a>. Сообщение отправляется вручную. Наличие и цены уточняй у продавца.</p><details><summary>Текст заказа для копирования</summary><pre id="preview"></pre></details></section>
-<section class="card portal-card section-anchor" id="saved-teas"><h2 tabindex="-1">Избранное</h2><ul id="favorites"></ul></section>
-<section class="card portal-card section-anchor" id="my-receipts"><h2 tabindex="-1">Мои чеки</h2><p>Корзина не создаёт чек. Сюда можно вручную добавить уже совершённую покупку.</p><form id="receipt"><label>Магазин <input name="shop" required maxlength="80"></label><label>Дата <input name="date" type="date" required></label><label>Итого, ₽ <input name="amount" type="number" min="0" max="100000000" step="0.01" required></label><label>Позиции чека <textarea name="items" rows="3" maxlength="6000" placeholder="Одна позиция на строку"></textarea></label><button>Сохранить чек</button></form><div id="receipts"></div></section>
-<section class="card portal-card section-anchor" id="tea-profile"><h2 tabindex="-1">Имя или псевдоним</h2><p>Имя переключает корзину, избранное и чеки только в этом браузере. Это не вход: любой человек с доступом к браузеру может выбрать то же имя.</p><form id="profile"><label>Имя или псевдоним <input id="nickname" maxlength="50" placeholder="Пустое поле — гостевой профиль"></label><button>Выбрать профиль</button></form><p>Чтобы вернуться к гостевой корзине, оставь поле пустым и нажми «Выбрать профиль». Данные другого профиля не удаляются и не переносятся.</p><p><a href="#cart">К корзине выбранного профиля</a></p></section>
-<noscript>Для личной страницы нужен JavaScript.</noscript></main>
-<script>
-(()=>{
-  const nav=document.getElementById('personal-navigation');
-  const links=[...document.querySelectorAll('#personal-views a'),document.getElementById('open-profile')];
-  const panes=new Map(links.map(a=>[a.hash,document.getElementById(a.hash.slice(1))]));
-  function select(move){
-    const hash=panes.has(location.hash)?location.hash:'#cart';
-    const pane=panes.get(hash);
-    for(const [key,section] of panes)section.hidden=key!==hash;
-    for(const link of links){if(link.hash===hash)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')}
-    if(move){pane.querySelector('h2').focus({preventScroll:true});nav.scrollIntoView({block:'start'})}
-  }
-  select(false);
-  if(panes.has(location.hash))requestAnimationFrame(()=>nav.scrollIntoView({block:'start'}));
-  addEventListener('hashchange',()=>select(true));
-})();
-</script></body></html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Корзина · Чайное состояние</title><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="tea-portal.css"><link rel="stylesheet" href="portal-nav.css"><style>.site-nav{grid-template-columns:repeat(2,minmax(0,1fr))}main{max-width:780px}#cart>p:has(a[href="#tea-profile"]){display:none}#preview{white-space:pre-wrap;overflow-wrap:anywhere}#cart button{min-height:44px;margin-block:4px}#cart{padding:18px}</style><script defer src="tea-portal.js"></script></head><body data-page="personal"><main>
+<nav class="site-nav" aria-label="Разделы сайта"><a href="catalog.html">Каталог</a><a href="my-tea.html#cart" aria-current="page">Корзина</a></nav>
+<header class="card masthead"><a class="site-brand" href="catalog.html">Чайные дегустации Дяди Серёжи</a><h1>Корзина</h1><p>Проверь чай и количество, затем открой заказ в Telegram.</p></header>
+<section class="card portal-card section-anchor" id="cart"><h2>Заказ в «Состоянии»</h2><ul id="basket"></ul><p id="total"></p><button id="download" type="button" disabled>Скачать заказ (.txt)</button> <button id="telegram" type="button" disabled>Открыть заказ в Telegram</button><p><a href="catalog.html">Продолжить выбор чая</a></p><p>Получатель: <a href="https://t.me/KindKengoo">@KindKengoo</a>. Сообщение отправляется вручную. Наличие и цены уточняй у продавца.</p><details><summary>Текст заказа для копирования</summary><pre id="preview"></pre></details><p>Корзина сохраняется только в этом браузере. Это черновик заказа, а не подтверждение покупки.</p></section>
+<!-- Compatibility elements for the existing cart module. Hidden account features do not change storage. -->
+<div hidden id="account-features"><p id="status"></p><ul id="favorites"></ul><div id="receipts"></div><form id="receipt"><input name="shop"><input name="date"><input name="amount"><textarea name="items"></textarea></form><form id="profile"><input id="nickname"></form></div>
+<noscript>Для корзины нужен JavaScript. Можно написать продавцу напрямую: <a href="https://t.me/KindKengoo">@KindKengoo</a>.</noscript></main></body></html>
