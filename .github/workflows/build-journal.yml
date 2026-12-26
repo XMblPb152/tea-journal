@@ -1,0 +1,38 @@
+name: Build tea journal views
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'data/purchases.json'
+      - 'data/reviews.json'
+      - 'scripts/build_journal.py'
+      - '.github/workflows/build-journal.yml'
+permissions:
+  contents: write
+concurrency:
+  group: tea-journal-data-main
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+      - name: Generate and validate views
+        run: |
+          python3 scripts/build_journal.py
+          node --check site.js
+          sha256sum site.js README.md collection.md > /tmp/tea-journal-views.sha256
+          python3 scripts/build_journal.py
+          sha256sum -c /tmp/tea-journal-views.sha256
+          git diff --check
+      - name: Commit only generated views
+        run: |
+          git add -- site.js README.md collection.md
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Regenerate tea journal views'
+          git push origin HEAD:main
