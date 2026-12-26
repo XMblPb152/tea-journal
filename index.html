@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Чайные Дегустации Дяди Серёжи · 茶記</title>
 <link rel="stylesheet" href="./site.css">
+<link rel="stylesheet" href="./tea-portal.css">
 <style>
-.catalog-link{display:inline-flex;align-items:center;min-height:44px;padding:0 .6rem}
 .draft-download{display:block;margin-bottom:8px;min-height:44px}
 #tastingCards:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:12px;align-items:start;margin:12px 0}
 #tastingCards[hidden],#reviewTable[hidden]{display:none}
@@ -18,6 +18,7 @@
 .tasting-card dt{margin-top:.55rem;font-weight:600}
 .tasting-card dd{margin:0;white-space:pre-wrap}
 .tasting-card a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:720px){main>.bar>nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <script defer src="./site.js"></script>
 <script defer src="./tasting.js"></script>
@@ -28,14 +29,15 @@
 <p data-text="siteSubtitle">Личный журнал дегустаций китайского чая: особенности заварки, вкусовой профиль, состояние и оценки</p>
 <div class="ornament">品茶 · 靜心 · 記錄 <span aria-hidden="true">茶記</span></div>
 </header>
-<div class="bar"><nav aria-label="Разделы"><button id="reviewsTab" aria-pressed="true">Мои дегустации</button><button id="receiptsTab" aria-pressed="false">Чеки (1)</button><a class="catalog-link" href="./catalog.html">Справочник</a></nav><div class="controls" id="filters"><input id="search" type="search" placeholder="Поиск по отзывам…" aria-label="Поиск по отзывам"><select id="rating" aria-label="Фильтр по оценке"><option value="">Все оценки</option></select><button id="edit" aria-pressed="false">Редактировать</button></div></div>
+<div class="portal-nav" aria-label="Чайный портал"><a class="portal-button" href="./catalog.html">Чайный каталог</a><a href="./my-tea.html">Мой чай</a><a href="./club.html">Чайный клуб</a></div>
+<div class="bar"><nav aria-label="Разделы журнала"><button id="reviewsTab" aria-pressed="true">Мои дегустации</button><button id="receiptsTab" aria-pressed="false">Чек Дяди Серёжи</button></nav><div class="controls" id="filters"><input id="search" type="search" placeholder="Поиск по отзывам…" aria-label="Поиск по отзывам"><select id="rating" aria-label="Фильтр по оценке"><option value="">Все оценки</option></select><button id="edit" aria-pressed="false">Редактировать</button></div></div>
 <section id="reviewsPanel" aria-label="Мои дегустации">
 <div class="controls editbar" id="editbar" hidden><span>Нажмите на выделенное поле. Правки сохраняются только в этом браузере.</span><button id="add">Добавить чай</button><button id="reset">Сбросить правки</button><span id="status" role="status"></span></div>
 <div id="tastingCards" hidden></div>
 <div class="card scroll" id="reviewTable" tabindex="0" aria-label="Таблица отзывов"><table><thead><tr><th>Дата отзыва</th><th>Чай и дерево</th><th>Цена</th><th>Место чаепития</th><th>Особенности заварки</th><th>Аромат и вкус</th><th>Состояние</th><th>Оценка</th><th>Надо брать</th><th id="actions" hidden>Действия</th></tr></thead><tbody id="reviews"></tbody></table></div>
 <section class="card legend"><h2 data-text="legendTitle">Шкала оценок</h2><ul id="scale"></ul></section>
 </section>
-<section id="receiptsPanel" aria-label="Чеки" hidden>
+<section id="receiptsPanel" aria-label="Чек Дяди Серёжи" hidden>
 <button class="card receipt" id="openReceipt"></button>
 <section id="detail" hidden><div class="bar"><h2 id="receiptTitle"></h2><button id="back">← Все чеки</button></div><div class="card scroll" tabindex="0" aria-label="Позиции чека"><table class="receipt-table"><thead><tr><th>Чай</th><th>Вес</th><th>Стоимость</th><th>Цена за 1 г</th></tr></thead><tbody id="items"></tbody></table><p class="summary" id="total"></p></div></section>
 </section>

@@ -1,47 +1,6 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Чайный справочник</title><link rel="stylesheet" href="./site.css">
-<style>
-.grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:12px}.grid li,#order{padding:12px;min-width:0;overflow-wrap:anywhere}.grid h2{margin:0 0 6px;font-size:1.04rem}.grid p{margin:.35rem 0}.grid img{width:88px;height:72px;object-fit:cover;border-radius:8px}.grid summary,#order>summary{cursor:pointer;min-height:44px;padding:10px 0;box-sizing:border-box}.catalog-controls{display:flex;flex-wrap:wrap;gap:8px}.catalog-controls label{flex:1 1 11rem;min-width:0}.catalog-controls input,.catalog-controls select{display:block;width:100%;min-height:44px;box-sizing:border-box}main button{min-height:44px}#order input{width:6rem;min-height:44px}#order li{margin:.45rem 0}
-</style></head><body><main>
-<header class="card masthead"><a href="./">← Чайные дегустации и чеки</a><h1>Чайный справочник</h1><p>Магазин «Состояние» · зимнее обновление 2027. Цены для корзины из прайса, не из старого чека.</p>
-<div class="catalog-controls"><label>Список<select id="mode"><option value="shop">Ассортимент магазина</option><option value="receipt">Чаи из чека</option></select></label><label>Раздел<select id="category"><option value="">Все разделы</option></select></label><label>Поиск<input id="query" type="search" placeholder="Например, Да Хун Пао"></label></div></header>
-<details class="card" id="order"><summary id="orderTitle">Корзина</summary><p>Это список для заказа, а не оформленная покупка. Наличие и итог уточняй у продавца.</p><ul id="orderRows"></ul><p id="total"></p><button id="download" type="button" disabled>Скачать заказ (.txt)</button></details>
-<p id="status" role="status">Загрузка…</p><ul class="grid" id="results" aria-label="Карточки чаёв"></ul><noscript>Для справочника и корзины нужен JavaScript.</noscript>
-</main><script>
-'use strict';
-const $=id=>document.getElementById(id), storage='tea-journal-order-sostoyanie-winter-2027-v1';
-const node=(tag,text)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;return el};
-const normalize=v=>v.toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/\s+/g,' ').trim();
-const money=n=>n.toLocaleString('ru-RU')+' ₽';
-const qty=(offer,count)=>count+' '+(offer.unit==='г'?'г':offer.unit==='шт.'?'шт.':'уп.');
-const unit=offer=>offer.unit==='г'?'1 г':offer.unit==='шт.'?'шт.':offer.unit;
-const shop='Магазин «Состояние»';
-async function read(path){const r=await fetch('./data/'+path);if(!r.ok)throw Error(path);return r}
-const rows=(path,key)=>read(path).then(r=>r.json()).then(data=>{if(data.version!==1||!Array.isArray(data[key]))throw Error(path);return data[key]});
-function parse(text){let category='',about='';const list=[];for(const line of text.trim().split(/\r?\n/)){if(!line.trim())continue;if(line.startsWith('#')){[category,about]=line.slice(1).split('|');continue}const [raw,name,format,note]=line.split('|').map(s=>s.trim());const price=Number(raw);if(!category||!name||!Number.isSafeInteger(price)||price<=0)throw Error('Прайс');list.push({id:`${category}:${name}`,name,price,category,unit:format||'г',about:note||about})}return list}
-function block(title,lines,links=[]){const d=node('details');d.append(node('summary',title),...lines.filter(Boolean).map(s=>node('p',s)));for(const [label,value] of links){try{const url=new URL(value);if(url.protocol==='https:'){const a=node('a',label+': '+url.hostname);a.href=url.href;d.append(a,node('br'))}}catch{}}return d}
-async function init(){
- const [offers,purchases,reviews,histories,recipes]=await Promise.all([read('sostoyanie-winter-2027.txt').then(r=>r.text()).then(parse).catch(()=>null),rows('purchases.json','purchases').catch(()=>null),rows('reviews.json','reviews').catch(()=>[]),rows('tea-histories.json','histories').catch(()=>[]),rows('tea-brewing.json','recipes').catch(()=>[])]);
- const key=(a,b)=>a+'-'+b, byId=new Map((offers||[]).map(o=>[o.id,o]));
- const bought=(purchases||[]).flatMap(p=>p.items.map(i=>({...i,shop:p.shop,id:key(p.id,i.id)})));
- const boughtByName=new Map(bought.map(i=>[normalize(i.name),i]));
- const notes=new Map(histories.map(h=>[key(h.purchaseId,h.itemId),h])), photos=new Map(reviews.map(r=>[key(r.purchaseId,r.itemId),r]));
- const brewing=new Map(recipes.flatMap(r=>r.itemIds.map(id=>[key(r.purchaseId,id),r])));
- for(const c of new Set((offers||[]).map(o=>o.category))){const option=node('option',c);option.value=c;$('category').append(option)}
- const basket=new Map();let saved={};try{saved=JSON.parse(localStorage.getItem(storage))||{}}catch{}
- for(const [id,n] of Object.entries(saved)){if(byId.has(id)&&Number.isInteger(n)&&n>0&&n<=9999)basket.set(id,n)}
- function save(){try{localStorage.setItem(storage,JSON.stringify(Object.fromEntries(basket)))}catch{}}
- function showOrder(){let total=0;$('orderRows').replaceChildren();for(const [id,n] of basket){const o=byId.get(id),li=node('li'),amount=node('input'),label=node('label',o.name+' · ');amount.type='number';amount.inputMode='numeric';amount.min='1';amount.max='9999';amount.step='1';amount.value=n;label.append(amount,document.createTextNode(' '+qty(o,n).split(' ').at(-1)));const sub=node('span',' · '+money(n*o.price));total+=n*o.price;
- amount.onchange=()=>{const v=amount.valueAsNumber;if(!Number.isInteger(v)||v<1||v>9999){amount.value=basket.get(id);return}basket.set(id,v);save();sub.textContent=' · '+money(v*o.price);showTotal()};
- const del=node('button','Убрать');del.type='button';del.onclick=()=>{basket.delete(id);save();showOrder()};li.append(label,sub,document.createTextNode(' '),del);$('orderRows').append(li)}$('download').disabled=!basket.size;$('orderTitle').textContent=`Корзина (${basket.size})`;showTotal(total)}
- function showTotal(total=[...basket].reduce((sum,[id,n])=>sum+byId.get(id).price*n,0)){$('total').textContent=basket.size?'Расчётный итог: '+money(total):'Пока пусто.'}
- $('download').onclick=()=>{let total=0;const lines=[shop,'Зимнее обновление 2027 — список для заказа',''];for(const [id,n] of basket){const o=byId.get(id),sum=n*o.price;total+=sum;lines.push(`${o.name} [${o.category}] — ${qty(o,n)} × ${money(o.price)}/${unit(o)} = ${money(sum)}`)}lines.push('','Расчётный итог: '+money(total),'Пожалуйста, подтвердите наличие и цены.');const url=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));const a=node('a');a.href=url;a.download='заказ-состояние.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)};
- function card(tea,isShop){const li=node('li');li.className='card';const old=isShop?boughtByName.get(normalize(tea.name)):tea, photo=photos.get(old?.id);li.append(node('h2',tea.name));
- const img=node('img');img.loading='lazy';img.alt='';img.src='./tea-plant.svg';const caption=node('p','Иллюстрация · фото сорта пока нет');if(photo?.treeImg){try{const url=new URL(photo.treeImg);if(url.protocol==='https:'){img.onerror=()=>{img.onerror=null;img.src='./tea-plant.svg';img.alt='';caption.textContent='Иллюстрация · фото не загрузилось'};img.alt=photo.treeTitle||'Фото из журнала';img.src=url.href;caption.textContent='Фото из журнала'}}catch{}}
- li.append(img,caption,node('p',isShop?shop:tea.shop));if(isShop){li.append(node('p',tea.category+' · '+money(tea.price)+' / '+unit(tea)),node('p','По прайсу: '+tea.about));const add=node('button','В корзину');add.type='button';add.onclick=()=>{basket.set(tea.id,Math.min(9999,(basket.get(tea.id)||0)+(tea.unit==='г'?25:1)));save();showOrder();$('order').open=true;$('status').textContent='В корзине: '+tea.name+' — '+qty(tea,basket.get(tea.id))};li.append(add)}
- const h=notes.get(old?.id),r=brewing.get(old?.id);if(h)li.append(block('История и происхождение',[h.text],[['Источник',h.source]]));if(r)li.append(block('Как заваривать',['Стартовый рецепт для типа чая, не инструкция к партии.','Проливы: '+r.steeps,r.mug?'Кружка: '+r.mug:'','Готовый настой каждый раз сливай полностью.',r.tip],[['О проливах',r.source],['О кружке',r.mugSource]]));return li}
- function render(){const isShop=$('mode').value==='shop',cat=$('category').value,q=normalize($('query').value);$('category').disabled=!isShop;const all=isShop?offers:purchases===null?null:bought;const found=(all||[]).filter(o=>(!isShop||!cat||o.category===cat)&&normalize(o.name).includes(q));$('results').replaceChildren(...found.map(o=>card(o,isShop)));$('status').textContent=all===null?'Не удалось загрузить список. Обнови страницу.':`Найдено: ${found.length} из ${all.length}`}
- $('mode').onchange=$('category').onchange=render;$('query').oninput=render;showOrder();render();
-}
-init().catch(()=>{$('status').textContent='Не удалось загрузить справочник. Обнови страницу.'});
-</script></body></html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Чайный каталог</title><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="tea-portal.css"><script defer src="tea-portal.js"></script></head><body data-page="catalog"><main>
+<header class="card masthead"><a href="./">Журнал Дяди Серёжи</a><h1>Чайный каталог</h1><p>Ассортимент «Состояния», истории чаёв и советы по завариванию</p><a class="portal-button" href="my-tea.html" id="personal">Мой чай</a></header>
+<div class="portal-controls"><label>Поиск <input id="query" type="search" placeholder="Название чая"></label><label>Раздел <select id="category"><option value="">Все разделы</option></select></label></div>
+<p id="status" role="status">Загрузка каталога…</p><section class="portal-grid" id="catalog" aria-label="Карточки чаёв"></section><noscript>Для каталога нужен JavaScript.</noscript>
+</main></body></html>
