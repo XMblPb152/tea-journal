@@ -1,126 +1,14 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Чайные Дегустации Дяди Серёжи · 茶記</title>
-<link rel="stylesheet" href="./site.css"><link rel="stylesheet" href="./tea-portal.css"><link rel="stylesheet" href="./portal-nav.css">
-<style>
-.draft-download{display:block;margin-bottom:8px;min-height:44px}
-#tastingCards:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:12px;align-items:start;margin:12px 0}
-#tastingCards[hidden],#reviewTable[hidden]{display:none}
-.tasting-card{padding:14px;min-width:0;overflow-wrap:anywhere}
-.tasting-card h2{margin:0 0 .45rem;font-size:1.15rem}
-.tasting-card p{margin:.35rem 0}
-.tasting-card summary{min-height:44px;box-sizing:border-box;padding:11px 0;cursor:pointer}
-.tasting-card dl{margin:0 0 .65rem}
-.tasting-card dt{margin-top:.55rem;font-weight:600}
-.tasting-card dd{margin:0;white-space:pre-wrap}
-.tasting-card a{display:inline-flex;align-items:center;min-height:44px}
-@media(max-width:720px){main>.bar>nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style><script defer src="./site.js"></script><script defer src="./tasting.js"></script></head>
-<body><main>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Мой чайный день · Чайное состояние</title><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="tea-portal.css"><link rel="stylesheet" href="portal-nav.css"><style>
+main{max-width:780px}.day-brand{display:block;color:var(--soft);font-size:.88rem;margin:4px 0 16px}.day-hero{padding:clamp(20px,5vw,36px);border-top:3px solid var(--gold);margin-bottom:16px}.day-hero h1{font-size:clamp(30px,7vw,46px);margin:8px 0 12px}.day-hero p{margin:8px 0 18px}.day-actions{display:flex;flex-wrap:wrap;gap:10px}.day-actions a,.day-link{display:inline-flex;align-items:center;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none}.day-actions .day-primary{background:var(--jade);color:var(--card);border-color:var(--jade)}.day-section{padding:20px;margin-bottom:16px;min-width:0;overflow-wrap:anywhere}.day-section h2{margin-bottom:10px}.day-section p{margin:8px 0 14px}.day-muted{color:var(--soft);font-size:.93rem}.day-favorites{list-style:none;padding:0;margin:0}.day-favorites li{border-top:1px solid var(--line);padding:12px 0}.day-favorites a{display:inline-flex;align-items:center;min-height:44px}.day-section a{overflow-wrap:anywhere}footer{margin-top:24px}@media(max-width:480px){.day-actions{display:grid}.day-actions a{justify-content:center}.day-section{padding:16px}}
+</style></head><body><main>
 <nav class="site-nav" aria-label="Разделы сайта"><a href="./" aria-current="page">Главная</a><a href="catalog.html">Каталог</a><a href="club.html">Клуб</a><a href="my-tea.html">Мой чай</a></nav>
-<header class="card masthead">
-<div class="brand"><img class="avatar" src="./avatar.webp" alt="Дядя Серёжа с чайником" width="64" height="64"><h1 data-text="siteTitle">Чайные Дегустации Дяди Серёжи</h1></div>
-<p data-text="siteSubtitle">Личный журнал дегустаций китайского чая: особенности заварки, вкусовой профиль, состояние и оценки</p>
-<div class="ornament">品茶 · 靜心 · 記錄 <span aria-hidden="true">茶記</span></div>
-</header>
-<div class="portal-nav" aria-label="Быстрые действия"><a class="portal-button" href="./catalog.html">Чайный каталог</a><a class="portal-button" href="./club.html#tasting">Записать дегустацию</a></div>
-<div class="bar"><nav aria-label="Разделы журнала"><button id="reviewsTab" aria-pressed="true">Мои дегустации</button><button id="receiptsTab" aria-pressed="false">Чек Дяди Серёжи</button></nav><div class="controls" id="filters"><input id="search" type="search" placeholder="Поиск по отзывам…" aria-label="Поиск по отзывам"><select id="rating" aria-label="Фильтр по оценке"><option value="">Все оценки</option></select><button id="edit" aria-pressed="false">Редактировать</button></div></div>
-<section id="reviewsPanel" aria-label="Мои дегустации">
-<div class="controls editbar" id="editbar" hidden><span>Нажмите на выделенное поле. Правки сохраняются только в этом браузере.</span><button id="add">Добавить чай</button><button id="reset">Сбросить правки</button><span id="status" role="status"></span></div>
-<div id="tastingCards" hidden></div>
-<div class="card scroll" id="reviewTable" tabindex="0" aria-label="Таблица отзывов"><table><thead><tr><th>Дата отзыва</th><th>Чай и дерево</th><th>Цена</th><th>Место чаепития</th><th>Особенности заварки</th><th>Аромат и вкус</th><th>Состояние</th><th>Оценка</th><th>Надо брать</th><th id="actions" hidden>Действия</th></tr></thead><tbody id="reviews"></tbody></table></div>
-<section class="card legend"><h2 data-text="legendTitle">Шкала оценок</h2><ul id="scale"></ul></section>
-</section>
-<section id="receiptsPanel" aria-label="Чек Дяди Серёжи" hidden>
-<button class="card receipt" id="openReceipt"></button>
-<section id="detail" hidden><div class="bar"><h2 id="receiptTitle"></h2><button id="back">← Все чеки</button></div><div class="card scroll" tabindex="0" aria-label="Позиции чека"><table class="receipt-table"><thead><tr><th>Чай</th><th>Вес</th><th>Стоимость</th><th>Цена за 1 г</th></tr></thead><tbody id="items"></tbody></table><p class="summary" id="total"></p></div></section>
-</section>
-<dialog id="photo" aria-labelledby="caption"><img id="large" alt=""><form method="dialog"><span id="caption"></span><button>Закрыть</button></form></dialog>
-<footer>Чайные Дегустации Дяди Серёжи · XMblPb152/tea-journal</footer>
-</main>
-<script>
-document.addEventListener('DOMContentLoaded',()=>{
-  const body=document.getElementById('reviews');
-  const cards=document.getElementById('tastingCards');
-  const table=document.getElementById('reviewTable');
-  const draftFields=['date','name','type','sub','pricePerGram','pricePack','place','brewing','taste','state','rating','mustBuy'];
-  function downloadDraft(review){
-    const data=Object.fromEntries(draftFields.map(key=>[key,key==='type'?teaType(review):review[key]??'']));
-    for(const key of ['source','vendor','priceKopecks'])if(Object.hasOwn(review,key))data[key]=review[key];
-    const filename=(String(data.name).toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'').slice(0,60)||'чай');
-    const blob=new Blob([JSON.stringify({format:'tea-journal-review',version:1,review:data},null,2)+'\n'],{type:'application/json;charset=utf-8'});
-    const url=URL.createObjectURL(blob);
-    const link=document.createElement('a');
-    link.href=url;
-    link.download=`черновик-${filename}.json`;
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),60000);
-  }
-  function addDraftButtons(){
-    for(const [index,row] of Array.from(body.rows).entries()){
-      const actions=row.cells[9],review=reviews[index];
-      if(!actions||!review||actions.querySelector('.draft-download'))continue;
-      const button=el('button','Скачать черновик','draft-download');
-      button.type='button';
-      button.addEventListener('click',()=>downloadDraft(review));
-      actions.prepend(button);
-    }
-  }
-  function cardFrom(row){
-    const [day,tea,price,place,brewing,taste,state,rating,buy]=row.cells;
-    if(!buy)return el('p',row.textContent,'tasting-card card');
-    const card=el('article',null,'tasting-card card');
-    const name=tea.querySelector('.tea-name').textContent.trim();
-    const type=tea.querySelector('.badge')?.textContent.trim();
-    const score=rating.textContent.trim();
-    card.append(el('h2',name||'Чай без названия'));
-    const meta=[day.textContent.trim(),type,score?`Оценка: ${score}/5`:'',buy.textContent.trim()].filter(Boolean);
-    if(meta.length)card.append(el('p',meta.join(' · ')));
-    const receiptLink=price.querySelector('a[href^="#"]');
-    const origin=receiptLink?receipt.shop:price.children[2]?.textContent.trim();
-    card.append(el('p','Где купил: '+(origin||'не указано')),el('p','Где пил: '+(place.textContent.trim()||'не указано')));
-    const fields=[['Как заваривал',brewing],['Аромат и вкус',taste],['Состояние',state]].map(([label,cell])=>[label,cell.textContent.trim()]).filter(([,value])=>value);
-    const photo=tea.querySelector('button.thumb');
-    if(fields.length||photo||receiptLink){
-      const detail=el('details');
-      detail.append(el('summary','Читать отзыв'));
-      if(fields.length){
-        const list=el('dl');
-        for(const [label,value] of fields)list.append(el('dt',label),el('dd',value));
-        detail.append(list);
-      }
-      if(photo){
-        const button=el('button','Посмотреть фото дерева');
-        button.type='button';
-        button.addEventListener('click',()=>photo.click());
-        detail.append(button);
-      }
-      if(receiptLink){
-        const link=el('a','Открыть позицию чека');
-        link.href=receiptLink.getAttribute('href');
-        link.addEventListener('click',event=>{
-          if(link.hash!==location.hash||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-          event.preventDefault();
-          followReceiptHash();
-        });
-        const line=el('p');
-        line.append(link);
-        detail.append(line);
-      }
-      card.append(detail);
-    }
-    return card;
-  }
-  function syncCards(){
-    const editMode=!document.getElementById('editbar').hidden;
-    document.getElementById('reviewsTab').textContent=`Мои дегустации (${reviews.length})`;
-    if(editMode)addDraftButtons();
-    cards.replaceChildren(...(editMode?[]:Array.from(body.rows,cardFrom)));
-    cards.hidden=editMode;
-    table.hidden=!editMode;
-  }
-  new MutationObserver(syncCards).observe(body,{childList:true});
-  syncCards();
-});
+<span class="day-brand">Чайные дегустации Дяди Серёжи</span>
+<header class="card day-hero"><span>Чайное состояние</span><h1>Мой чайный день</h1><p>Что завариваем сегодня? Выбери чай, найди свой рецепт и сохрани впечатления.</p><div class="day-actions"><a class="day-primary" href="club.html#tasting">Записать дегустацию</a><a href="catalog.html">Выбрать чай в каталоге</a></div></header>
+<section class="card day-section" aria-labelledby="recent-title"><h2 id="recent-title">Последние чаепития</h2><p>Здесь появятся твои личные дегустации после подключения входа на сайте.</p><p class="day-muted">Вход через Google ещё не доступен на сайте. Пока заметки сохраняются локально в Клубе: без привязки к аккаунту и без публикации. Общие дегустации не подставляются вместо твоих.</p><a class="day-link" href="club.html#notebook">Открыть дневник в этом браузере</a></section>
+<section class="card day-section" aria-labelledby="brew-title"><h2 id="brew-title">Что заварить</h2><p id="favorite-status" class="day-muted">Открой избранные чаи в «Моём чае» или выбери новый в каталоге.</p><ul id="day-favorites" class="day-favorites"></ul><a class="day-link" href="catalog.html">Открыть каталог</a><noscript><p>Для показа локального избранного включи JavaScript.</p></noscript></section>
+<section class="card day-section" aria-labelledby="fact-title"><h2 id="fact-title">Чайная заметка</h2><p>Тай Пин Хоу Куй узнают по длинным плоским листьям: в классической форме два листа обнимают почку. Рассматривать, как они раскрываются в воде, — отдельное удовольствие.</p><div class="day-actions"><a href="catalog.html#%D0%97%D0%B5%D0%BB%D1%91%D0%BD%D1%8B%D0%B9%20%D1%87%D0%B0%D0%B9%3A%D0%A2%D0%B0%D0%B9%20%D0%9F%D0%B8%D0%BD%20%D0%A5%D0%BE%D0%B9%20%D0%9A%D1%83%D0%B9%20(2026)">Найти чай и рецепт</a><a href="https://www.teavivre.com/info/manual-made-tai-ping-hou-kui.html">Источник факта</a></div></section>
+<footer>Чайное состояние · Заваривай. Замечай. Записывай.</footer>
+</main><script>
+(()=>{'use strict';const status=document.getElementById('favorite-status'),list=document.getElementById('day-favorites');function read(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}function render(){list.replaceChildren();const raw=read('tea-portal-profile-v1',''),name=typeof raw==='string'?raw.toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/\s+/g,' ').trim():'';const value=read('tea-portal-v1:favorites:'+encodeURIComponent(name),[]),ids=Array.isArray(value)?[...new Set(value.filter(x=>typeof x==='string'&&x.includes(':')))]:[];status.textContent=ids.length?'Избранное текущего локального профиля в этом браузере. Открой карточку и раздел «Как заваривать».':'Пока нет избранных чаёв в текущем локальном профиле. Отметь понравившиеся в каталоге — здесь появятся два из них.';for(const id of ids.slice(0,2)){const li=document.createElement('li'),a=document.createElement('a');a.textContent=id.startsWith('guide:')?'Чай из избранного':id.slice(id.indexOf(':')+1);a.href='catalog.html#'+encodeURIComponent(id);li.append(a);list.append(li)}}render();addEventListener('pageshow',render);addEventListener('storage',render)})();
 </script></body></html>
