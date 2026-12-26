@@ -13,10 +13,10 @@
 .catalog-grid img{display:block;width:88px;height:72px;object-fit:cover;border-radius:8px}
 .catalog-search{width:min(100%,28rem);min-height:44px;box-sizing:border-box;font:inherit}
 .catalog-back{display:inline-flex;align-items:center;min-height:44px}
-.catalog-history{grid-column:1/-1}
-.catalog-history summary{cursor:pointer;min-height:44px;line-height:1.3;padding:11px 0;box-sizing:border-box}
-.catalog-history p{font-size:.96rem;line-height:1.5}
-.catalog-history a{display:inline-flex;align-items:center;min-height:44px}
+.catalog-details{grid-column:1/-1}
+.catalog-details summary{cursor:pointer;min-height:44px;line-height:1.3;padding:11px 0;box-sizing:border-box}
+.catalog-details p{font-size:.96rem;line-height:1.5;margin:0 0 .45rem}
+.catalog-details a{display:inline-flex;align-items:center;min-height:44px;margin-right:.75rem;overflow-wrap:anywhere}
 </style>
 </head>
 <body><main>
@@ -54,25 +54,28 @@ function httpsURL(value) {
   try { const url = new URL(value); return url.protocol === 'https:' ? url.href : ''; }
   catch { return ''; }
 }
-function historyBlock(history) {
+function detailBlock(title, lines, sources) {
   const details = make('details');
-  details.className = 'catalog-history';
-  details.append(make('summary', 'История и происхождение'), make('p', history.text));
-  const source = httpsURL(history.source);
-  if (source) {
-    const link = make('a', 'Источник: ' + new URL(source).hostname.replace(/^www\./, ''));
+  details.className = 'catalog-details';
+  details.append(make('summary', title), ...lines.map(line => make('p', line)));
+  for (const [label, raw] of sources) {
+    const source = httpsURL(raw);
+    if (!source) continue;
+    const link = make('a', label + ': ' + new URL(source).hostname.replace(/^www\./, ''));
     link.href = source;
     details.append(link);
   }
   return details;
 }
 async function init() {
-  const [receipts, reviews, histories] = await Promise.all([
+  const [receipts, reviews, histories, recipes] = await Promise.all([
     read('./data/purchases.json', 'purchases'),
     read('./data/reviews.json', 'reviews').catch(() => []),
-    read('./data/tea-histories.json', 'histories').catch(() => null)
+    read('./data/tea-histories.json', 'histories').catch(() => null),
+    read('./data/tea-brewing.json', 'recipes').catch(() => null)
   ]);
   const notes = new Map((histories || []).map(h => [`${h.purchaseId}-${h.itemId}`, h]));
+  const brewing = new Map((recipes || []).flatMap(r => r.itemIds.map(id => [`${r.purchaseId}-${id}`, r])));
   const photos = new Map();
   for (const review of reviews) {
     const url = httpsURL(review.treeImg);
@@ -110,11 +113,18 @@ async function init() {
       info.append(make('h2', tea.name), make('p', tea.shop), caption);
       card.append(img, info);
       const history = notes.get(tea.id);
-      if (history?.text) card.append(historyBlock(history));
+      if (history?.text) card.append(detailBlock('История и происхождение', [history.text], [['Источник', history.source]]));
+      const recipe = brewing.get(tea.id);
+      if (recipe) {
+        const lines = ['Стартовый рецепт для этого типа чая, не инструкция к конкретной партии.', 'Проливы: ' + recipe.steeps];
+        if (recipe.mug) lines.push('Кружка: ' + recipe.mug);
+        lines.push('Готовый настой каждый раз сливай полностью.', recipe.tip);
+        card.append(detailBlock('Как заваривать', lines, [['О проливах', recipe.source], ['О заваривании в кружке', recipe.mugSource]]));
+      }
       results.append(card);
     }
     const count = matches.length ? `Показано: ${matches.length} из ${teas.length}` : `Поиск ничего не нашёл. Всего позиций: ${teas.length}.`;
-    status.textContent = histories === null ? `${count} Не удалось загрузить истории чаёв.` : count;
+    status.textContent = [count, histories === null ? 'Не удалось загрузить истории чаёв.' : '', recipes === null ? 'Не удалось загрузить рецепты.' : ''].filter(Boolean).join(' ');
   }
   search.disabled = false;
   search.addEventListener('input', render);
