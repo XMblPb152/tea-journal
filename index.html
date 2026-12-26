@@ -1,11 +1,6 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Чайные Дегустации Дяди Серёжи · 茶記</title>
-<link rel="stylesheet" href="./site.css">
-<link rel="stylesheet" href="./tea-portal.css">
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Чайные Дегустации Дяди Серёжи · 茶記</title>
+<link rel="stylesheet" href="./site.css"><link rel="stylesheet" href="./tea-portal.css"><link rel="stylesheet" href="./portal-nav.css">
 <style>
 .draft-download{display:block;margin-bottom:8px;min-height:44px}
 #tastingCards:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:12px;align-items:start;margin:12px 0}
@@ -19,17 +14,15 @@
 .tasting-card dd{margin:0;white-space:pre-wrap}
 .tasting-card a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:720px){main>.bar>nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<script defer src="./site.js"></script>
-<script defer src="./tasting.js"></script>
-</head>
+</style><script defer src="./site.js"></script><script defer src="./tasting.js"></script></head>
 <body><main>
+<nav class="site-nav" aria-label="Разделы сайта"><a href="./" aria-current="page">Главная</a><a href="catalog.html">Каталог</a><a href="club.html">Клуб</a><a href="my-tea.html">Мой чай</a></nav>
 <header class="card masthead">
 <div class="brand"><img class="avatar" src="./avatar.webp" alt="Дядя Серёжа с чайником" width="64" height="64"><h1 data-text="siteTitle">Чайные Дегустации Дяди Серёжи</h1></div>
 <p data-text="siteSubtitle">Личный журнал дегустаций китайского чая: особенности заварки, вкусовой профиль, состояние и оценки</p>
 <div class="ornament">品茶 · 靜心 · 記錄 <span aria-hidden="true">茶記</span></div>
 </header>
-<div class="portal-nav" aria-label="Чайный портал"><a class="portal-button" href="./catalog.html">Чайный каталог</a><a href="./my-tea.html">Мой чай</a><a href="./club.html">Чайный клуб</a></div>
+<div class="portal-nav" aria-label="Быстрые действия"><a class="portal-button" href="./catalog.html">Чайный каталог</a><a class="portal-button" href="./club.html#tasting">Записать дегустацию</a></div>
 <div class="bar"><nav aria-label="Разделы журнала"><button id="reviewsTab" aria-pressed="true">Мои дегустации</button><button id="receiptsTab" aria-pressed="false">Чек Дяди Серёжи</button></nav><div class="controls" id="filters"><input id="search" type="search" placeholder="Поиск по отзывам…" aria-label="Поиск по отзывам"><select id="rating" aria-label="Фильтр по оценке"><option value="">Все оценки</option></select><button id="edit" aria-pressed="false">Редактировать</button></div></div>
 <section id="reviewsPanel" aria-label="Мои дегустации">
 <div class="controls editbar" id="editbar" hidden><span>Нажмите на выделенное поле. Правки сохраняются только в этом браузере.</span><button id="add">Добавить чай</button><button id="reset">Сбросить правки</button><span id="status" role="status"></span></div>
@@ -130,5 +123,4 @@ document.addEventListener('DOMContentLoaded',()=>{
   new MutationObserver(syncCards).observe(body,{childList:true});
   syncCards();
 });
-</script>
-</body></html>
+</script></body></html>
