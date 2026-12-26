@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Чайные Дегустации Дяди Серёжи · 茶記</title>
 <link rel="stylesheet" href="./site.css">
+<style>
+.review-toggle-cell{display:none}
+@media(max-width:720px){
+  #reviews td.review-toggle-cell{display:block;grid-row:4}
+  #reviews .review-toggle-cell button{width:100%;min-height:44px;color:var(--jade)}
+  #reviews .review-collapsible:not(.review-expanded)>td:nth-child(n+4):nth-child(-n+7){display:none}
+}
+</style>
 <script defer src="./site.js"></script>
 </head>
 <body><main>
@@ -25,5 +33,34 @@
 </section>
 <dialog id="photo" aria-labelledby="caption"><img id="large" alt=""><form method="dialog"><span id="caption"></span><button>Закрыть</button></form></dialog>
 <footer>Чайные Дегустации Дяди Серёжи · XMblPb152/tea-journal</footer>
-</main></body>
-</html>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const body=document.getElementById('reviews');
+  function addToggles(){
+    if(!document.getElementById('editbar').hidden)return;
+    for(const [index,row] of Array.from(body.rows).entries()){
+      if(row.cells.length!==9)continue;
+      const details=Array.from(row.cells).slice(3,7);
+      details.forEach((cell,i)=>{cell.id=`review-details-${index}-${i}`});
+      const button=document.createElement('button');
+      button.type='button';
+      button.setAttribute('aria-controls',details.map(cell=>cell.id).join(' '));
+      function setExpanded(expanded){
+        row.classList.toggle('review-expanded',expanded);
+        button.setAttribute('aria-expanded',String(expanded));
+        button.textContent=expanded?'Свернуть отзыв':'Читать отзыв';
+      }
+      setExpanded(false);
+      button.addEventListener('click',()=>setExpanded(!row.classList.contains('review-expanded')));
+      const cell=row.insertCell();
+      cell.className='review-toggle-cell';
+      cell.append(button);
+      row.classList.add('review-collapsible');
+    }
+  }
+  new MutationObserver(addToggles).observe(body,{childList:true});
+  addToggles();
+});
+</script>
+</body></html>
