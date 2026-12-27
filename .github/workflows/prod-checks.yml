@@ -1,0 +1,30 @@
+name: PROD readiness checks
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  journal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check journal files and JavaScript syntax
+        run: |
+          set -eu
+          for f in personal/index.html personal/shelf.html personal/experience.js site.css portal-nav.css; do
+            test -s "$f" || { echo "Missing or empty: $f"; exit 1; }
+          done
+          node --check personal/experience.js
+          node --check site.js
+      - name: Validate data without logging contents
+        run: |
+          python3 -m json.tool data/purchases.json >/dev/null
+          python3 -m json.tool data/reviews.json >/dev/null
+      - run: echo 'Static checks passed. No deployment performed.' >> "$GITHUB_STEP_SUMMARY"
