@@ -1,8 +1,9 @@
 function createJournalStore(storage, notify) {
   const key = 'uncle-seryozha-tea-v2';
   const record = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+  const purchase = x => record(x) && Array.isArray(x.items) && x.items.every(record);
   const valid = x => record(x) &&
-    ['userReviews','userPurchases'].every(k => !(k in x) || (Array.isArray(x[k]) && x[k].every(record))) &&
+    ['userReviews','userPurchases'].every(k => !(k in x) || (Array.isArray(x[k]) && x[k].every(k === 'userPurchases' ? purchase : record))) &&
     ['flags','cart','consumed'].every(k => !(k in x) || record(x[k])) &&
     Object.values(x.flags || {}).every(record);
   let loaded = false, blocked = false, previous, current;
