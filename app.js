@@ -227,6 +227,9 @@
      ======================================================================== */
   function inferBroadType(category, name) {
     const s = norm(category + ' ' + name);
+    const label = norm(name);
+    if (/я ?бао бай ча/.test(label)) return 'Белый';
+    if (/я ?бао (хун ча|шай хун)|ruby18/.test(label)) return 'Красный';
     if (s.includes('уишань') || s.includes('гуандун') || s.includes('дань цун') || s.includes('дан цун') || s.includes('улун') || s.includes('те лохань') || s.includes('да хун пао') || s.includes('бан тянь') || s.includes('тайвань') || s.includes('дун дин') || s.includes('габа')) return 'Улуны';
     if (s.includes('шу пуэр') || s.includes('лао ча тоу') || s.includes('менхай') || s.includes('мэнхай')) return 'Шу пуэр';
     if (s.includes('шэн') || s.includes('мао ча') || s.includes('мэнсун') || s.includes('линцан')) return 'Шэн пуэр';
@@ -274,6 +277,10 @@
     return [...app.baseReviews, ...saved.userReviews].sort((a, b) =>
       String(b.date || '').localeCompare(String(a.date || ''))
     );
+  }
+
+  function purchaseUnitPrice(item) {
+    return Number.isFinite(item.price) && item.price >= 0 && Number.isFinite(item.grams) && item.grams > 0 ? item.price / item.grams : null;
   }
 
   function rebuildUnifiedModel() {
@@ -351,7 +358,7 @@
           name: item.name,
           category: cat,
           broadType: inferBroadType(cat, item.name),
-          price: item.grams > 0 ? Math.round(item.price / item.grams) : 0,
+          price: purchaseUnitPrice(item),
           unit: 'г',
           description: 'Приобретённая позиция, отсутствующая в текущем зимнем прайсе.',
           inStore: false,
@@ -516,7 +523,12 @@
     else if (mode === 'unrated') pool = pool.filter(t => t.isPurchased && !t.isTried);
     else if (mode === 'warm') pool = pool.filter(t => ['Улуны', 'Шу пуэр', 'Красный'].includes(t.broadType) && t.isPurchased);
     else if (mode === 'fresh') pool = pool.filter(t => ['Белый', 'Зелёный', 'Шэн пуэр'].includes(t.broadType));
-    if (!pool.length) pool = app.teas;
+    if (!pool.length) {
+      app.helperPick = null;
+      renderJournalView();
+      toast('Нет подходящих чаёв. Выбери другой фильтр.');
+      return;
+    }
     const pick = pool[Math.floor(Math.random() * pool.length)];
     app.helperPick = pick || null;
     renderJournalView();
