@@ -1,0 +1,92 @@
+name: Prepare journal storage integration
+on:
+  push:
+    branches: [dev]
+    paths: ['.github/workflows/prepare-journal-02.yml']
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Connect journal-storage.js to index.html and app.js
+        run: |
+          set -eu
+          test "$(git hash-object app.js)" = 4552ce6a70994d02ee8753ba16c4e3da76dda872
+          test "$(git hash-object index.html)" = 60b3b6b3163bae6836cd424b294e91781d513fa6
+          node <<'JS'
+          const fs = require('fs'), assert = require('node:assert/strict');
+          function edit(text, from, to) {
+            assert.equal(text.split(from).length, 2, 'Anchor mismatch: ' + from);
+            return text.replace(from, () => to);
+          }
+
+          let html = fs.readFileSync('index.html', 'utf8');
+          html = edit(
+            html,
+            '  <script src="app.js" defer></script>',
+            '  <script src="journal-storage.js" defer></script>\n  <script src="app.js" defer></script>'
+          );
+          fs.writeFileSync('index.html', html);
+
+          let js = fs.readFileSync('app.js', 'utf8');
+          const oldStore = `  const memStore = new Map();
+  const Store = {
+    get(key, fallback) {
+      try {
+        const raw = window.localStorage.getItem(key);
+        if (raw != null) return JSON.parse(raw);
+      } catch {}
+      return memStore.has(key) ? memStore.get(key) : fallback;
+    },
+    set(key, val) {
+      memStore.set(key, val);
+      try {
+        window.localStorage.setItem(key, JSON.stringify(val));
+      } catch {}
+    }
+  };
+
+  const STORAGE_KEY = 'uncle-seryozha-tea-v2';`;
+
+          const newStore = `  const STORAGE_KEY = 'uncle-seryozha-tea-v2';
+  const memStore = new Map();
+  const journalStore = typeof createJournalStore === 'function'
+    ? createJournalStore(() => window.localStorage, msg => {
+        if (document.getElementById('toast-region')) toast(msg);
+      })
+    : null;
+  const Store = {
+    get(key, fallback) {
+      if (key === STORAGE_KEY && journalStore) return journalStore.load(fallback);
+      try {
+        const raw = window.localStorage.getItem(key);
+        if (raw != null) return JSON.parse(raw);
+      } catch {}
+      return memStore.has(key) ? memStore.get(key) : fallback;
+    },
+    set(key, val) {
+      if (key === STORAGE_KEY && journalStore) return journalStore.save(val);
+      memStore.set(key, val);
+      try {
+        window.localStorage.setItem(key, JSON.stringify(val));
+      } catch {}
+      return true;
+    }
+  };`;
+
+          js = edit(js, oldStore, newStore);
+          fs.writeFileSync('app.js', js);
+          JS
+          node --check journal-storage.js
+          node --check app.js
+          node storage.test.cjs
+          git diff --check
+          git diff -- index.html app.js
+      - name: Publish review branch only
+        run: |
+          git add index.html app.js
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'BUGFIX-02: connect journal-storage.js to index.html and app.js'
+          git push origin HEAD:refs/heads/fix/journal-02-connect
