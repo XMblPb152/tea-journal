@@ -1,0 +1,22 @@
+name: Journal storage tests
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev, main]
+permissions:
+  contents: read
+jobs:
+  storage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check syntax and run storage tests
+        run: |
+          set -eu
+          node --check app.js
+          node --check journal-storage.js
+          node storage.test.cjs
