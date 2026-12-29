@@ -4,9 +4,16 @@
   /* ========================================================================
      1. Safe Storage & Utilities
      ======================================================================== */
+  const STORAGE_KEY = 'uncle-seryozha-tea-v2';
   const memStore = new Map();
+  const journalStore = typeof createJournalStore === 'function'
+    ? createJournalStore(() => window.localStorage, msg => {
+        if (document.getElementById('toast-region')) toast(msg);
+      })
+    : null;
   const Store = {
     get(key, fallback) {
+      if (key === STORAGE_KEY && journalStore) return journalStore.load(fallback);
       try {
         const raw = window.localStorage.getItem(key);
         if (raw != null) return JSON.parse(raw);
@@ -14,14 +21,14 @@
       return memStore.has(key) ? memStore.get(key) : fallback;
     },
     set(key, val) {
+      if (key === STORAGE_KEY && journalStore) return journalStore.save(val);
       memStore.set(key, val);
       try {
         window.localStorage.setItem(key, JSON.stringify(val));
       } catch {}
+      return true;
     }
   };
-
-  const STORAGE_KEY = 'uncle-seryozha-tea-v2';
 
   const norm = v =>
     String(v ?? '')
