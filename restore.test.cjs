@@ -101,4 +101,29 @@ test('wrong shapes are refused', () => {
   assert.throws(() => preview(wrap({ flags: { favTea: { a: true } } }), { flags: [] }), /Неверные пометки в дневнике/);
   assert.throws(() => preview(wrap({}), null), /Не удалось прочитать дневник/);
 });
-console.log(passed + '/14 passed');
+test('legacy Analytics download restores into an empty browser', () => {
+  const file = JSON.stringify({exportedAt:'2026-12-30T15:23:00Z', saved:{...empty,userReviews:[review]}});
+  assert.deepEqual(preview(file,{}).next.userReviews,[review]);
+});
+test('unsupported versions cannot use the legacy route', () => {
+  assert.throws(()=>preview(JSON.stringify({exportedAt:'2026-12-30', version:2, saved:empty}),{}));
+});
+test('invalid rating does not break the feed', () => {
+  for (const rating of [-1,6,2.5]) assert.throws(()=>preview(wrap({userReviews:[{...review,rating}]}),empty),/оценка/);
+});
+test('only booleans are flags', () => {
+  assert.throws(()=>preview(wrap({flags:{favTea:{a:'false'}}}),empty),/пометки/);
+});
+test('quantities are finite nonnegative numbers', () => {
+  for(const key of ['consumed','cart']) for(const v of [-1,'1',null,{}]) {
+    assert.throws(()=>preview(wrap({[key]:{a:v}}),empty),/количество/);
+  }
+});
+test('bad or ambiguous receipt items are rejected', () => {
+  const row=purchase.items[0];
+  for(const items of [[row,row],[{...row,grams:-1}],[{...row,price:'unknown'}],[{...row,name:''}]]) {
+    assert.throws(()=>preview(wrap({userPurchases:[{...purchase,items}]}),empty));
+  }
+});
+assert.equal(passed,20);
+console.log(passed + '/20 passed');

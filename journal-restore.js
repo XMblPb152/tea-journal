@@ -11,9 +11,15 @@ function addMissing(target,incoming) {
   return {added,kept};
 }
 function preview(text,current) {
-  const b = JSON.parse(text, (k,v)=>{
+  let b = JSON.parse(text, (k,v)=>{
     assertSafe(!['__proto__','constructor','prototype'].includes(k),'Недопустимый ключ'); return v;
   });
+  // Старое меню «Аналитика» выгружало { exportedAt, saved } без заголовка v1.
+  if (obj(b) && Object.keys(b).length===2 && obj(b.saved) && typeof b.exportedAt==='string'
+      && Number.isFinite(Date.parse(b.exportedAt)) && Array.isArray(b.saved.userPurchases)
+      && Array.isArray(b.saved.userReviews)) {
+    b = { format:'tea-journal-backup', version:1, key:'uncle-seryozha-tea-v2', data:b.saved };
+  }
   assertSafe(obj(b) && b.format==='tea-journal-backup' && b.version===1 && b.key==='uncle-seryozha-tea-v2' && !b.damaged && obj(b.data),'Неверная копия');
   assertSafe(obj(current),'Не удалось прочитать дневник');
   const next=structuredClone(current), counts={};
@@ -26,6 +32,23 @@ function preview(text,current) {
     for(const [list,importing] of [[old,false],[incoming,true]]) for(const row of list){
       assertSafe(obj(row)&&((typeof row.id==='string'&&row.id.trim())||Number.isSafeInteger(row.id)),'Проверьте ID');
       if(key==='userPurchases') assertSafe(Array.isArray(row.items)&&row.items.every(obj),'Неверная покупка');
+      if (importing && key==='userPurchases') {
+        const ids = new Set();
+        for (const item of row.items) {
+          assertSafe((Number.isSafeInteger(item.id) || (typeof item.id==='string' && item.id.trim()))
+            && !ids.has(String(item.id)) && typeof item.name==='string' && item.name.trim(),'Проверьте позицию покупки');
+          ids.add(String(item.id));
+          for (const field of ['grams','price']) {
+            assertSafe(item[field]==null || (Number.isFinite(item[field]) && item[field]>=0),'Проверьте вес и цену');
+          }
+        }
+      }
+      if (importing && key==='userReviews') {
+        assertSafe(row.rating==null || (Number.isInteger(row.rating) && row.rating>=0 && row.rating<=5),'Неверная оценка');
+        for (const field of ['tea','alias','date','shop','teaId','notes','taste','state']) {
+          assertSafe(row[field]==null || typeof row[field]==='string','Неверное поле дегустации: '+field);
+        }
+      }
       const id=String(row.id),value=JSON.stringify(row);
       if(seen.has(id)){
         assertSafe(seen.get(id)===value,'Конфликт ID: '+id);
@@ -42,6 +65,7 @@ function preview(text,current) {
       if(!Object.hasOwn(b.data.flags,group)) continue;
       const incoming=b.data.flags[group];
       assertSafe(obj(incoming),'Неверные пометки в копии');
+      assertSafe(Object.values(incoming).every(v=>typeof v==='boolean'),'Неверное значение пометки');
       if(!Object.keys(incoming).length) continue;
       if(!Object.hasOwn(next,'flags')) next.flags={};
       assertSafe(obj(next.flags),'Неверные пометки в дневнике');
@@ -56,6 +80,7 @@ function preview(text,current) {
     if(!Object.hasOwn(b.data,key)) continue;
     const incoming=b.data[key];
     assertSafe(obj(incoming),'Неверный раздел копии: '+key);
+    assertSafe(Object.values(incoming).every(v=>Number.isFinite(v) && v>=0),'Неверное количество: '+key);
     if(!Object.keys(incoming).length) continue;
     if(!Object.hasOwn(next,key)) next[key]={};
     assertSafe(obj(next[key]),'Неверный раздел дневника: '+key);
@@ -88,7 +113,7 @@ function ask(message,confirmLabel) {
 if(typeof document!=='undefined') document.addEventListener('DOMContentLoaded',()=>{
  const area=document.querySelector('.topbar-actions'); if(!area)return;
  const btn=document.createElement('button'),input=document.createElement('input');
- btn.type='button';btn.textContent='Импорт JSON';input.type='file';input.accept='.json';input.hidden=true;area.append(btn,input);
+ btn.type='button';btn.id='journal-import';btn.textContent='Импорт JSON';input.type='file';input.accept='.json';input.hidden=true;area.append(btn,input);
  btn.onclick=()=>input.click();
  input.onchange=async()=>{
  const file=input.files[0];if(!file)return;input.value='';btn.disabled=true;
@@ -111,7 +136,7 @@ if(typeof document!=='undefined') document.addEventListener('DOMContentLoaded',(
  if(localStorage.getItem(backupKey)!==snapshot)throw Error('Копия не подтверждена.');
  if(!store.save(next)||localStorage.getItem(key)!==JSON.stringify(next))throw Error(warning||'Запись не подтверждена.');
  await ask('Импорт сохранён. Дневник перезагрузится.');location.reload();
- }catch(e){await ask(e.message)}finally{btn.disabled=false}
+ }catch(e){await ask(e instanceof SyntaxError?'Не удалось прочитать JSON. Проверьте файл копии.':e.message)}finally{btn.disabled=false}
  };
 });
 if(typeof module!=='undefined') module.exports={preview};

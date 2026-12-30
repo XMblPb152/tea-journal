@@ -1,43 +1,24 @@
 name: Optimize site avatar
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/optimize-avatar.yml'
 permissions:
-  contents: write
+  contents: read
 jobs:
   optimize:
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Install image tools
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends imagemagick webp
-      - name: Resize the original and switch the header image
+      - name: Verify the optimized avatar without writing to main
         run: |
           convert image-5.png -resize '288x288^' -gravity center -extent 288x288 -strip PNG32:/tmp/tea-avatar.png
-          cwebp -quiet -q 84 /tmp/tea-avatar.png -o avatar.webp
+          cwebp -quiet -q 84 /tmp/tea-avatar.png -o /tmp/tea-avatar.webp
           test "$(wc -c < avatar.webp)" -lt "$(wc -c < image-5.png)"
-          wc -c image-5.png avatar.webp
-          python3 - <<'PY'
-          from pathlib import Path
-          page = Path('index.html')
-          html = page.read_bytes()
-          old = b'<img class="avatar" src="./image-5.png"'
-          new = b'<img class="avatar" src="./avatar.webp"'
-          if html.count(old) == 1:
-              page.write_bytes(html.replace(old, new, 1))
-          elif html.count(new) != 1:
-              raise SystemExit('Expected one header avatar')
-          PY
-      - name: Commit only the avatar and its reference
-        run: |
-          git add -- avatar.webp index.html
-          if git diff --cached --quiet; then exit 0; fi
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Use a smaller WebP avatar on the site'
-          git push origin HEAD:main
+          wc -c image-5.png avatar.webp /tmp/tea-avatar.webp
+          grep -q 'src="avatar.webp"' index.html

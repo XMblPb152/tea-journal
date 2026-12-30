@@ -1,5 +1,12 @@
 # Чайный дневник
 
+[Дневник на DEV](https://xmblpb152.github.io/tea-journal/) · [Проверки и перенос записей](docs/BRANCH-AUDIT.md) · [План](docs/ROADMAP.md)
+
+Для проверки запустите `python3 -m http.server 8173 --bind 127.0.0.1` и откройте http://127.0.0.1:8173/.
+Для тестов в другом терминале: `npm ci`, `npm test`, `npx playwright install chromium --no-shell`, `npm run test:browser`.
+После правки JS или CSS выполните `node scripts/assets.cjs --write`, после изменения архивных записей — `python3 scripts/build_journal.py`.
+Личные файлы JSON и CSV не добавляйте в публичный репозиторий.
+
 Личный журнал дегустаций чая: параметры заваривания, вкусовые заметки, состояние и оценки.
 Полный список чаёв и цен хранится в [collection.md](collection.md).
 

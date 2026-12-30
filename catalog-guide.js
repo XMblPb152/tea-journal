@@ -1,6 +1,6 @@
 'use strict';
 (() => {
-const root=document.getElementById('catalog'); if(!root)return;
+const root=document.getElementById('catalog');
 const seen=new WeakSet(),norm=s=>s.trim().toLowerCase().replace(/ё/g,'е');
 const base='https://aotea.store/blogs/tea-blog/how-to-brew-tea-gongfu-vs-western-brewing-guide';
 const wuyi='https://hojotea.com/en-en/pages/about-wuyi-oolong';
@@ -50,6 +50,24 @@ const facts=[
 [/юй лан/,'Юй Лан Сян означает «аромат магнолии». «Нефритовая орхидея» в названии продавца — не точный ботанический перевод.','https://hojotea.com/en-en/products/o36'],
 [/цзинмай/,'Культурный ландшафт старых чайных лесов Цзинмая вошёл в список ЮНЕСКО в 2023 году. Там сохраняется выращивание чая под лесным пологом; это история региона, не сертификация этой партии.','https://whc.unesco.org/en/list/1665/']
 ];
+// Shared reference material. Do not infer personal impressions from the guide.
+window.teaGuide = (name, category) => {
+  const n=norm(name || ''), c=norm(category || '');
+  const key=type(n,c) || (/габа красная/.test(n) ? 'red' : '');
+  const profile=profiles[key];
+  const fact=facts.find(([pattern])=>pattern.test(n));
+  const source=({wuyi,dan:phoenix,white})[key] || (c==='hojo' && key==='shu' ? hojo : base);
+  return {
+    history: fact ? {text:fact[1], source:fact[2]} : profile ? {text:profile[0],source} : null,
+    brewing: profile ? {
+      steeps:profile[1], mug:profile[2], source:base,
+      tip:/dragon boat festival|цили/.test(n)
+        ? 'Рецепт относится к чайной основе. Для целой порции сверься с упаковкой.'
+        : 'Это ориентир для вида чая. Если настой слишком терпкий, сократи время пролива.'
+    } : null
+  };
+};
+if(!root)return;
 function el(p,t,s){const e=document.createElement(t);e.textContent=s;p.append(e);return e;}
 function block(p,s){const e=document.createElement('details');el(e,'summary',s);p.append(e);return e;}
 function source(p,s,u){const a=el(p,'a',s);a.href=u;}

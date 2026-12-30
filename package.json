@@ -1,0 +1,10 @@
+{
+  "name": "tea-journal",
+  "private": true,
+  "version": "3.0.0-rc.1",
+  "scripts": {
+    "test": "node storage.test.cjs && node backup.test.cjs && node restore.test.cjs",
+    "test:browser": "node scripts/browser.test.cjs"
+  },
+  "devDependencies": { "playwright": "1.65.1" }
+}

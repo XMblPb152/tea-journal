@@ -5,7 +5,12 @@
      1. Safe Storage & Utilities
      ======================================================================== */
   const STORAGE_KEY = 'uncle-seryozha-tea-v2';
-  const memStore = new Map();
+  if (location.hostname === 'xmblpb152.github.io') {
+    const tag = document.createElement('span');
+    tag.className = 'dev-label';
+    tag.textContent = 'DEV';
+    document.querySelector('.brand-sub').append(tag);
+  }
   const journalStore = typeof createJournalStore === 'function'
     ? createJournalStore(() => window.localStorage, msg => {
         if (document.getElementById('toast-region')) toast(msg);
@@ -14,19 +19,21 @@
   const Store = {
     get(key, fallback) {
       if (key === STORAGE_KEY && journalStore) return journalStore.load(fallback);
-      try {
-        const raw = window.localStorage.getItem(key);
-        if (raw != null) return JSON.parse(raw);
-      } catch {}
-      return memStore.has(key) ? memStore.get(key) : fallback;
+      return fallback;
     },
     set(key, val) {
       if (key === STORAGE_KEY && journalStore) return journalStore.save(val);
-      memStore.set(key, val);
-      try {
-        window.localStorage.setItem(key, JSON.stringify(val));
-      } catch {}
-      return true;
+      // Never bypass the store's validation if its script did not load.
+      if (!document.getElementById('journal-save-status')) {
+        const warning = document.createElement('div');
+        warning.id = 'journal-save-status';
+        warning.dataset.state = 'error';
+        warning.className = 'alert-box';
+        warning.setAttribute('role','alert');
+        warning.textContent = 'Хранилище не загрузилось. Изменения только в памяти. Скачай копию перед обновлением страницы.';
+        document.querySelector('.topbar').after(warning);
+      }
+      return false;
     }
   };
 
@@ -37,8 +44,12 @@
       .replace(/\s+/g, ' ')
       .trim();
 
-  const money = n =>
-    Number(n || 0).toLocaleString('ru-RU', { maximumFractionDigits: 0 }) + ' ₽';
+  const money = n => n == null || !Number.isFinite(Number(n)) ? '—' :
+    Number(n).toLocaleString('ru-RU', { maximumFractionDigits: 2 }) + ' ₽';
+
+  const localDate = (date = new Date()) => [date.getFullYear(), date.getMonth()+1, date.getDate()]
+    .map(n => String(n).padStart(2,'0')).join('-');
+  const stars = value => Number.isInteger(Number(value)) && value >= 1 && value <= 5 ? Number(value) : 0;
 
   const numFmt = n =>
     Number(n || 0).toLocaleString('ru-RU', { maximumFractionDigits: 1 });
@@ -126,8 +137,9 @@
   saved.userPurchases = Array.isArray(saved.userPurchases) ? saved.userPurchases : [];
 
   function persist() {
-    Store.set(STORAGE_KEY, saved);
+    return Store.set(STORAGE_KEY, saved);
   }
+  window.journalSnapshot = () => JSON.stringify(saved);
 
   const app = {
     view: 'journal',
@@ -150,6 +162,7 @@
     shopQtys: {},
 
     myteaTab: 'shelf',
+    calendarMonth: localDate().slice(0,7),
 
     // Loaded base data
     basePurchases: [],
@@ -182,6 +195,7 @@
     modalTitle.textContent = title;
     modalBody.innerHTML = '';
     renderFn(modalBody);
+    modalBody.scrollTop = 0;
     backdrop.hidden = false;
     document.body.style.overflow = 'hidden';
     document.getElementById('modal-close').focus();
@@ -235,6 +249,13 @@
   function inferBroadType(category, name) {
     const s = norm(category + ' ' + name);
     const label = norm(name);
+    if (/габа красная/.test(label)) return 'Красный';
+    if (/шэн пуэр/.test(s) || /шэн из/.test(label)) return 'Шэн пуэр';
+    if (/^юу сян лао цун$/.test(label)) return 'Улуны';
+    if (/дун фан мэй жень/.test(label)) return 'Улуны';
+    if (norm(category)==='hojo' && /да ча тоу|гуо ган|мей зе цинь/.test(label)) return 'Шу пуэр';
+    if (norm(category).includes('сферическая скрутка')) return 'Улуны';
+    if (norm(category)==='из личной коллекции' && /^менхай \(2018\)$/.test(label)) return 'Другие';
     if (/я ?бао бай ча/.test(label)) return 'Белый';
     if (/я ?бао (хун ча|шай хун)|ruby18/.test(label)) return 'Красный';
     if (s.includes('уишань') || s.includes('гуандун') || s.includes('дань цун') || s.includes('дан цун') || s.includes('улун') || s.includes('те лохань') || s.includes('да хун пао') || s.includes('бан тянь') || s.includes('тайвань') || s.includes('дун дин') || s.includes('габа')) return 'Улуны';
@@ -378,10 +399,16 @@
     }
 
     // Attach reviews & computed metrics to each tea
+    const knownTeaIds = new Set(unified.map(t => t.id));
     for (const tea of unified) {
+      if (tea.inStore && window.teaGuide) {
+        const guide = window.teaGuide(tea.name,tea.category);
+        tea.history ||= guide.history;
+        tea.brewing ||= guide.brewing;
+      }
       const teaReviews = reviews.filter(r => {
-        if (r.teaId && r.teaId === tea.id) return true;
-        if (tea.refKey && r.purchaseId && r.itemId && `${r.purchaseId}-${r.itemId}` === tea.refKey) return true;
+        if (r.teaId && knownTeaIds.has(r.teaId)) return r.teaId === tea.id;
+        if (r.purchaseId && r.itemId) return tea.purchases.some(p => p.key === `${r.purchaseId}-${r.itemId}`);
         if (norm(r.tea || r.alias) === norm(tea.name)) return true;
         return false;
       });
@@ -390,7 +417,7 @@
       tea.photo = photoRev ? safeURL(photoRev.treeImg) : '';
       tea.photoAlt = photoRev?.treeTitle || tea.name;
 
-      const scores = teaReviews.map(r => Number(r.rating)).filter(n => n >= 1 && n <= 5);
+      const scores = teaReviews.map(r => stars(r.rating)).filter(Boolean);
       tea.avgRating = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : 0;
       tea.isPurchased = tea.purchases.length > 0;
       tea.isTried = teaReviews.length > 0 || Boolean(saved.flags.triedTea[tea.id]);
@@ -404,19 +431,22 @@
   }
 
   async function loadAllData() {
+    const missing = [];
     const fetchJson = async (path, key) => {
       try {
-        const res = await fetch(path);
-        if (!res.ok) return [];
+        const res = await fetch(path, {cache:'no-cache'});
+        if (!res.ok) throw Error();
         const data = await res.json();
-        return Array.isArray(data[key]) ? data[key] : [];
+        if (!Array.isArray(data[key])) throw Error();
+        return data[key];
       } catch {
+        missing.push(key);
         return [];
       }
     };
 
     const [catalogText, purchases, reviews, histories, recipes] = await Promise.all([
-      fetch('data/sostoyanie-winter-2027.txt').then(r => (r.ok ? r.text() : '')).catch(() => ''),
+      fetch('data/sostoyanie-winter-2027.txt',{cache:'no-cache'}).then(r => (r.ok ? r.text() : '')).catch(() => ''),
       fetchJson('data/purchases.json', 'purchases'),
       fetchJson('data/reviews.json', 'reviews'),
       fetchJson('data/tea-histories.json', 'histories'),
@@ -424,6 +454,13 @@
     ]);
 
     app.offers = catalogText ? parseCatalogTxt(catalogText) : [];
+    if (!app.offers.length || missing.length) {
+      const alert = document.createElement('div');
+      alert.className = 'alert-box';
+      alert.setAttribute('role','alert');
+      alert.textContent = 'Не все справочники загрузились. Показатели могут быть неполными. Проверь соединение и обнови страницу.';
+      document.querySelector('main').prepend(alert);
+    }
     app.basePurchases = purchases;
 
     // Normalize base reviews
@@ -546,7 +583,7 @@
     const reviews = getAllReviews();
     const purchasedTeas = app.teas.filter(t => t.isPurchased);
     const triedPurchased = purchasedTeas.filter(t => t.isTried);
-    const rated = reviews.filter(r => Number(r.rating) >= 1);
+    const rated = reviews.filter(r => stars(r.rating));
     const avg = rated.length
       ? rated.reduce((s, r) => s + Number(r.rating), 0) / rated.length
       : 0;
@@ -578,7 +615,7 @@
     // Group by month
     const groups = new Map();
     for (const r of filtered) {
-      const ym = String(r.date || '2026-12').slice(0, 7);
+      const ym = String(r.date || 'Без даты').slice(0, 7);
       if (!groups.has(ym)) groups.set(ym, []);
       groups.get(ym).push(r);
     }
@@ -752,7 +789,7 @@
   }
 
   function renderTastingCardHTML(r) {
-    const rating = Number(r.rating) || 0;
+    const rating = stars(r.rating);
     const starsStr = rating ? '★'.repeat(rating) + '☆'.repeat(5 - rating) : '';
     const tasteTags = String(r.taste || '')
       .split(',')
@@ -803,6 +840,7 @@
               ${r.place ? `<div><strong>Место:</strong> ${esc(r.place)}</div>` : ''}
               ${r.vessel ? `<div><strong>Посуда:</strong> ${esc(r.vessel)}</div>` : ''}
               ${r.dose ? `<div><strong>Граммовка:</strong> ${esc(r.dose)} г${r.temp ? ' · ' + esc(r.temp) + ' °C' : ''}</div>` : ''}
+              ${Number.isFinite(r.cost) ? `<div><strong>Стоимость чаепития:</strong> ${money(r.cost)}</div>` : ''}
               ${r.aroma ? `<div><strong>Аромат:</strong> ${esc(r.aroma)}</div>` : ''}
               ${r.weight || r.price ? `<div><strong>Покупка:</strong> ${r.weight ? esc(r.weight) + ' г' : ''}${r.price ? ' · ' + money(r.price) : ''}</div>` : ''}
             </div>
@@ -850,13 +888,13 @@
     });
     root.querySelectorAll('[data-repeat-rev]').forEach(btn => {
       btn.onclick = () => {
-        const r = getAllReviews().find(x => x.id === btn.dataset.repeatRev);
+        const r = getAllReviews().find(x => String(x.id) === btn.dataset.repeatRev);
         if (r) openTastingModal({ repeatFrom: r });
       };
     });
     root.querySelectorAll('[data-edit-rev]').forEach(btn => {
       btn.onclick = () => {
-        const r = saved.userReviews.find(x => x.id === btn.dataset.editRev);
+        const r = saved.userReviews.find(x => String(x.id) === btn.dataset.editRev);
         if (r) openTastingModal({ editReview: r });
       };
     });
@@ -864,9 +902,8 @@
       btn.onclick = () => {
         const id = btn.dataset.delRev;
         openConfirmModal('Удалить дегустацию?', 'Запись будет удалена из локального дневника.', () => {
-          saved.userReviews = saved.userReviews.filter(x => x.id !== id);
-          persist();
-          toast('Дегустация удалена');
+          saved.userReviews = saved.userReviews.filter(x => String(x.id) !== id);
+          if (persist()) toast('Дегустация удалена');
           renderCurrentView();
         });
       };
@@ -885,7 +922,7 @@
     const favs = all.filter(t => t.isFavorite);
     const wish = all.filter(t => t.isWishlist);
 
-    const broadTypes = ['all', 'Улуны', 'Шу пуэр', 'Шэн пуэр', 'Белый', 'Красный', 'Зелёный', 'Жёлтый', 'Эксклюзив / Фасовка'];
+    const broadTypes = ['all', ...new Set(all.map(t => t.broadType))];
     const sections = [...new Set(all.map(t => t.category))];
 
     const q = norm(app.mapQuery);
@@ -898,7 +935,7 @@
       if (app.mapTypeFilter !== 'all' && t.broadType !== app.mapTypeFilter) return false;
       if (app.mapCategory && t.category !== app.mapCategory) return false;
       if (q) {
-        const hay = norm([t.name, t.displayName, t.category, t.broadType, t.description].join(' '));
+        const hay = norm([t.name, t.displayName, t.category, t.broadType, t.description, t.history?.text, t.brewing?.steeps].join(' '));
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -915,7 +952,7 @@
         <div class="helper-top" style="margin-bottom:var(--space-2);">
           <div>
             <h1 class="section-title" style="font-size:var(--text-xl);">Чайная карта</h1>
-            <p class="tea-card-cat">Весь каталог «Состояния» и твоя личная коллекция с разделением по опыту и сортам</p>
+            <p class="tea-card-cat">Каталог «Состояния» и домашняя коллекция. Рисунки обозначают виды чая, а не конкретные партии.</p>
           </div>
           <div class="chip-row" style="margin:0;">
             <button type="button" class="chip ${app.mapViewMode === 'cards' ? 'is-active' : ''}" data-map-mode="cards">Карточки</button>
@@ -1056,6 +1093,7 @@
         app.mapTypeFilter = 'all';
         app.mapCategory = '';
         app.mapQuery = '';
+        app.mapSort = 'category';
         renderMapView();
       };
     }
@@ -1071,6 +1109,7 @@
         const id = b.dataset.toggleWish;
         saved.flags.wishlistTea[id] = !saved.flags.wishlistTea[id];
         persist();
+        rebuildUnifiedModel();
         renderMapView();
       };
     });
@@ -1096,18 +1135,25 @@
     }
   }
 
+  function teaIllustration(t) {
+    const index = ['Белый','Зелёный','Жёлтый','Улуны','Красный','Шу пуэр','Шэн пуэр','Эксклюзив / Фасовка'].indexOf(t.broadType);
+    return `<img class="tea-art" src="illustrations/tea-${index < 0 ? 8 : index}.webp" width="88" height="88" alt="" loading="lazy" decoding="async">`;
+  }
+
   function renderTeaCardHTML(t) {
     const inCompare = app.compareIds.includes(t.id);
     const totalGrams = t.purchases.reduce((s, p) => s + p.grams, 0);
     return `
       <article class="tea-card">
         <div class="tea-card-head">
+          ${teaIllustration(t)}
           <div>
             <h3 class="tea-card-title">${esc(t.displayName)}</h3>
             <div class="tea-card-cat">${esc(t.category)}</div>
+            ${t.price != null ? `<span class="tea-price">${money(t.price)}/${esc(priceUnitLabel(t))}</span>` : ''}
           </div>
-          ${t.price ? `<span class="tea-price">${money(t.price)}/${esc(priceUnitLabel(t))}</span>` : ''}
         </div>
+        <p class="tea-intro">${esc(t.history?.text || t.description)}</p>
 
         <div class="badge-row">
           <span class="badge badge-sage">${esc(t.broadType)}</span>
@@ -1121,7 +1167,7 @@
           <button type="button" class="btn-primary btn-sm" data-open-tea="${esc(t.id)}">Подробнее</button>
           <button type="button" class="btn-secondary btn-sm" data-quick-tasting="${esc(t.id)}">＋ Дегустация</button>
           <button type="button" class="chip ${t.isWishlist ? 'is-active' : ''}" data-toggle-wish="${esc(t.id)}" title="Хочу попробовать">${t.isWishlist ? '♥ Хочу' : '♡ Хочу'}</button>
-          <button type="button" class="chip ${inCompare ? 'is-active' : ''}" data-toggle-compare="${esc(t.id)}">${inCompare ? '✓ В сравнении' : '⇄'}</button>
+          <button type="button" class="chip ${inCompare ? 'is-active' : ''}" aria-pressed="${inCompare}" aria-label="Сравнить: ${esc(t.displayName)}" data-toggle-compare="${esc(t.id)}">${inCompare ? '✓ В сравнении' : '⇄'}</button>
         </div>
       </article>
     `;
@@ -1359,14 +1405,14 @@
       for (const item of bill.items) {
         const key = `${bill.id}-${item.id}`;
         const used = Math.max(0, Number(saved.consumed[key] || 0));
-        const rem = Math.max(0, Number(item.grams) - used);
+        const rem = Math.max(0, Number(item.grams || 0) - used);
         const pct = item.grams > 0 ? Math.round((rem / item.grams) * 100) : 0;
         const tea = app.teas.find(t => t.purchases.some(p => p.key === key));
         items.push({ bill, item, key, used, rem, pct, tea });
       }
     }
 
-    const totalGrams = items.reduce((s, x) => s + x.item.grams, 0);
+    const totalGrams = items.reduce((s, x) => s + Number(x.item.grams || 0), 0);
     const totalRem = items.reduce((s, x) => s + x.rem, 0);
 
     box.innerHTML = `
@@ -1374,7 +1420,7 @@
         <div class="kpi-box"><span class="kpi-num">${items.length}</span><span class="kpi-lbl">Позиций</span></div>
         <div class="kpi-box"><span class="kpi-num">${totalGrams} г</span><span class="kpi-lbl">Всего куплено</span></div>
         <div class="kpi-box"><span class="kpi-num">${totalRem} г</span><span class="kpi-lbl">Остаток</span></div>
-        <div class="kpi-box"><span class="kpi-num">~${Math.floor(totalRem / 6)}</span><span class="kpi-lbl">Чаепитий по 6 г</span></div>
+        <div class="kpi-box"><span class="kpi-num">~${Math.floor(totalRem / 7)}</span><span class="kpi-lbl">Чаепитий по 7 г</span></div>
       </div>
 
       <div class="tea-grid">
@@ -1387,12 +1433,12 @@
                 <h3 class="tea-card-title">${esc(x.tea?.displayName || x.item.name)}</h3>
                 <div class="tea-card-cat">${esc(x.bill.shop)} · ${esc(formatDate(x.bill.date))}</div>
               </div>
-              <span class="tea-price">${x.item.grams > 0 ? money(Math.round(x.item.price / x.item.grams)) + '/г' : ''}</span>
+              <span class="tea-price">${purchaseUnitPrice(x.item) != null ? money(purchaseUnitPrice(x.item)) + '/г' : ''}</span>
             </div>
             <div>
               <div class="bar-row-head" style="font-size:var(--text-xs);">
-                <span>Осталось: <strong>${x.rem} г</strong> из ${x.item.grams} г</span>
-                <span>~${Math.floor(x.rem / 6)} чаепитий</span>
+                <span>${x.item.grams == null ? 'Вес не указан' : `Осталось: <strong>${x.rem} г</strong> из ${esc(x.item.grams)} г`}</span>
+                <span>~${Math.floor(x.rem / 7)} чаепитий</span>
               </div>
               <div class="stock-track">
                 <div class="stock-fill ${x.pct <= 25 ? 'is-low' : ''}" style="width:${x.pct}%"></div>
@@ -1400,8 +1446,8 @@
             </div>
             <div class="tea-card-actions">
               ${x.tea ? `<button type="button" class="btn-primary btn-sm" data-open-timer="${esc(x.tea.id)}">Заварить</button>` : ''}
-              <button type="button" class="btn-secondary btn-sm" data-consume="${esc(x.key)}" data-delta="6" ${x.rem <= 0 ? 'disabled' : ''}>−6 г</button>
-              <button type="button" class="btn-ghost btn-sm" data-consume="${esc(x.key)}" data-delta="-6" ${x.used <= 0 ? 'disabled' : ''}>+6 г</button>
+              <button type="button" class="btn-secondary btn-sm" data-consume="${esc(x.key)}" data-delta="7" ${x.rem <= 0 ? 'disabled' : ''}>−7 г</button>
+              <button type="button" class="btn-ghost btn-sm" data-consume="${esc(x.key)}" data-delta="-7" ${x.used <= 0 ? 'disabled' : ''}>+7 г</button>
               ${x.tea ? `<button type="button" class="btn-ghost btn-sm" data-open-tea="${esc(x.tea.id)}">Карточка</button>` : ''}
             </div>
           </article>
@@ -1416,10 +1462,10 @@
     box.querySelectorAll('[data-consume]').forEach(b => {
       b.onclick = () => {
         const key = b.dataset.consume;
-        const delta = Number(b.dataset.delta);
-        saved.consumed[key] = Math.max(0, Number(saved.consumed[key] || 0) + delta);
-        persist();
-        toast(delta > 0 ? `Списано ${delta} г из запасов` : `Возвращено ${Math.abs(delta)} г`);
+        const entry = items.find(x => x.key === key);
+        const delta = Math.max(-entry.used, Math.min(entry.rem, Number(b.dataset.delta)));
+        saved.consumed[key] = entry.used + delta;
+        if (persist()) toast(delta > 0 ? `Списано ${delta} г из запасов` : `Возвращено ${Math.abs(delta)} г`);
         renderMyTeaView();
       };
     });
@@ -1448,8 +1494,8 @@
               diff !== 0
                 ? `<div class="alert-box">
                     <strong>Обнаружено расхождение по чеку: ${money(Math.abs(diff))}.</strong>
-                    Сохранённый итог чека — ${money(bill.reportedTotal)}, сумма 17 строк — ${money(calcSum)}.
-                    Ровно ${money(Math.abs(diff))} стоит позиция №6 «Фен Хуан Дан Цун Данчи» (25 г). Исходные данные сохранены без автоматических правок до твоей сверки.
+                    Итог по чеку: ${money(bill.reportedTotal)}, по строкам: ${money(calcSum)}.
+                    Исходные данные сохранены без автоматических правок до твоей сверки.
                   </div>`
                 : ''
             }
@@ -1459,12 +1505,12 @@
                 .map(i => {
                   const key = `${bill.id}-${i.id}`;
                   const tea = app.teas.find(t => t.purchases.some(p => p.key === key));
-                  const perG = i.grams > 0 ? Math.round(i.price / i.grams) : 0;
+                  const perG = purchaseUnitPrice(i);
                   return `
                     <div class="receipt-item">
                       <div>
                         <strong style="font-size:var(--text-sm);">${esc(i.id)}. ${esc(i.name)}</strong>
-                        <div class="tea-card-cat">${i.grams} г · ${perG ? perG + ' ₽/г' : ''}</div>
+                        <div class="tea-card-cat">${i.grams == null ? 'Вес не указан' : esc(i.grams)+' г'}${perG != null ? ' · '+money(perG)+'/г' : ''}</div>
                       </div>
                       <div style="display:flex;align-items:center;gap:var(--space-2);flex-shrink:0;">
                         <span class="tea-price">${money(i.price)}</span>
@@ -1494,7 +1540,7 @@
       for (const i of bill.items) {
         totalSpent += Number(i.price || 0);
         totalGrams += Number(i.grams || 0);
-        const bt = inferBroadType('', i.name);
+        const bt = app.teas.find(t => t.purchases.some(p => p.key === bill.id+'-'+i.id))?.broadType || inferBroadType('', i.name);
         byTypeSpent.set(bt, (byTypeSpent.get(bt) || 0) + Number(i.price || 0));
       }
     }
@@ -1517,19 +1563,21 @@
     const spentEntries = [...byTypeSpent.entries()].sort((a, b) => b[1] - a[1]);
     const maxSpent = spentEntries[0]?.[1] || 1;
 
-    // Calendar for December 2026
+    const month = app.calendarMonth;
+    const [year, number] = month.split('-').map(Number);
+    const offset = (new Date(year,number-1,1).getDay()+6)%7;
+    const days = new Date(year,number,0).getDate();
     const tastingDays = new Set(
       reviews
-        .filter(r => String(r.date || '').startsWith('2026-12'))
+        .filter(r => String(r.date || '').startsWith(month+'-'))
         .map(r => Number(String(r.date).slice(8, 10)))
     );
-    // Dec 1, 2026 is Tuesday (index 1 in Mon..Sun)
     const calCells = [];
-    for (let i = 0; i < 1; i++) calCells.push('<div class="cal-day is-empty"></div>');
-    for (let d = 1; d <= 31; d++) {
+    for (let i = 0; i < offset; i++) calCells.push('<div class="cal-day is-empty"></div>');
+    for (let d = 1; d <= days; d++) {
       const has = tastingDays.has(d);
       calCells.push(
-        `<div class="cal-day ${has ? 'has-tasting' : ''}" title="${has ? d + ' декабря: есть дегустации' : d + ' декабря'}">${d}</div>`
+        `<div class="cal-day ${has ? 'has-tasting' : ''}" title="${d} · ${monthLabel(month)}${has ? ': есть дегустации' : ''}">${d}</div>`
       );
     }
 
@@ -1580,7 +1628,12 @@
       </div>
 
       <div class="card" style="margin-top:var(--space-4);">
-        <h2 class="section-title">Чайный календарь · Декабрь 2026</h2>
+        <h2 class="section-title">Чайный календарь</h2>
+        <div class="chip-row">
+          <button type="button" class="chip" data-month="-1" aria-label="Предыдущий месяц">←</button>
+          <strong id="calendar-month" aria-live="polite">${monthLabel(month)}</strong>
+          <button type="button" class="chip" data-month="1" aria-label="Следующий месяц">→</button>
+        </div>
         <p class="tea-card-cat">Выделены дни, в которые записаны дегустации</p>
         <div class="calendar-grid">
           ${['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map(d => `<div class="cal-dow">${d}</div>`).join('')}
@@ -1590,7 +1643,7 @@
 
       <div class="card" style="margin-top:var(--space-4);">
         <h2 class="section-title" style="margin-bottom:var(--space-2);">Резервная копия данных</h2>
-        <p class="tea-card-cat" style="margin-bottom:var(--space-3);">Выгрузи все локальные дегустации, покупки, отметки и остатки в JSON или таблицу CSV.</p>
+        <p class="tea-card-cat" style="margin-bottom:var(--space-3);">JSON сохраняет записи этого браузера, покупки, пометки, расход и корзину. В CSV входят все дегустации, включая архивные.</p>
         <div class="chip-row" style="margin:0;">
           <button type="button" class="btn-primary btn-sm" id="export-json-btn">Скачать JSON</button>
           <button type="button" class="btn-secondary btn-sm" id="export-csv-btn">Скачать CSV дегустаций</button>
@@ -1598,18 +1651,26 @@
       </div>
     `;
 
-    box.querySelector('#export-json-btn').onclick = () => {
-      const payload = JSON.stringify({ exportedAt: new Date().toISOString(), saved }, null, 2);
-      downloadFile('tea-journal-backup.json', payload, 'application/json');
-      toast('Резервная копия JSON скачана');
-    };
+    box.querySelectorAll('[data-month]').forEach(button => {
+      button.onclick = () => {
+        const step = Number(button.dataset.month);
+        app.calendarMonth = localDate(new Date(year, number - 1 + step, 1)).slice(0,7);
+        renderAnalyticsTab(box);
+        box.querySelector(`[data-month="${step}"]`).focus({preventScroll:true});
+      };
+    });
+    box.querySelector('#export-json-btn').onclick = () => document.getElementById('journal-export').click();
 
     box.querySelector('#export-csv-btn').onclick = () => {
-      const cols = ['date', 'tea', 'shop', 'rating', 'taste', 'state', 'buy', 'notes'];
+      const cols = ['date', 'tea', 'shop', 'rating', 'taste', 'state', 'buy', 'notes', 'dose', 'cost', 'vessel', 'temp', 'brewing'];
       const rows = [
         cols.join(';'),
         ...reviews.map(r =>
-          cols.map(c => `"${String(r[c] ?? '').replace(/"/g, '""')}"`).join(';')
+          cols.map(c => {
+            const raw = c === 'cost' && Number.isFinite(r.cost) ? r.cost.toFixed(2).replace('.',',') : String(r[c] ?? '');
+            const value = /^\s*[=+@-]/.test(raw) ? "'"+raw : raw;
+            return `"${value.replace(/"/g, '""')}"`;
+          }).join(';')
         )
       ];
       downloadFile('tea-tastings.csv', '\ufeff' + rows.join('\n'), 'text/csv;charset=utf-8');
@@ -1643,7 +1704,7 @@
         ${
           t.photo
             ? `<img src="${esc(t.photo)}" alt="${esc(t.photoAlt)}" class="tasting-photo" style="border-radius:var(--radius-md);" referrerpolicy="no-referrer" onerror="this.remove()">`
-            : ''
+            : teaIllustration(t)
         }
 
         <div class="badge-row">
@@ -1665,7 +1726,7 @@
         ${
           t.history
             ? `<div class="card" style="padding:var(--space-4);">
-                <h3 class="section-title" style="margin-bottom:var(--space-2);">История и происхождение</h3>
+                <h3 class="section-title" style="margin-bottom:var(--space-2);">О чае и его происхождении</h3>
                 <p class="tasting-text">${esc(t.history.text)}</p>
                 ${safeURL(t.history.source) ? `<p style="margin-top:var(--space-2);font-size:var(--text-xs);"><a href="${esc(safeURL(t.history.source))}" target="_blank" rel="noopener noreferrer" style="color:var(--color-gold);text-decoration:underline;">Источник справочника →</a></p>` : ''}
               </div>`
@@ -1679,6 +1740,8 @@
                 <p class="tasting-text"><strong>Проливы:</strong> ${esc(t.brewing.steeps)}</p>
                 ${t.brewing.mug ? `<p class="tasting-text" style="margin-top:4px;"><strong>Кружка:</strong> ${esc(t.brewing.mug)}</p>` : ''}
                 ${t.brewing.tip ? `<p class="tea-card-cat" style="margin-top:6px;">${esc(t.brewing.tip)}</p>` : ''}
+                ${safeURL(t.brewing.source) ? `<a href="${esc(safeURL(t.brewing.source))}" target="_blank" rel="noopener noreferrer" class="tea-card-cat">О заваривании ↗</a>` : ''}
+                ${safeURL(t.brewing.mugSource) ? `<a href="${esc(safeURL(t.brewing.mugSource))}" target="_blank" rel="noopener noreferrer" class="tea-card-cat">В кружке ↗</a>` : ''}
               </div>`
             : ''
         }
@@ -1693,7 +1756,7 @@
                   <div class="receipt-item" style="flex-direction:column;align-items:flex-start;">
                     <div class="badge-row">
                       <strong>${esc(formatDate(r.date))}</strong>
-                      ${r.rating ? `<span class="stars">${'★'.repeat(r.rating)}</span>` : ''}
+                      ${stars(r.rating) ? `<span class="stars">${'★'.repeat(stars(r.rating))}</span>` : ''}
                       ${r.buy ? `<span class="badge badge-success">${esc(r.buy)}</span>` : ''}
                     </div>
                     ${r.taste ? `<div class="tasting-text">${esc(r.taste)}</div>` : ''}
@@ -1754,9 +1817,9 @@
     const rep = opts.repeatFrom || null;
     const preTea = opts.teaId ? app.teaById.get(opts.teaId) : null;
 
-    let selectedTeaId = edit?.teaId || preTea?.id || '';
+    let selectedTeaId = edit?.teaId || preTea?.id || rep?.teaId || '';
     let rating = edit ? Number(edit.rating || 0) : 0;
-    const today = new Date().toISOString().slice(0, 10);
+    const today = localDate();
 
     const purchasedTeas = app.teas.filter(t => t.isPurchased);
     const otherTeas = app.teas.filter(t => !t.isPurchased);
@@ -1851,7 +1914,7 @@
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="tf-dose">Граммовка (г)</label>
-                  <input type="number" min="1" max="100" class="input" id="tf-dose" value="${esc(edit?.dose || opts.dose || '6')}">
+                  <input type="number" min="1" max="100" class="input" id="tf-dose" value="${esc(edit?.dose || opts.dose || '7')}">
                 </div>
               </div>
               <div class="form-grid-2">
@@ -1908,7 +1971,7 @@
       };
       body.querySelectorAll('[data-star]').forEach(b => {
         b.onclick = () => {
-          rating = Number(b.dataset.star);
+          rating = rating === Number(b.dataset.star) ? 0 : Number(b.dataset.star);
           syncStars();
         };
       });
@@ -1947,7 +2010,8 @@
         if (!teaName) return;
         const dose = Number(body.querySelector('#tf-dose').value || 0);
         const entry = {
-          id: edit?.id || 'local-' + Date.now(),
+          ...edit,
+          id: edit?.id ?? 'local-' + Date.now(),
           teaId: selectedTeaId,
           tea: teaName,
           shop: shopInput.value.trim(),
@@ -1966,20 +2030,32 @@
         };
 
         if (edit) {
+          if (edit.teaId !== selectedTeaId || edit.dose !== entry.dose) {
+            delete entry.cost;
+            delete entry.batchKey;
+          }
           const idx = saved.userReviews.findIndex(x => x.id === edit.id);
           if (idx >= 0) saved.userReviews[idx] = entry;
         } else {
-          saved.userReviews.unshift(entry);
           if (body.querySelector('#tf-deduct').checked && selectedTeaId && dose > 0) {
             const t = app.teaById.get(selectedTeaId);
-            const pKey = t?.purchases[0]?.key;
-            if (pKey) saved.consumed[pKey] = Number(saved.consumed[pKey] || 0) + dose;
+            const batch = t?.purchases.find(p => p.grams - Number(saved.consumed[p.key] || 0) >= dose);
+            if (!batch) {
+              body.querySelector('#tf-deduct').closest('details').open = true;
+              body.querySelector('#tf-deduct').focus();
+              toast('В одной партии не хватает чая. Измени вес или отключи списание.');
+              return;
+            }
+            saved.consumed[batch.key] = Number(saved.consumed[batch.key] || 0) + dose;
+            entry.batchKey = batch.key;
+            entry.cost = batch.price > 0 ? batch.price / batch.grams * dose : null;
           }
+          saved.userReviews.unshift(entry);
         }
 
-        persist();
+        const ok = persist();
         closeModal();
-        toast(edit ? 'Дегустация обновлена' : 'Дегустация сохранена в дневник');
+        if (ok) toast(edit ? 'Дегустация обновлена' : 'Дегустация сохранена в дневник');
         renderCurrentView();
       };
     });
@@ -2035,7 +2111,7 @@
         <div class="form-grid-2">
           <div class="form-group">
             <label class="form-label" for="tm-grams">Граммовка (г)</label>
-            <input type="number" class="input" id="tm-grams" value="6" min="1" max="50">
+            <input type="number" class="input" id="tm-grams" value="7" min="1" max="50">
           </div>
           <div class="form-group">
             <label class="form-label" for="tm-temp">Температура (°C)</label>
@@ -2093,8 +2169,13 @@
         if (remaining <= 0) remaining = duration;
         running = true;
         updateUI();
+        let expected = Date.now()+1000;
         activeTimerInterval = setInterval(() => {
-          remaining--;
+          const now = Date.now();
+          if (now < expected) return;
+          const ticks = 1 + Math.floor((now-expected)/1000);
+          expected += ticks*1000;
+          remaining -= ticks;
           if (remaining <= 0) {
             remaining = 0;
             stopTimer();
@@ -2103,7 +2184,7 @@
           } else {
             updateUI();
           }
-        }, 1000);
+        }, 250);
       };
 
       body.querySelector('#tm-minus').onclick = () => {
@@ -2136,6 +2217,10 @@
         const vessel = body.querySelector('#tm-vessel-sel').value;
         const dose = body.querySelector('#tm-grams').value;
         const temp = body.querySelector('#tm-temp').value;
+        for (const el of body.querySelectorAll('input[type=number]')) {
+          el.required = true;
+          if (!el.reportValidity()) return;
+        }
         const summary = steepLog.length
           ? `${steepLog.length} этапов: ${steepLog.join(', ')}`
           : `Температура ${temp} °C, ${dose} г`;
@@ -2300,7 +2385,7 @@
               <tr><th>Сорт</th>${items.map(t => `<td>${esc(t.broadType)}</td>`).join('')}</tr>
               <tr><th>Раздел</th>${items.map(t => `<td>${esc(t.category)}</td>`).join('')}</tr>
               <tr><th>Цена</th>${items.map(t => `<td>${t.price ? money(t.price) + '/' + esc(priceUnitLabel(t)) : '—'}</td>`).join('')}</tr>
-              <tr><th>Порция 6 г</th>${items.map(t => `<td>${t.price && t.unit === 'г' ? money(t.price * 6) : '—'}</td>`).join('')}</tr>
+              <tr><th>Порция 7 г</th>${items.map(t => `<td>${t.price && t.unit === 'г' ? money(t.price * 7) : '—'}</td>`).join('')}</tr>
               <tr><th>Куплен</th>${items.map(t => `<td>${t.isPurchased ? 'Да (' + t.purchases.reduce((s, p) => s + p.grams, 0) + ' г)' : 'Нет'}</td>`).join('')}</tr>
               <tr><th>Оценка</th>${items.map(t => `<td>${t.avgRating ? '★ ' + numFmt(t.avgRating) + ' / 5' : 'Нет оценки'}</td>`).join('')}</tr>
               <tr><th>Заваривание</th>${items.map(t => `<td>${esc(t.brewing?.steeps || '—')}</td>`).join('')}</tr>
@@ -2312,7 +2397,7 @@
   }
 
   function openPurchaseModal() {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = localDate();
     openModal('Добавить покупку', body => {
       body.innerHTML = `
         <form id="purchase-form" style="display:flex;flex-direction:column;gap:var(--space-3);">
@@ -2350,6 +2435,7 @@
       body.querySelector('#pf-cancel').onclick = closeModal;
       body.querySelector('#purchase-form').onsubmit = e => {
         e.preventDefault();
+        if (!body.querySelector('#pf-name').value.trim()) return toast('Укажи название чая');
         const bill = {
           id: 'purchase-' + Date.now(),
           shop: body.querySelector('#pf-shop').value.trim() || 'Покупка',
@@ -2365,9 +2451,9 @@
           ]
         };
         saved.userPurchases.unshift(bill);
-        persist();
+        const ok = persist();
         closeModal();
-        toast('Покупка добавлена в чеки и на полку');
+        if (ok) toast('Покупка добавлена в чеки и на полку');
         renderCurrentView();
       };
     });

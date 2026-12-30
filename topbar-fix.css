@@ -1,8 +1,53 @@
 /* Узкие экраны: заголовок шапки переносится и не уходит под кнопки */
-@media (max-width: 480px) {
+@media (max-width: 520px), (min-width:768px) and (max-width:1100px) {
   .brand-title {
     white-space: normal;
     font-size: 1.02rem;
     line-height: 1;
   }
+}
+@media (max-width: 380px) {
+  .topbar-inner { padding-inline: 10px; gap: 6px; }
+  .topbar-actions, .brand-link { gap: 4px; }
+}
+@media (max-width: 348px) {
+  .brand-avatar { display: none; }
+}
+@media (min-width: 768px) and (max-width: 1100px) {
+  .topbar { height: auto; }
+  .topbar-inner { flex-wrap: wrap; padding-block: 8px; gap: 4px; }
+  .desktop-nav { order: 3; width: 100%; justify-content: center; }
+  .brand-title { font-size: var(--text-lg); }
+}
+.hero-progress-head { gap: 4px 12px; flex-wrap: wrap; }
+.dev-label { margin-left: 5px; color: var(--color-text-muted); font-size: var(--text-xs); }
+@media (max-width: 365px) {
+  .dev-label { display: none; }
+}
+.hero-progress-head span:last-child { white-space: nowrap; }
+.tea-card, .form-group, .tea-card-head > div { min-width: 0; overflow-wrap: anywhere; }
+.tea-card .tea-price { white-space: normal; }
+.tea-art { width: 88px; height: 88px; border-radius: var(--radius-md); flex: none; object-fit: cover; }
+.modal-body > .tea-art { width: 144px; height: 144px; align-self: center; }
+#view-map .tea-card-head { justify-content: start; gap: var(--space-3); }
+.tea-intro { color: var(--color-text-muted); font-size: var(--text-sm); line-height: 1.55;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+#view-map .tea-card-actions { margin-top: auto; }
+dialog::backdrop { background: rgb(11 28 22 / 45%); }
+dialog [role="status"]:not(:empty) { margin-top: 12px; }
+#journal-export-original { width:100%; margin-top:12px; }
+#journal-export-original[hidden] { display:none; }
+dialog[open] { font-weight: 600; }
+dialog p { font-weight: 400; }
+[data-theme="dark"] dialog[open], [data-theme="dark"] dialog[open] button {
+  background: var(--color-surface-2) !important; color: var(--color-text) !important;
+}
+[data-theme="dark"] dialog[open] button:first-of-type {
+  background: var(--color-gold-soft) !important; color: var(--color-gold-soft-text) !important;
+}
+.chip-row:has([data-month]) { align-items:center; justify-content:space-between; }
+@media (max-width: 480px) {
+  .receipt-item { flex-wrap:wrap; }
+  .hero-actions > button { width:100%; }
+  .compare-bar { flex-wrap:wrap; }
 }
