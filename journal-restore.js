@@ -1,7 +1,10 @@
 (()=>{
 const assertSafe = (ok,msg) => { if (!ok) throw Error(msg) };
 const obj = x => x !== null && typeof x === 'object' && !Array.isArray(x);
-const FLAG_GROUPS = ['favReview','repeatReview','favTea','triedTea','wishlistTea'];
+const FLAG_GROUPS = ['favReview','repeatReview','favTea','triedTea','wishlistTea','repeatTea'];
+const model = typeof module!=='undefined'
+  ? require('./journal-model.js').createTeaModel(require('./tea-ids.js'))
+  : createTeaModel(TEA_IDS);
 function addMissing(target,incoming) {
   let added=0,kept=0;
   for(const k of Object.keys(incoming)) {
@@ -20,8 +23,15 @@ function preview(text,current) {
       && Array.isArray(b.saved.userReviews)) {
     b = { format:'tea-journal-backup', version:1, key:'uncle-seryozha-tea-v2', data:b.saved };
   }
-  assertSafe(obj(b) && b.format==='tea-journal-backup' && b.version===1 && b.key==='uncle-seryozha-tea-v2' && !b.damaged && obj(b.data),'Неверная копия');
+  assertSafe(obj(b) && b.format==='tea-journal-backup' && obj(b.data) &&
+    ((b.version===1 && [1,undefined].includes(b.data.schemaVersion)) || (b.version===2 && b.data.schemaVersion===2)) &&
+    b.key==='uncle-seryozha-tea-v2' && !b.damaged,'Неверная копия');
   assertSafe(obj(current),'Не удалось прочитать дневник');
+  const v2 = current.schemaVersion===2 || b.version===2;
+  if (v2) {
+    current=model.migrate(current);
+    b.data=model.migrate(b.data,current);
+  }
   const next=structuredClone(current), counts={};
   for(const key of ['userPurchases','userReviews']) {
     const rows=o=>Object.hasOwn(o,key)?o[key]:[];
@@ -86,6 +96,26 @@ function preview(text,current) {
     assertSafe(obj(next[key]),'Неверный раздел дневника: '+key);
     counts[key]=addMissing(next[key],incoming);
   }
+  if (v2) {
+    // Never combine two different histories for the same batch by summing snapshots.
+    counts.dateChecks=addMissing(next.dateChecks,b.data.dateChecks);
+    const byBatch = rows => {
+      const map=new Map();
+      for (const op of rows) {
+        if(!map.has(op.batchId)) map.set(op.batchId,[]);
+        map.get(op.batchId).push(op);
+      }
+      return map;
+    };
+    const old=byBatch(current.usages);
+    for (const [key,rows] of byBatch(b.data.usages)) {
+      if (Object.hasOwn(current.consumed,key)) {
+        if (b.version===2) assertSafe(JSON.stringify(old.get(key)||[])===JSON.stringify(rows),
+          'Разные операции расхода одной партии. Импорт отменён, дневник не изменён.');
+      } else next.usages.push(...rows);
+    }
+    model.migrate(next);
+  }
   return {next,counts};
 }
 function ask(message,confirmLabel) {
@@ -120,8 +150,9 @@ if(typeof document!=='undefined') document.addEventListener('DOMContentLoaded',(
  try{
  const text=await file.text(),key='uncle-seryozha-tea-v2',raw=localStorage.getItem(key);
  const {next,counts:c}=preview(text,raw===null?{}:JSON.parse(raw));
- const extra=c.flags.added+c.consumed.added+c.cart.added,kept=c.flags.kept+c.consumed.kept+c.cart.kept;
- const msg=`Новых покупок: ${c.userPurchases.added}. Новых дегустаций: ${c.userReviews.added}. Повторов: ${c.userPurchases.duplicates+c.userReviews.duplicates}. Новых пометок: ${c.flags.added}. Записей расхода: ${c.consumed.added}. Позиций корзины: ${c.cart.added}.`+(kept?` Отличаются и оставлены как в дневнике: ${kept}.`:'');
+ const dates=c.dateChecks?.added||0;
+ const extra=c.flags.added+c.consumed.added+c.cart.added+dates,kept=c.flags.kept+c.consumed.kept+c.cart.kept+(c.dateChecks?.kept||0);
+ const msg=`Новых покупок: ${c.userPurchases.added}. Новых дегустаций: ${c.userReviews.added}. Повторов: ${c.userPurchases.duplicates+c.userReviews.duplicates}. Новых пометок: ${c.flags.added}. Записей расхода: ${c.consumed.added}. Позиций корзины: ${c.cart.added}.`+(dates?` Сверка дат: ${dates}.`:'')+(kept?` Отличаются и оставлены как в дневнике: ${kept}.`:'');
  if(!c.userPurchases.added&&!c.userReviews.added&&!extra)return void await ask(msg);
  if(!await ask(msg+'\nДобавить записи?','Добавить'))return;
  if(localStorage.getItem(key)!==raw)throw Error('Дневник изменился. Повторите импорт.');

@@ -8,7 +8,7 @@ mkdir -p "$out"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 git archive "$rev" -- index.html app.js styles.css topbar-fix.css journal-storage.js \
-  journal-backup.js journal-restore.js backup-menu.js catalog-guide.js avatar.webp \
+  journal-backup.js journal-restore.js journal-model.js tea-ids.js backup-menu.js catalog-guide.js avatar.webp \
   illustrations data/purchases.json data/reviews.json data/tea-brewing.json \
   data/tea-histories.json data/sostoyanie-winter-2027.txt | tar -x -C "$tmp"
 name="tea-journal-${rev:0:12}.zip"

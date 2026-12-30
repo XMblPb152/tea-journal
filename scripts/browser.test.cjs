@@ -54,9 +54,72 @@ async function layout(width) {
   assert.equal(await p.locator('dialog[open]').count(),0);
   await p.close(); console.log('PASS layout, navigation, theme, menu:',width);
 }
+async function batches() {
+  const p=await page(375);
+  const [id,name,alias]=require('../tea-ids.js')[0];
+  const old=JSON.stringify({theme:'dark',flags:{favTea:{[alias]:true},triedTea:{unknown:true}},
+    cart:{[alias]:1},consumed:{},userReviews:[],userPurchases:[]});
+  await p.evaluate(([k,v])=>localStorage.setItem(k,v),[key,old]);
+  await p.reload();await p.waitForSelector('#hero-open-map');
+  assert.equal((await data(p)).schemaVersion,2);
+  assert.ok((await data(p)).flags.favTea[id]);
+  assert.equal((await data(p)).cart[id],1);
+  assert.equal(await p.evaluate(k=>localStorage.getItem(k+':before-v2'),key),old);
+  await backup(p);
+  const previous=JSON.parse(await download(p,'dialog[open] button:has-text("до перехода")'));
+  assert.equal(previous.version,1);
+  assert.deepEqual(previous.data,JSON.parse(old));
+  await answer(p,'Закрыть');
+  await nav(p,'mytea');
+  await p.click('#mytea-content summary');
+  await p.click('.reconcile-row button');
+  await p.selectOption('#modal-body select',id);
+  await p.click('#modal-body button.btn-primary');
+  assert.deepEqual((await data(p)).flags.triedTea,{[id]:true});
+  await p.goto(url.split('?')[0]+'?teaId='+encodeURIComponent(alias));
+  await p.waitForSelector('#tm-purchase');
+  assert.equal(await p.innerText('#modal-title'),name);
+  await p.click('#tm-repeat');
+  for (const price of [100,250]) {
+    await p.click('#tm-purchase');
+    assert.equal(await p.inputValue('#pf-name'),name);
+    await p.fill('#pf-shop','Проверка '+price);
+    await p.fill('#pf-grams','30');await p.fill('#pf-price',String(price));
+    await p.fill('#pf-harvest','Сезон А');await p.fill('#pf-label','Сезон Б');
+    await p.click('#purchase-form [type=submit]');
+    await p.reload();await p.waitForSelector('#tm-tasting');
+  }
+  assert.equal(await p.locator('#modal-body .batch-row').count(),2);
+  assert.match(await p.innerText('#modal-body'),/Требует сверки/);
+  assert.equal((await data(p)).flags.repeatTea[id],true);
+  assert.ok(await p.evaluate(()=>document.getElementById('modal-body').scrollWidth<=document.getElementById('modal-body').clientWidth+1));
+  if(process.env.QA_DIR) await p.screenshot({path:process.env.QA_DIR+'/card-375.png'});
+  const batch=(await data(p)).userPurchases[1].items[0].batchId;
+  await p.click('#tm-tasting');
+  assert.equal(await p.inputValue('#tf-batch'),'');
+  await p.click('#tasting-form [type=submit]');
+  assert.equal((await data(p)).usages.length,0);
+  await p.selectOption('#tf-batch',batch);
+  await p.click('#tasting-form [type=submit]');
+  const record=await data(p);
+  assert.deepEqual(record.consumed,{[batch]:7});
+  assert.equal(record.userReviews[0].cost,100/30*7);
+  await p.click('[data-edit-rev]');
+  await p.locator('details:has(#tf-dose) summary').click();
+  await p.fill('#tf-dose','5');
+  await p.click('#tasting-form [type=submit]');
+  const after=await data(p);
+  assert.deepEqual(after.consumed,{[batch]:5});
+  assert.equal(after.usages[0].usageId,record.usages[0].usageId);
+  await p.click('[data-del-rev]');await answer(p,'Удалить и вернуть вес');
+  assert.equal((await data(p)).usages.length,0);
+  await p.close();
+  console.log('PASS v1 migration and snapshot, legacy URL, manual match, two batches, explicit deduction, edit, undo');
+}
 async function main(){
   browser=await chromium.launch({headless:true,channel:'chromium'});
   for(const w of [320,375,768,1024,1280]) await layout(w);
+  await batches();
   const p=await page(375);
   await p.click('#helper-roll-btn');
   await p.click('#hero-open-map');
@@ -93,6 +156,7 @@ async function main(){
   await p.click('#modal-close');
   await nav(p,'mytea'); await p.click('#add-purchase-btn');
   await p.fill('#pf-name','Проверка покупки'); await p.fill('#pf-grams','3');
+  await p.fill('#pf-price','10');
   await p.click('#purchase-form [type=submit]');
   await p.locator('#mytea-content .tea-card').filter({hasText:'Проверка покупки'}).locator('[data-consume][data-delta="7"]').click();
   const record=await data(p);
@@ -111,6 +175,7 @@ async function main(){
   assert.deepEqual(JSON.parse(file).data,record);
   console.log('PASS map, search, comparison, timer, tasting, purchase, stock, cart, calendar, CSV, both JSON exports');
   const q=await page(1280);
+  if(process.env.QA_DIR) await q.screenshot({path:process.env.QA_DIR+'/journal-1280.png'});
   await backup(q);
   await input(q,Buffer.from('{'));
   await q.getByText(/Не удалось прочитать JSON/).waitFor(); await answer(q,'Понятно');

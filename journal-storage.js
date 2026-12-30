@@ -62,6 +62,13 @@ function createJournalStore(storage, notify) {
           blocked = true;
           return warn('Дневник изменён извне. Перезапись отменена. Не закрывай вкладку.');
         }
+        if (value.schemaVersion===2 && previous!==null && JSON.parse(previous).schemaVersion!==2) {
+          const baseKey=key+':before-v2';
+          const original=db.getItem(baseKey);
+          const backupKey=original===null || original===previous ? baseKey : baseKey+':'+crypto.randomUUID();
+          if (original!==previous) db.setItem(backupKey,previous);
+          if (db.getItem(backupKey)!==previous || db.getItem(key)!==previous) throw Error('Snapshot failed');
+        }
         db.setItem(key, text);
         if (db.getItem(key) !== text) throw new Error('Verification failed');
         previous = text;

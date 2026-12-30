@@ -11,6 +11,7 @@ function buildJournalBackup(raw, now) {
   try {
     const data = JSON.parse(raw);
     if (data === null || typeof data !== 'object' || Array.isArray(data)) throw new Error('Invalid journal');
+    if (data.schemaVersion===2) backup.version=2;
     backup.data = data;
   } catch {
     damaged = true;

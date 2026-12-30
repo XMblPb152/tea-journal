@@ -23,6 +23,27 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  const status=document.createElement('div');
  if(original)box.insertBefore(original,close);
+ const before=document.createElement('button');
+ before.type='button';
+ before.textContent='Скачать копию до перехода на версию 2';
+ before.className='btn-secondary';
+ before.style.cssText='min-height:44px;margin-top:12px;white-space:normal;width:100%';
+ const snapshotKey='uncle-seryozha-tea-v2:before-v2';
+ box.addEventListener('beforetoggle',()=>{
+   try {before.hidden=localStorage.getItem(snapshotKey)===null;} catch {before.hidden=true;}
+ });
+ try {before.hidden=localStorage.getItem(snapshotKey)===null;} catch {before.hidden=true;}
+ before.onclick=()=>{
+   try {
+     const backup=buildJournalBackup(localStorage.getItem(snapshotKey),new Date());
+     if(!backup) throw Error();
+     const a=document.createElement('a');
+     a.href=URL.createObjectURL(new Blob([backup.text],{type:'application/json'}));
+     a.download='before-v2-'+backup.filename;
+     a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+   } catch {status.textContent='Не удалось прочитать копию до перехода.';}
+ };
+ box.insertBefore(before,close);
  status.setAttribute('role','status');box.append(status);
  document.body.append(box);bar.prepend(open);
 });
