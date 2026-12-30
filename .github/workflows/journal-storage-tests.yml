@@ -20,5 +20,8 @@ jobs:
           node --check app.js
           node --check journal-storage.js
           node --check journal-backup.js
+          node --check journal-restore.js
+          node --check backup-menu.js
           node storage.test.cjs
           node backup.test.cjs
+          node restore.test.cjs

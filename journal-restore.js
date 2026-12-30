@@ -1,6 +1,15 @@
 (()=>{
 const assertSafe = (ok,msg) => { if (!ok) throw Error(msg) };
 const obj = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+const FLAG_GROUPS = ['favReview','repeatReview','favTea','triedTea','wishlistTea'];
+function addMissing(target,incoming) {
+  let added=0,kept=0;
+  for(const k of Object.keys(incoming)) {
+    if(Object.hasOwn(target,k)) { if(JSON.stringify(target[k])!==JSON.stringify(incoming[k])) kept++; }
+    else { target[k]=incoming[k]; added++; }
+  }
+  return {added,kept};
+}
 function preview(text,current) {
   const b = JSON.parse(text, (k,v)=>{
     assertSafe(!['__proto__','constructor','prototype'].includes(k),'Недопустимый ключ'); return v;
@@ -26,9 +35,35 @@ function preview(text,current) {
     }
     if(add.length) next[key]=next[key]?next[key].concat(add):add;
   }
+  counts.flags={added:0,kept:0};
+  if(Object.hasOwn(b.data,'flags')) {
+    assertSafe(obj(b.data.flags),'Неверные пометки в копии');
+    for(const group of FLAG_GROUPS) {
+      if(!Object.hasOwn(b.data.flags,group)) continue;
+      const incoming=b.data.flags[group];
+      assertSafe(obj(incoming),'Неверные пометки в копии');
+      if(!Object.keys(incoming).length) continue;
+      if(!Object.hasOwn(next,'flags')) next.flags={};
+      assertSafe(obj(next.flags),'Неверные пометки в дневнике');
+      if(!Object.hasOwn(next.flags,group)) next.flags[group]={};
+      assertSafe(obj(next.flags[group]),'Неверные пометки в дневнике');
+      const r=addMissing(next.flags[group],incoming);
+      counts.flags.added+=r.added;counts.flags.kept+=r.kept;
+    }
+  }
+  for(const key of ['consumed','cart']) {
+    counts[key]={added:0,kept:0};
+    if(!Object.hasOwn(b.data,key)) continue;
+    const incoming=b.data[key];
+    assertSafe(obj(incoming),'Неверный раздел копии: '+key);
+    if(!Object.keys(incoming).length) continue;
+    if(!Object.hasOwn(next,key)) next[key]={};
+    assertSafe(obj(next[key]),'Неверный раздел дневника: '+key);
+    counts[key]=addMissing(next[key],incoming);
+  }
   return {next,counts};
 }
-document.addEventListener('DOMContentLoaded',()=>{
+if(typeof document!=='undefined') document.addEventListener('DOMContentLoaded',()=>{
  const area=document.querySelector('.topbar-actions'); if(!area)return;
  const btn=document.createElement('button'),input=document.createElement('input');
  btn.type='button';btn.textContent='Импорт JSON';input.type='file';input.accept='.json';input.hidden=true;area.append(btn,input);
@@ -38,8 +73,9 @@ document.addEventListener('DOMContentLoaded',()=>{
  try{
  const text=await file.text(),key='uncle-seryozha-tea-v2',raw=localStorage.getItem(key);
  const {next,counts:c}=preview(text,raw===null?{}:JSON.parse(raw));
- const msg=`Новых покупок: ${c.userPurchases.added}. Новых дегустаций: ${c.userReviews.added}. Повторов: ${c.userPurchases.duplicates+c.userReviews.duplicates}.`;
- if(!c.userPurchases.added&&!c.userReviews.added)return alert(msg);
+ const extra=c.flags.added+c.consumed.added+c.cart.added,kept=c.flags.kept+c.consumed.kept+c.cart.kept;
+ const msg=`Новых покупок: ${c.userPurchases.added}. Новых дегустаций: ${c.userReviews.added}. Повторов: ${c.userPurchases.duplicates+c.userReviews.duplicates}. Новых пометок: ${c.flags.added}. Записей расхода: ${c.consumed.added}. Позиций корзины: ${c.cart.added}.`+(kept?` Отличаются и оставлены как в дневнике: ${kept}.`:'');
+ if(!c.userPurchases.added&&!c.userReviews.added&&!extra)return alert(msg);
  if(!confirm(msg+' Добавить записи?'))return;
  if(localStorage.getItem(key)!==raw)throw Error('Дневник изменился. Повторите импорт.');
  const status=document.querySelector('#journal-save-status')?.dataset.state;
@@ -55,4 +91,6 @@ document.addEventListener('DOMContentLoaded',()=>{
  alert('Импорт сохранён. Дневник перезагрузится.');location.reload();
  }catch(e){alert(e.message)}finally{btn.disabled=false}
  };
-});})();
+});
+if(typeof module!=='undefined') module.exports={preview};
+})();
