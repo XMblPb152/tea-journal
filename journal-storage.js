@@ -7,7 +7,32 @@ function createJournalStore(storage, notify) {
     ['flags','cart','consumed'].every(k => !(k in x) || record(x[k])) &&
     Object.values(x.flags || {}).every(record);
   let loaded = false, blocked = false, previous, current;
-  function warn(message) { notify(message); return false; }
+  function display(state, message) {
+    if (typeof document === 'undefined') return;
+    try {
+      const header = document.querySelector('.topbar');
+      if (!header) return;
+      let bar = document.getElementById('journal-save-status');
+      if (!bar) {
+        bar = document.createElement('div');
+        bar.id = 'journal-save-status';
+        bar.setAttribute('role', 'status');
+        bar.setAttribute('aria-atomic', 'true');
+        bar.style.cssText = 'padding:5px 12px;text-align:center;font:600 0.875rem/1.4 system-ui;overflow-wrap:anywhere';
+        header.after(bar);
+      }
+      const colors = {saved:['#e5f5eb','#14532d'], uncertain:['#fff3cd','#704200'], error:['#fee2e2','#881337']};
+      bar.dataset.state = state;
+      bar.style.backgroundColor = colors[state][0];
+      bar.style.color = colors[state][1];
+      bar.textContent = message;
+    } catch { /* Display errors must not change the storage result. */ }
+  }
+  function warn(message, state = 'error') {
+    display(state, message);
+    notify(message);
+    return false;
+  }
   return {
     load(fallback) {
       if (loaded) return current;
@@ -40,9 +65,10 @@ function createJournalStore(storage, notify) {
         db.setItem(key, text);
         if (db.getItem(key) !== text) throw new Error('Verification failed');
         previous = text;
+        display('saved', 'Сохранено в этом браузере');
         return true;
       } catch {
-        return warn('Сохранение не подтверждено. Не закрывай вкладку: изменения могут быть только в памяти.');
+        return warn('Сохранение не подтверждено. Не закрывай вкладку: изменения могут быть только в памяти.', 'uncertain');
       }
     }
   };
