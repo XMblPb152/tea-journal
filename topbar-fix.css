@@ -1,0 +1,8 @@
+/* Узкие экраны: заголовок шапки переносится и не уходит под кнопки */
+@media (max-width: 480px) {
+  .brand-title {
+    white-space: normal;
+    font-size: 1.02rem;
+    line-height: 1;
+  }
+}
