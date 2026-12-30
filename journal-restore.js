@@ -63,6 +63,28 @@ function preview(text,current) {
   }
   return {next,counts};
 }
+function ask(message,confirmLabel) {
+  if(!window.HTMLDialogElement) return Promise.resolve(confirmLabel?confirm(message):(alert(message),true));
+  return new Promise(resolve=>{
+    const box=document.createElement('dialog'),text=document.createElement('p');
+    box.setAttribute('aria-label','Восстановление из файла');
+    box.style.cssText='position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(360px,92vw);max-height:85vh;overflow:auto;padding:18px;background:#fffaf0;color:#183c30;border:1px solid #d6af59;border-radius:20px;text-align:center';
+    text.textContent=message;text.style.cssText='margin:0;white-space:pre-line;overflow-wrap:anywhere';
+    const done=value=>{box.close();box.remove();resolve(value)};
+    const button=(label,value,primary)=>{
+      const b=document.createElement('button');
+      b.type='button';b.textContent=label;
+      b.style.cssText='display:block;width:100%;box-sizing:border-box;min-height:48px;margin-top:12px;padding:12px;border:1px solid #bca46c;border-radius:14px;font:inherit;color:#183c30;background:'+(primary?'#edcd87':'#fffaf0');
+      b.onclick=()=>done(value);
+      return b;
+    };
+    box.append(text);
+    if(confirmLabel) box.append(button(confirmLabel,true,true),button('Отмена',false,false));
+    else box.append(button('Понятно',true,true));
+    box.addEventListener('cancel',e=>{e.preventDefault();done(false)});
+    document.body.append(box);box.showModal();
+  });
+}
 if(typeof document!=='undefined') document.addEventListener('DOMContentLoaded',()=>{
  const area=document.querySelector('.topbar-actions'); if(!area)return;
  const btn=document.createElement('button'),input=document.createElement('input');
@@ -75,8 +97,8 @@ if(typeof document!=='undefined') document.addEventListener('DOMContentLoaded',(
  const {next,counts:c}=preview(text,raw===null?{}:JSON.parse(raw));
  const extra=c.flags.added+c.consumed.added+c.cart.added,kept=c.flags.kept+c.consumed.kept+c.cart.kept;
  const msg=`Новых покупок: ${c.userPurchases.added}. Новых дегустаций: ${c.userReviews.added}. Повторов: ${c.userPurchases.duplicates+c.userReviews.duplicates}. Новых пометок: ${c.flags.added}. Записей расхода: ${c.consumed.added}. Позиций корзины: ${c.cart.added}.`+(kept?` Отличаются и оставлены как в дневнике: ${kept}.`:'');
- if(!c.userPurchases.added&&!c.userReviews.added&&!extra)return alert(msg);
- if(!confirm(msg+' Добавить записи?'))return;
+ if(!c.userPurchases.added&&!c.userReviews.added&&!extra)return void await ask(msg);
+ if(!await ask(msg+'\nДобавить записи?','Добавить'))return;
  if(localStorage.getItem(key)!==raw)throw Error('Дневник изменился. Повторите импорт.');
  const status=document.querySelector('#journal-save-status')?.dataset.state;
  if(status && status!=='saved')throw Error('Сначала сохраните текущие изменения.');
@@ -88,8 +110,8 @@ if(typeof document!=='undefined') document.addEventListener('DOMContentLoaded',(
  localStorage.setItem(backupKey,snapshot);
  if(localStorage.getItem(backupKey)!==snapshot)throw Error('Копия не подтверждена.');
  if(!store.save(next)||localStorage.getItem(key)!==JSON.stringify(next))throw Error(warning||'Запись не подтверждена.');
- alert('Импорт сохранён. Дневник перезагрузится.');location.reload();
- }catch(e){alert(e.message)}finally{btn.disabled=false}
+ await ask('Импорт сохранён. Дневник перезагрузится.');location.reload();
+ }catch(e){await ask(e.message)}finally{btn.disabled=false}
  };
 });
 if(typeof module!=='undefined') module.exports={preview};
