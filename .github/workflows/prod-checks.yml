@@ -1,0 +1,31 @@
+name: PROD readiness checks
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+    branches: [dev, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  journal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check journal files and JavaScript syntax
+        run: |
+          set -eu
+          for f in index.html app.js styles.css topbar-fix.css avatar.webp journal-{storage,restore,backup}.js backup-menu.js catalog-guide.js illustrations/tea-{0..8}.webp personal/index.html personal/shelf.html personal/experience.js site.css portal-nav.css; do
+            test -s "$f" || { echo "Missing or empty: $f"; exit 1; }
+          done
+          node --check personal/experience.js
+          node --check site.js
+      - name: Validate data without logging contents
+        run: |
+          for f in data/*.json; do python3 -m json.tool "$f" >/dev/null; done
+          python3 scripts/build_journal.py
+          git diff --exit-code --quiet -- README.md collection.md site.js
+      - run: echo 'Static checks passed. No deployment performed.' >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,18 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Восстановление дневника</title>
+<main style="max-width:520px;margin:10vh auto;padding:24px;font:18px/1.6 system-ui;color:#19382d">
+<h1>Офлайн-режим</h1><p>Сначала закрой другие вкладки дневника. Отключение удаляет только кеш приложения. Записи, снимки и резервные копии останутся на устройстве.</p>
+<button style="min-height:48px" id="disable">Отключить и удалить кеш приложения</button>
+<p role="status"></p><a href="./?noWorker=1">Открыть дневник без установки</a></main>
+<script>
+document.getElementById('disable').onclick=async()=>{
+  const scope=new URL('./',location.href).href;
+  const msg=document.querySelector('[role=status]');
+  try{
+    const reg=await navigator.serviceWorker.getRegistration(scope);
+    if(reg?.scope===scope)await reg.unregister();
+    for(const key of await caches.keys())if(key.startsWith('tea-shell:'+scope+':'))await caches.delete(key);
+    msg.textContent='Офлайн-режим отключён. Данные дневника не удалены.';
+  }catch{msg.textContent='Не удалось отключить кеш. Проверь доступ браузера.';}
+};
+</script></html>

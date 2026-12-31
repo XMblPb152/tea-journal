@@ -1,0 +1,132 @@
+const assert=require('node:assert/strict');
+const {chromium}=require('playwright');
+const fs=require('node:fs');
+const url=process.env.JOURNAL_URL||'http://127.0.0.1:8173/';
+const key='uncle-seryozha-tea-v2';
+const data=p=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+const nav=(p,name)=>p.click('button[data-nav='+name+']:visible');
+const backup=p=>p.click('[title="Резервная копия"]');
+const answer=(p,name)=>p.getByRole('button',{name,exact:true}).last().click();
+const errors=[];
+let browser;
+async function launch(width=375){
+  const p=await browser.newPage({viewport:{width,height:830},locale:'ru-RU'});
+  p.setDefaultTimeout(8000);
+  await p.route('**/*',route=>new URL(route.request().url()).origin===new URL(url).origin?route.continue():route.fulfill({body:'',contentType:'text/css'}));
+  p.on('pageerror',e=>errors.push(e.message));
+  await p.goto(url,{waitUntil:'domcontentloaded'});await p.waitForSelector('#hero-open-map');
+  return p;
+}
+async function save(p,selector){
+  const [dl]=await Promise.all([p.waitForEvent('download'),p.click(selector)]);
+  return fs.readFileSync(await dl.path());
+}
+async function run(){
+  browser=await chromium.launch({headless:true,channel:'chromium'});
+  const p=await launch();
+  await nav(p,'map');
+  assert.equal(await p.evaluate(()=>TeaBook.index.size),124);
+  await p.click('[data-exp-filter=purchased]');
+  const cards=p.locator('#view-map [data-open-tea]');
+  assert.equal(await cards.count(),17);
+  for(let i=0;i<17;i++){
+    await cards.nth(i).click();
+    for(const sel of ['.tea-passport','.personal-heading','#tm-purchase','#tm-recipes','#tm-photos'])await p.waitForSelector(sel);
+    const text=await p.innerText('#modal-body');
+    assert.ok(text.includes('О чае и его происхождении')&&text.includes('Как заваривать'));
+    assert.ok(await p.evaluate(()=>{const x=document.querySelector('#modal-body');return x.scrollWidth<=x.clientWidth+1;}));
+    if(i===0&&process.env.QA_DIR)await p.screenshot({path:process.env.QA_DIR+'/passport.png'});
+    await p.click('#modal-close');
+  }
+  await p.selectOption('#map-score','4');
+  assert.equal(await cards.count(),2);await p.selectOption('#map-sort-select','stock');
+  await cards.first().click();await p.click('#tm-photos');
+  await p.setInputFiles('#photo-form input[type=file]','avatar.webp');
+  await p.fill('#photo-form [name=caption]','Example');await p.click('#photo-form button');
+  await p.waitForSelector('[data-confirm-photo]');
+  await p.click('[data-confirm-photo]');
+  assert.match((await save(p,'#photo-list')).toString(),/Подтверждено владельцем/);
+  await p.click('[data-relink]');await p.fill('#photo-form [name=caption]','Updated');
+  await p.click('#photo-form button');await p.waitForSelector('[data-confirm-photo]');
+  assert.match((await save(p,'#photo-list')).toString(),/Кандидат/);
+  await p.click('[data-confirm-photo]');await p.click('[data-full]');
+  await p.waitForFunction(()=>document.querySelector('.photo-full')?.naturalWidth>0);
+  await p.click('#modal-close');
+  const photo=Object.values((await data(p)).photos)[0];
+  assert.equal(photo.status,'confirmed');assert.equal(photo.sha256.length,64);
+  await cards.first().click();
+  await p.waitForFunction(()=>document.querySelector('.personal-photos img')?.naturalWidth>0);
+  assert.equal(await p.getAttribute('.personal-photos img','alt'),'Updated');await p.click('#modal-close');
+  console.log('PASS 17 reference cards, filtering, gallery, candidate and confirmation');
+  await nav(p,'mytea');await p.click('#open-equipment');await p.click('#new-vessel');
+  for(const [name,v] of Object.entries({title:'Small',type:'Pot',material:'Clay',water:'90'}))await p.fill('#vessel-form [name='+name+']',v);
+  await p.click('#vessel-form button');await p.click('[data-edit-vessel]');
+  await p.fill('#vessel-form [name=water]','100');await p.click('#vessel-form button');
+  await p.click('#new-recipe');await p.fill('#recipe-form [name=title]','First');
+  await p.selectOption('#recipe-form [name=tea]',photo.teaId);
+  await p.selectOption('#recipe-form [name=vessel]','Small');
+  await p.fill('#recipe-form [name=times]','18, 26');await p.click('#recipe-form button');
+  await p.click('[data-edit-recipe]');await p.fill('#recipe-form [name=title]','Revised');await p.click('#recipe-form button');
+  await p.click('[data-start-recipe]');await p.click('#tm-next');
+  assert.equal(await p.innerText('#tm-clock'),'00:18');
+  await p.click('#tm-start');await p.click('#tm-mini');await p.waitForSelector('#mini-session');
+  await nav(p,'journal');await p.reload({waitUntil:'domcontentloaded'});await p.click('#mini-session');
+  assert.equal(await p.inputValue('#tm-vessel-sel'),'Small');
+  assert.equal(await p.innerText('#tm-start'),'Пауза');
+  await p.click('#tm-start');await p.click('#tm-next');await p.click('#tm-finish');
+  await p.fill('#tf-notes','Draft example');await p.fill('#tf-aroma','Aroma');await p.click('[data-star="5"]');
+  await p.selectOption('#tf-stage-1','3',{force:true});
+  await p.click('#modal-close');await p.reload({waitUntil:'domcontentloaded'});
+  assert.equal((await data(p)).userReviews.length,0);
+  await p.click('[data-draft]');assert.equal(await p.inputValue('#tf-notes'),'Draft example');
+  await p.click('#tasting-form [type=submit]');
+  const record=await data(p);
+  assert.deepEqual(record.drafts,{});assert.equal(record.userReviews[0].rating,5);
+  assert.equal(record.userReviews[0].stages[1].rating,3);assert.equal(record.userReviews[0].aroma,'Aroma');
+  assert.equal(record.usages.length,1);
+  console.log('PASS vessel, recipe, session, background, reload, draft, stage ratings, consumption');
+  await nav(p,'mytea');await p.click('#open-settings');
+  await p.fill('[name=low]','50');await p.click('#settings-form button');
+  await p.click('[data-subtab=analytics]');
+  for(const choice of ['month','region','rating','batch','recipe','tea']){
+    await p.selectOption('#metric',choice);
+    assert.match(await p.innerText('#metric-content'),/Мало данных/);
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  }
+  if(process.env.QA_DIR)await p.locator('#metric').scrollIntoViewIfNeeded().then(()=>p.screenshot({path:process.env.QA_DIR+'/statistics.png'}));
+  for(const selector of ['#csv-purchases','#csv-usage','#export-csv-btn']){
+    const bytes=await save(p,selector);assert.equal(bytes.slice(0,3).toString('hex'),'efbbbf');
+  }
+  await backup(p);const buffer=await save(p,'#journal-archive');
+  const q=await launch(1280);await backup(q);
+  const input=q.locator('.topbar-actions input[type=file]');
+  const send=buffer=>input.setInputFiles({name:'sample.zip',mimeType:'application/zip',buffer});
+  const broken=Buffer.from(buffer);broken[broken.indexOf('RIFF')+12]^=1;
+  await send(broken);await q.getByText(/Повреждён снимок/).waitFor();await answer(q,'Понятно');
+  assert.deepEqual((await data(q)).photos,{});
+  await send(buffer);await answer(q,'Добавить');await q.getByText(/Импорт сохранён/).waitFor();
+  await Promise.all([q.waitForEvent('domcontentloaded'),answer(q,'Понятно')]);
+  await q.waitForSelector('#hero-open-map');
+  assert.deepEqual(await data(q),await data(p));
+  assert.equal(await q.evaluate(async hash=>TeaPhotos.digest(await (await TeaPhotos.read(hash)).full.arrayBuffer()),photo.sha256),photo.sha256);
+  await nav(q,'mytea');await q.click('#open-equipment');
+  await q.click('[data-remove-vessel]');await answer(q,'Подтвердить');
+  await q.click('[data-remove-recipe]');await answer(q,'Подтвердить');
+  assert.deepEqual((await data(q)).vessels,{});assert.deepEqual((await data(q)).recipes,{});
+  console.log('PASS CSV, comparisons, corrupt archive rejected, full ZIP round trip, recipe and vessel removal');
+  await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
+  await p.context().setOffline(true);
+  await p.reload({waitUntil:'domcontentloaded'});await p.waitForSelector('#hero-new-tasting');
+  await p.click('#hero-start-timer');await p.selectOption('#tm-tea-sel','');
+  await p.fill('#tm-manual','Offline test');await p.click('#tm-start');await p.click('#tm-finish');
+  await p.click('#tasting-form [type=submit]');await backup(p);
+  const file=JSON.parse(await save(p,'#journal-export'));
+  assert.equal(file.data.userReviews[0].tea,'Offline test');
+  await p.context().setOffline(false);await p.goto(new URL('offline-reset.html',url).href);
+  await p.click('#disable');await p.getByText(/режим отключён/).waitFor();
+  assert.deepEqual(await data(p),file.data);
+  assert.equal(await p.evaluate(()=>navigator.serviceWorker.getRegistrations().then(r=>r.length)),0);
+  assert.deepEqual(errors,[]);
+  console.log('PASS offline navigation, manual session, write and export, emergency reset preserves records');
+}
+run().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>browser?.close());

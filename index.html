@@ -2,6 +2,9 @@
 <html lang="ru" data-theme="light">
 <head>
   <meta charset="utf-8">
+  <meta name="theme-color" content="#19382d">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Чайные дегустации Дяди Серёжи</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2319382d'/%3E%3Cpath d='M32 16c-9 6-14 14-14 22a14 14 0 0 0 28 0c0-8-5-16-14-22zm0 8c4 4 6 9 6 14a6 6 0 0 1-12 0c0-5 2-10 6-14z' fill='%23e9c983'/%3E%3C/svg%3E">
@@ -9,7 +12,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=c8b0ebef0270">
+  <link rel="stylesheet" href="topbar-fix.css?v=21ca9f702196">
 </head>
 <body>
   <div class="app-shell">
@@ -111,6 +115,18 @@
   <!-- Toast Container -->
   <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
 
-  <script src="app.js" defer></script>
+  <script src="tea-ids.js?v=14507af7df8c" defer></script>
+  <script src="fflate.js?v=c3b34f2e9f5e" defer></script>
+  <script src="tea-photos.js?v=fc237776d2de" defer></script>
+  <script src="journal-model.js?v=8c8868e7eccf" defer></script>
+  <script src="journal-storage.js?v=dd45ee15680c" defer></script>
+  <script src="journal-backup.js?v=354cb207df57" defer></script>
+  <script src="journal-restore.js?v=94c77ac61ae3" defer></script>
+  <script src="backup-menu.js?v=df4cf92883c3" defer></script>
+  <script src="catalog-guide.js?v=2100ec85a5ab" defer></script>
+  <script src="tea-book.js?v=5b5f13e0e67e" defer></script>
+  <script src="tea-offline.js?v=77ff31038c90" defer></script>
+  <script src="tea-core.js?v=4c96e148d1c5" defer></script>
+  <script src="app.js?v=07a8c5bdb51d" defer></script>
 </body>
 </html>
