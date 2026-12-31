@@ -35,6 +35,18 @@ async function run(){
   assert.ok(await p.evaluate(()=>{const i=document.querySelector('#modal-body .tea-art');return i.naturalWidth===256;}));
   assert.ok(await p.locator('#modal-body .tea-notes a[href^="https://"]').count()>0);
   await p.click('#modal-close');
+  // "Есть в запасе" lists every remaining tea, not a single random pick.
+  await p.click('[data-exp-filter=stock]');
+  const shelf=await p.locator('#view-map .tea-card').count();
+  assert.ok(shelf>1);
+  await p.click('[data-exp-filter=all]');
+  await nav(p,'journal');
+  await p.click('[data-helper-mode=stock]');
+  assert.equal(await p.locator('#view-journal .stock-row').count(),Math.min(shelf,6));
+  if(shelf>6)await p.click('#stock-all-btn');
+  assert.equal(await p.locator('#view-journal .stock-row').count(),shelf);
+  assert.match(await p.innerText('#view-journal .stock-list'),/В запасе: \d+ чаёв?.*осталось \d/s);
+  await nav(p,'map');
   await p.click('[data-exp-filter=purchased]');
   const cards=p.locator('#view-map [data-open-tea]');
   assert.equal(await cards.count(),17);

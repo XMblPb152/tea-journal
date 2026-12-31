@@ -148,6 +148,7 @@
     journalQuery: '',
     helperMode: 'unrated',
     helperPick: null,
+    stockAll: false,
 
     mapExpFilter: 'all',
     mapTypeFilter: 'all',
@@ -541,6 +542,29 @@
     renderJournalView();
   }
 
+  // Everything still on the shelf: known remainder first, then purchases without a recorded weight.
+  function renderStockList() {
+    const list=app.teas.filter(t=>t.isPurchased&&(t.stock>0||t.stock==null)&&(!app.pickCategory||app.pickCategory===t.category))
+      .sort((a,b)=>(b.stock??-1)-(a.stock??-1)||a.displayName.localeCompare(b.displayName,'ru'));
+    const total=list.reduce((n,t)=>n+(t.stock||0),0);
+    const plural=(n,one,few,many)=>n%10===1&&n%100!==11?one:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?few:many;
+    if(!list.length)return '<p class="tea-card-cat stock-empty">В запасе ничего не осталось.</p>';
+    return `<div class="stock-list" aria-label="Чаи в запасе">
+      <p class="tea-card-cat">В запасе: ${list.length} ${plural(list.length,'чай','чая','чаёв')}${total?' · '+numFmt(total)+' г':''}</p>
+      ${list.slice(0,app.stockAll?list.length:6).map(t=>`<div class="stock-row">
+        <div class="stock-row-text">
+          <strong>${esc(t.displayName)}</strong>
+          <span class="tea-card-cat">${esc(t.broadType)} · ${t.stock==null?'вес не указан':'осталось '+numFmt(t.stock)+' г'}</span>
+        </div>
+        <div class="chip-row" style="margin:0;">
+          <button type="button" class="btn-primary btn-sm" data-open-timer="${esc(t.id)}">Заварить</button>
+          <button type="button" class="btn-secondary btn-sm" data-open-tea="${esc(t.id)}">Подробнее</button>
+        </div>
+      </div>`).join('')}
+      ${list.length>6?`<button type="button" class="btn-ghost btn-sm" id="stock-all-btn">${app.stockAll?'Свернуть':'Показать все ('+list.length+')'}</button>`:''}
+    </div>`;
+  }
+
   function renderJournalView() {
     const root = document.getElementById('view-journal');
     const reviews = getAllReviews();
@@ -674,6 +698,7 @@
         `
             : ''
         }
+        ${app.helperMode==='stock'?renderStockList():''}
       </div>
 
       <div class="section-head">
@@ -733,6 +758,8 @@
     root.querySelector('#hero-start-timer').onclick = () => openTimerModal();
     root.querySelector('#hero-open-map').onclick = () => switchView('map');
     root.querySelector('#helper-roll-btn').onclick = () => pickTeaHelper(app.helperMode);
+    const stockAll=root.querySelector('#stock-all-btn');
+    if(stockAll)stockAll.onclick=()=>{app.stockAll=!app.stockAll;renderJournalView();};
 
     root.querySelectorAll('[data-helper-mode]').forEach(btn => {
       btn.onclick = () => {
