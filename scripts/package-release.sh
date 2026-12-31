@@ -11,7 +11,7 @@ git archive "$rev" -- index.html app.js styles.css topbar-fix.css journal-storag
   sw.js tea-offline.js offline-reset.html app.webmanifest icon-192.png icon-512.png \
   journal-backup.js journal-restore.js journal-model.js tea-ids.js backup-menu.js catalog-guide.js avatar.webp \
   illustrations tea-core.js tea-book.js tea-photos.js fflate.js LICENSE-fflate.txt data/reference.json data/purchases.json data/reviews.json data/tea-brewing.json \
-  data/tea-histories.json data/sostoyanie-winter-2027.txt | tar -x -C "$tmp"
+  data/tea-histories.json data/tea-covers.json data/sostoyanie-winter-2027.txt | tar -x -C "$tmp"
 name="tea-journal-${rev:0:12}.zip"
 (
   cd "$tmp"
