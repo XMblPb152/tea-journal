@@ -1565,7 +1565,7 @@
   },
   "tea_0d391103-c271-4d5c-9a11-9a3274019784": {
    "img": "illustrations/wm-61b32685b7.webp",
-   "subject": "Чайный лес Цзинмай",
+   "subject": "Сушка чайного листа в Цзинмае",
    "kind": "region",
    "file": "景迈山 2026-04-06 09.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:%E6%99%AF%E8%BF%88%E5%B1%B1_2026-04-06_09.jpg",
@@ -1610,7 +1610,8 @@
    "name": "Баошань",
    "text": "Городской округ на западе Юньнани. Чайные сады лежат на склонах Гаолигуншаня в Тэнчуне и Лунлине.",
    "url": "https://cha.fyi/regions/baoshan/",
-   "source": "Baoshan · 保山 · Region · Cha.fyi"
+   "source": "Baoshan · 保山 · Region · Cha.fyi",
+   "region": "Баошань, Юньнань"
   },
   "bamboo": {
    "name": "Чай в бамбуковом листе",
@@ -1622,13 +1623,15 @@
    "name": "Да Хун Пао",
    "text": "Улун из группы уишаньских скальных чаёв (яньча), гора Уишань, провинция Фуцзянь. Обработка включает завяливание, встряхивание, скручивание и обжарку.",
    "url": "https://en.wikipedia.org/wiki/Da_Hong_Pao",
-   "source": "Da Hong Pao - Wikipedia"
+   "source": "Da Hong Pao - Wikipedia",
+   "region": "Уишань, Фуцзянь"
   },
   "xihu_wuyi": {
    "name": "Уишань",
    "text": "Чжэнъянь растёт в ядре живописной зоны Уишаня среди пиков даньсяского рельефа. Ущелья отличаются облачностью и короткими часами солнца.",
    "url": "https://www.mulanteastory.com/yancha/wuyishan-shanchang",
-   "source": "The Wuyi Terroir System: Zhengyan, Half Rock, Zhou Cha and the Three P"
+   "source": "The Wuyi Terroir System: Zhengyan, Half Rock, Zhou Cha and the Three P",
+   "region": "Уишань, Фуцзянь"
   },
   "shu": {
    "name": "Шу пуэр",
@@ -1640,7 +1643,8 @@
    "name": "Биндао",
    "text": "Деревня на западном склоне горы Мэнку, уезд Шуанцзян, Линьцан, на высоте около 1 400–1 700 м.",
    "url": "https://puerh.app/article/lincang-region",
-   "source": "Lincang — the western mountains, often overlooked"
+   "source": "Lincang — the western mountains, often overlooked",
+   "region": "Биндао, Мэнку, Линьцан, Юньнань"
   },
   "sheng": {
    "name": "Шэн пуэр",
@@ -1652,19 +1656,22 @@
    "name": "Хуачжу Лянцзы",
    "text": "Чайная местность в районе Мэнсун, уезд Мэнхай, Сишуанбаньна. Лист из неё используют для пуэра.",
    "url": "https://tea.community/en-US/encyclopedia/hua-zhu-liang-zi-sheng-cha",
-   "source": "Huazhu Liangzi Shengcha · Tea Community"
+   "source": "Huazhu Liangzi Shengcha · Tea Community",
+   "region": "Хуачжу Лянцзы, Мэнсун, Мэнхай, Юньнань"
   },
   "shaihong": {
    "name": "Шай Хун",
    "text": "Юньнаньский красный чай, который сушат на солнце, а не горячим воздухом.",
    "url": "https://bowerytea.com/products/yunnan-sun-dried",
-   "source": "Yunnan Sun-Dried Black Tea (Shai Hong), Loose Leaf"
+   "source": "Yunnan Sun-Dried Black Tea (Shai Hong), Loose Leaf",
+   "region": "Юньнань"
   },
   "yunnanwhite": {
    "name": "Юньнаньский белый чай",
    "text": "Белый чай из крупнолистового юньнаньского сырья, в том числе со старых деревьев. Лист подвяливают на солнце, его часто прессуют в блины.",
    "url": "https://www.chineseteagroup.com/products/2019-yunnan-aged-white-tea-cake",
-   "source": "Yunnan White Tea Cake"
+   "source": "Yunnan White Tea Cake",
+   "region": "Юньнань"
   },
   "yeshen": {
    "name": "Е Шэн",
@@ -1676,25 +1683,30 @@
    "name": "Ман Фэй",
    "text": "Местность в уезде Юндэ, Линьцан, провинция Юньнань.",
    "url": "https://hojotea.com/en-en/products/d156",
-   "source": "Mang Fei Old Tree Ripe Pu-erh Tea 2023, Yongde Lincang"
+   "source": "Mang Fei Old Tree Ripe Pu-erh Tea 2023, Yongde Lincang",
+   "region": "Ман Фэй, Юндэ, Линьцан, Юньнань"
   },
   "yongde": {
    "name": "Юндэ",
    "text": "Уезд на западе Линьцана. Сады лежат на склонах Юндэ Дасюэшань на высоте около 1 400–2 400 м.",
    "url": "https://cha.fyi/regions/yongde/",
-   "source": "Yongde · 永德 · Region · Cha.fyi"
+   "source": "Yongde · 永德 · Region · Cha.fyi",
+   "region": "Юндэ, Линьцан, Юньнань"
   },
   "ruby18": {
    "name": "Ruby 18",
    "text": "Тайваньский красный чай из культивара TTES No. 18, выращиваемый у озера Сан Мун. В описаниях часто отмечают ноты корицы и мяты.",
    "url": "https://www.camerontea.com/products/taiwan-sun-moon-lake-black-tea-ruby-75g",
-   "source": "Taiwan Sun Moon Lake Black Tea - Ruby TTES#18"
+   "source": "Taiwan Sun Moon Lake Black Tea - Ruby TTES#18",
+   "region": "Озеро Сан Мун, Тайвань",
+   "aroma": "Часто отмечают ноты корицы и мяты"
   },
   "dongding": {
    "name": "Дун Дин",
    "text": "Среднеокисленный улун из Лугу, уезд Наньтоу, Тайвань. Чай скручивают в тканевых мешках в шарики и обжаривают.",
    "url": "https://cha.fyi/teas/dong-ding-oolong/",
-   "source": "Dong Ding oolong · 冻顶乌龙茶 · Tea · Cha.fyi"
+   "source": "Dong Ding oolong · 冻顶乌龙茶 · Tea · Cha.fyi",
+   "region": "Лугу, Наньтоу, Тайвань"
   },
   "gaba": {
    "name": "Габа",
@@ -1706,13 +1718,15 @@
    "name": "Дун Фан Мэй Жэнь",
    "text": "Сильно окисленный тайваньский улун из Синьчжу и Мяоли. Его собирают летом с побегов, повреждённых чайной цикадкой.",
    "url": "https://howtotea.me/teas/oolong/dong-fang-mei-ren",
-   "source": "Oriental Beauty (Dong Fang Mei Ren) 東方美人"
+   "source": "Oriental Beauty (Dong Fang Mei Ren) 東方美人",
+   "region": "Синьчжу и Мяоли, Тайвань"
   },
   "jinjunmei": {
    "name": "Цзинь Цзюнь Мэй",
    "text": "Красный чай из Тунмугуаня в горах Уишань, провинция Фуцзянь. Собирают только весенние почки.",
    "url": "https://www.yami.com/us/en/p/2026-jin-jun-mei-black-tea-from-fujian-tongmuguan-classic-tin-50g/5157097161",
-   "source": "ZHENG SHAN TANG 2026 Jin Jun Mei Black Tea from Fujian Tongmuguan Clas"
+   "source": "ZHENG SHAN TANG 2026 Jin Jun Mei Black Tea from Fujian Tongmuguan Clas",
+   "region": "Тунмугуань, Уишань, Фуцзянь"
   },
   "cili": {
    "name": "Цили",
@@ -1724,157 +1738,188 @@
    "name": "Да Цзинь Чжэнь",
    "text": "Разновидность Дянь Хун, «большие золотые иглы». Сырьё: почка с полураскрытым листом.",
    "url": "https://www.xinanchu.com/product-page/dian-hong-da-jin-zhen",
-   "source": "Dian Hong - Da Jin Zhen 大金针"
+   "source": "Dian Hong - Da Jin Zhen 大金针",
+   "region": "Юньнань"
   },
   "dianhong": {
    "name": "Дянь Хун",
    "text": "Юньнаньский красный чай, производство которого началось в начале XX века. Многие сорта отличаются золотистыми почками.",
    "url": "https://en.wikipedia.org/wiki/Dianhong",
-   "source": "Dianhong - Wikipedia"
+   "source": "Dianhong - Wikipedia",
+   "region": "Юньнань"
   },
   "jinluo": {
    "name": "Цзинь Ло",
    "text": "Красный чай Дянь Хун из Сымао, Пуэр. Почки сорта Юньнань Да Е вручную скручивают в маленькие золотистые спирали.",
    "url": "https://en.wikipedia.org/wiki/Dian_Hong_Jin_Luo",
-   "source": "Dian Hong Jin Luo - Wikipedia"
+   "source": "Dian Hong Jin Luo - Wikipedia",
+   "region": "Сымао, Пуэр, Юньнань"
   },
   "xiaozhong": {
    "name": "Сяо Чжун",
    "text": "Полностью окисленный красный чай из района Тунмугуань в горах Уишань. Некопчёный вариант Чжэншань Сяо Чжун не коптят над сосной.",
    "url": "https://orientaleaf.com/products/zheng-shan-xiao-zhong-lapsang-souchong",
-   "source": "Authentic Zheng Shan Xiao Zhong"
+   "source": "Authentic Zheng Shan Xiao Zhong",
+   "region": "Тунмугуань, Уишань, Фуцзянь"
   },
   "yabao": {
    "name": "Я Бао",
    "text": "Чай из крупных почек дикорастущих чайных деревьев Юньнани. Собирают только почки, без листьев.",
    "url": "https://www.littletreetea.com/product/ya-bao/",
-   "source": "Ya Bao - Little Tree Tea - Tea and Tea Tours"
+   "source": "Ya Bao - Little Tree Tea - Tea and Tea Tours",
+   "region": "Юньнань"
   },
   "yinghong": {
    "name": "Ин Хун № 9",
    "text": "Культивар, отобранный в Иньдэ, провинция Гуандун, из крупнолистовых растений юньнаньского происхождения. Из него делают большую часть местного красного чая.",
    "url": "https://teaimporting.com/blog/yingde-black-tea/",
-   "source": "Yingde Black Tea: Yinghong No. 9 and the Red Tea of Northern Guangdong"
+   "source": "Yingde Black Tea: Yinghong No. 9 and the Red Tea of Northern Guangdong",
+   "region": "Иньдэ, Гуандун"
   },
   "tongmuguan": {
    "name": "Тунмугуань",
    "text": "Горная деревня в национальном парке Уишань, место происхождения Лапсанг Сушонга.",
    "url": "https://cha.fyi/regions/tongmuguan/",
-   "source": "Tongmuguan · 桐木关 · Region · Cha.fyi"
+   "source": "Tongmuguan · 桐木关 · Region · Cha.fyi",
+   "region": "Тунмугуань, Уишань, Фуцзянь"
   },
   "shuixian": {
    "name": "Шуй Сян",
    "text": "Улун, традиционно происходящий из гор Уишань. Лао Цун Шуй Сян делают со старых кустов.",
    "url": "https://en.wikipedia.org/wiki/Shui_Xian",
-   "source": "Shui Xian - Wikipedia"
+   "source": "Shui Xian - Wikipedia",
+   "region": "Уишань, Фуцзянь"
   },
   "bantianyao": {
    "name": "Бан Тянь Яо",
    "text": "Один из четырёх знаменитых кустов уишаньского скального чая. По легенде, куст рос на крутом склоне пика Санхуа.",
    "url": "https://rooteas.com/blogs/news/the-four-famous-bushes-of-wuyi-rock-tea",
-   "source": "The Four Famous Bushes of Wuyi Rock Tea & Their Legends"
+   "source": "The Four Famous Bushes of Wuyi Rock Tea & Their Legends",
+   "region": "Уишань, Фуцзянь"
   },
   "tieluohan": {
    "name": "Те Лохань",
    "text": "Уишаньский скальный улун, который относят к четырём знаменитым кустам. Его связывают с ущельем Хуэйюанькэн.",
    "url": "https://teadelight.net/tea-types/oolong-tea/tieluohan/",
-   "source": "Tieluohan Tea: The Complete Guide to Tie Luo Han (Iron Arhat ..."
+   "source": "Tieluohan Tea: The Complete Guide to Tie Luo Han (Iron Arhat ...",
+   "region": "Уишань, Фуцзянь"
   },
   "tianxin": {
    "name": "Тяньсинь Юнлэ",
    "text": "Крупнейший буддийский монастырь в горах Уишань, стоит среди чайных садов. Монахи издавна выращивают и обрабатывают скальный чай.",
    "url": "https://zouzou.app/en/cities/wuyishan/tianxin-yongle-temple",
-   "source": "Tianxin Yongle Temple, Wuyishan: visitor guide · Zouzou"
+   "source": "Tianxin Yongle Temple, Wuyishan: visitor guide · Zouzou",
+   "region": "Уишань, Фуцзянь"
   },
   "rougui": {
    "name": "Жоу Гуй",
    "text": "Традиционный культивар уишаньского скального улуна с севера провинции Фуцзянь. Название означает «корица», его связывают с характерным коричным ароматом.",
    "url": "https://europepmc.org/article/MED/42621005",
-   "source": "Sensomics-based characterization of cinnamon-like aroma in Rougui Wuyi"
+   "source": "Sensomics-based characterization of cinnamon-like aroma in Rougui Wuyi",
+   "region": "Уишань, Фуцзянь",
+   "aroma": "Название означает «корица», сорт связывают с коричным ароматом"
   },
   "yashixiang": {
    "name": "Я Ши Сян",
    "text": "Ароматическая линия даньцуна из района гор Фэнхуан, родиной считают деревню Пин Кэн Тоу. Чай подвяливают, встряхивают, частично окисляют и сушат.",
    "url": "https://www.teaformeplease.com/ya-shi-xiang-duck-shit-oolong/",
-   "source": "Meet the Tea: Ya Shi Xiang (Duck Shit) Oolong"
+   "source": "Meet the Tea: Ya Shi Xiang (Duck Shit) Oolong",
+   "region": "Горы Фэнхуан, Гуандун"
   },
   "youhuaxiang": {
    "name": "Ю Хуа Сян",
    "text": "Ароматическая группа Фэнхуан Дань Цун из Чаочжоу. Название означает «аромат цветов помело».",
    "url": "https://cha.fyi/teas/fenghuang-you-hua-xiang/",
-   "source": "You Hua Xiang Dancong · 柚花香单丛 · Tea · Cha.fyi"
+   "source": "You Hua Xiang Dancong · 柚花香单丛 · Tea · Cha.fyi",
+   "region": "Горы Фэнхуан, Чаочжоу, Гуандун",
+   "aroma": "Название означает «аромат цветов помело»"
   },
   "dancong": {
    "name": "Фэнхуан Дань Цун",
    "text": "Улун с гор Фэнхуан на востоке провинции Гуандун. Сырьё дают кусты Фэнхуан Шуй Сян, а тип аромата зависит от линии куста и обработки.",
    "url": "https://howtotea.me/teas/oolong/feng-huang-dan-cong",
-   "source": "Feng Huang Dan Cong (Phoenix Oolong): Taste, Aromas, Brewing"
+   "source": "Feng Huang Dan Cong (Phoenix Oolong): Taste, Aromas, Brewing",
+   "region": "Горы Фэнхуан, Гуандун"
   },
   "xingrenxiang": {
    "name": "Синжэнь Сян",
    "text": "Ароматическая группа Фэнхуан Дань Цун. Название означает «аромат миндаля».",
    "url": "https://cha.fyi/teas/fenghuang-xing-ren-xiang/",
-   "source": "Xing Ren Xiang Dancong · 杏仁香单丛 · Tea · Cha.fyi"
+   "source": "Xing Ren Xiang Dancong · 杏仁香单丛 · Tea · Cha.fyi",
+   "region": "Горы Фэнхуан, Гуандун",
+   "aroma": "Название означает «аромат миндаля»"
   },
   "taorenxiang": {
    "name": "Таожэнь Сян",
    "text": "Даньцун, название которого означает «аромат персиковой косточки».",
    "url": "https://www.teaformeplease.com/rooted-rooms-peach-kernel-dan-cong/",
-   "source": "Rooted Rooms Tea & Ceramics Peach Kernel Dan Cong"
+   "source": "Rooted Rooms Tea & Ceramics Peach Kernel Dan Cong",
+   "aroma": "Название означает «аромат персиковой косточки»"
   },
   "baxian": {
    "name": "Ба Сян",
    "text": "Клоновая линия Фэнхуан Дань Цун, связанная с восемью деревьями в Удун Лицзыпин. Её относят к орхидейной группе Чжи Лань Сян.",
    "url": "https://cha.fyi/teas/fenghuang-ba-xian/",
-   "source": "Ba Xian Dancong · 八仙单丛 · Tea · Cha.fyi"
+   "source": "Ba Xian Dancong · 八仙单丛 · Tea · Cha.fyi",
+   "region": "Удун, горы Фэнхуан, Гуандун",
+   "aroma": "Орхидейная группа Чжи Лань Сян"
   },
   "huangzhixiang": {
    "name": "Хуан Чжи Сян",
    "text": "Ароматическая группа Фэнхуан Дань Цун из сорта Фэнхуан Шуй Сян. Название означает «аромат гардении».",
    "url": "https://cha.fyi/teas/fenghuang-huang-zhi-xiang/",
-   "source": "Huang Zhi Xiang Dancong · 黄栀香单丛 · Tea · Cha.fyi"
+   "source": "Huang Zhi Xiang Dancong · 黄栀香单丛 · Tea · Cha.fyi",
+   "region": "Горы Фэнхуан, Гуандун",
+   "aroma": "Название означает «аромат гардении»"
   },
   "zhuyeqing": {
    "name": "Чжу Е",
    "text": "Даньцун из деревни Удун в горах Фэнхуан, Чаочжоу. Название связано с бамбуковым листом.",
    "url": "https://onerivertea.com/products/bamboo-leaf-fragrance-dancong",
-   "source": "Bamboo Leaf Fragrance Dancong"
+   "source": "Bamboo Leaf Fragrance Dancong",
+   "region": "Удун, горы Фэнхуан, Чаочжоу, Гуандун"
   },
   "dongfanghong": {
    "name": "Дун Фан Хун",
    "text": "Даньцун из листьев старых деревьев горы Удун, Чаочжоу, провинция Гуандун.",
    "url": "https://sevencups.com/shop/dongfang-hong-the-east-is-red-dan-cong-wulong/",
-   "source": "Dongfang Hong (The East Is Red) 2026 Wulong - Seven Cups"
+   "source": "Dongfang Hong (The East Is Red) 2026 Wulong - Seven Cups",
+   "region": "Гора Удун, Чаочжоу, Гуандун"
   },
   "wudong": {
    "name": "Удун",
    "text": "Гора в провинции Гуандун, где растёт Фэнхуан Дань Цун. Источник указывает высоту около 1 100 м и кислые вулканические почвы.",
    "url": "https://yashitea.com/the-science-of-10-dan-cong-aromas/",
-   "source": "The Science of 10 Dan Cong Aromas - YashiTea"
+   "source": "The Science of 10 Dan Cong Aromas - YashiTea",
+   "region": "Гора Удун, Гуандун"
   },
   "longjing": {
    "name": "Лун Цзин",
    "text": "Зелёный чай, который обжаривают в котле. Классический Сиху Лун Цзин производят у озера Сиху в Ханчжоу, провинция Чжэцзян, листья у него плоские.",
    "url": "https://en.wikipedia.org/wiki/Longjing_tea",
-   "source": "Longjing tea - Wikipedia"
+   "source": "Longjing tea - Wikipedia",
+   "region": "Озеро Сиху, Ханчжоу, Чжэцзян"
   },
   "taiping": {
    "name": "Тай Пин Хоу Куй",
    "text": "Крупнолистовой зелёный чай из района Хуаншань, провинция Аньхой. Побеги расправляют и прессуют на сетках, готовые листья длинные и плоские.",
    "url": "https://cha.fyi/teas/taiping-houkui/",
-   "source": "Taiping Houkui · 太平猴魁 · Tea · Cha.fyi"
+   "source": "Taiping Houkui · 太平猴魁 · Tea · Cha.fyi",
+   "region": "Хуаншань, Аньхой"
   },
   "junshan": {
    "name": "Цзюньшань Иньчжэнь",
    "text": "Жёлтый чай с острова Цзюньшань на озере Дунтин, провинция Хунань. Входит в число десяти знаменитых китайских чаёв.",
    "url": "https://en.wikipedia.org/wiki/Junshan_Yinzhen",
-   "source": "Junshan Yinzhen - Wikipedia"
+   "source": "Junshan Yinzhen - Wikipedia",
+   "region": "Остров Цзюньшань, Хунань"
   },
   "mengding": {
    "name": "Мэн Дин Хуан Я",
    "text": "Жёлтый чай с горы Мэндин, район Миншань, город Яань, провинция Сычуань. Почки обжаривают и томят под укрытием, после чего они желтеют.",
    "url": "https://howtotea.me/teas/yellow/meng-ding-huang-ya",
-   "source": "Meng Ding Huang Ya: Sichuan Yellow Tea, Taste & Brewing"
+   "source": "Meng Ding Huang Ya: Sichuan Yellow Tea, Taste & Brewing",
+   "region": "Гора Мэндин, Яань, Сычуань"
   },
   "yinzhen": {
    "name": "Иньчжэнь",
@@ -1886,55 +1931,64 @@
    "name": "Юэ Гуан Бай",
    "text": "Белый чай из Юньнани, название переводят как «лунный свет». Листья сушат без прямого солнца.",
    "url": "https://us.nannuoshan.org/collections/tea/products/yue-guang-bai-1",
-   "source": "Yue Guang Bai"
+   "source": "Yue Guang Bai",
+   "region": "Юньнань"
   },
   "jingmai": {
    "name": "Цзинмай",
    "text": "Культурный ландшафт старых чайных лесов в городе Пуэр, объект Всемирного наследия ЮНЕСКО. Чай здесь выращивают под пологом леса, традицию поддерживают народы булан и дай.",
    "url": "https://whc.unesco.org/document/205726",
-   "source": "Old Tea Forests of the Jingmai Mountain"
+   "source": "Old Tea Forests of the Jingmai Mountain",
+   "region": "Цзинмай, Пуэр, Юньнань"
   },
   "yiwu": {
    "name": "Иу",
    "text": "Чайная гора в уезде Мэнла, Сишуанбаньна, на высоте 1 200–1 700 м. В эпоху Цин отсюда отправляли прессованный чай.",
    "url": "https://chacodex.com/estates/yiwu/",
-   "source": "Yiwu Mountain: Mengla County, Xishuangbanna, Yunnan Tea Estate"
+   "source": "Yiwu Mountain: Mengla County, Xishuangbanna, Yunnan Tea Estate",
+   "region": "Иу, Мэнла, Сишуанбаньна, Юньнань"
   },
   "naka": {
    "name": "Нака",
    "text": "Деревня в волости Мэнсун, уезд Мэнхай, Сишуанбаньна. Название указывает на место происхождения.",
    "url": "https://teadelight.net/tea-types/dark-tea/naka/",
-   "source": "Naka Tea: The Complete Guide to the \"Prince of Menghai\" Pu-erh"
+   "source": "Naka Tea: The Complete Guide to the \"Prince of Menghai\" Pu-erh",
+   "region": "Нака, Мэнсун, Мэнхай, Юньнань"
   },
   "menghai": {
    "name": "Мэнхай",
    "text": "Уезд в Сишуанбаньне, провинция Юньнань, один из главных районов пуэра. Чайные горы вокруг бассейна лежат на высоте 1 300–1 950 м.",
    "url": "https://cha.fyi/regions/menghai/",
-   "source": "Menghai · 勐海 · Region · Cha.fyi"
+   "source": "Menghai · 勐海 · Region · Cha.fyi",
+   "region": "Мэнхай, Сишуанбаньна, Юньнань"
   },
   "mengku": {
    "name": "Мэнку",
    "text": "Чайный район уезда Шуанцзян в округе Линьцан, провинция Юньнань. Река Наньмэн делит его на восточную и западную половины.",
    "url": "https://teadelight.net/tea-types/dark-tea/mengku/",
-   "source": "Mengku Tea: The Complete Guide to Yunnan's Split-Valley Pu ..."
+   "source": "Mengku Tea: The Complete Guide to Yunnan's Split-Valley Pu ...",
+   "region": "Мэнку, Шуанцзян, Линьцан, Юньнань"
   },
   "bulang": {
    "name": "Булан Шань",
    "text": "Чайный район уезда Мэнхай, Сишуанбаньна. Пуэр отсюда известен выраженной горечью, которая переходит в сладость.",
    "url": "https://chinateasupply.com/bulang-mountain-pu-erh-what-the-bitter-reputation-hides/",
-   "source": "Bulang Mountain Pu-erh: What the Bitter Reputation Hides"
+   "source": "Bulang Mountain Pu-erh: What the Bitter Reputation Hides",
+   "region": "Булан Шань, Мэнхай, Юньнань"
   },
   "banpen": {
    "name": "Баньпэн",
    "text": "Деревня в горах Булан, уезд Мэнхай. Находится менее чем в трёх километрах от Лао Баньчжана, её населяет народ лаху.",
    "url": "https://teadelight.net/tea-types/dark-tea/banpen/",
-   "source": "Banpen Tea: The Prince of Bulang Mountain"
+   "source": "Banpen Tea: The Prince of Bulang Mountain",
+   "region": "Баньпэн, Булан, Мэнхай, Юньнань"
   },
   "banzhang": {
    "name": "Лао Баньчжан",
    "text": "Чайная деревня в районе Булан, уезд Мэнхай. Известна шэн пуэром со старых деревьев с выраженной горечью и долгим послевкусием.",
    "url": "https://teapedia.org/en/Lao_Ban_Zhang",
-   "source": "Lao Ban Zhang - Teapedia"
+   "source": "Lao Ban Zhang - Teapedia",
+   "region": "Лао Баньчжан, Мэнхай, Юньнань"
   },
   "recipe8592": {
    "name": "8592",
@@ -1952,25 +2006,29 @@
    "name": "У Лян Шань",
    "text": "Горный массив через уезды Цзиндун, Наньцзян, Чжэньюань и Цзингу. Главная вершина Маотоу Шань, 3 306 м.",
    "url": "https://cha.fyi/regions/wuliang-shan/",
-   "source": "Wuliang Mountains · 无量山 · Region · Cha.fyi"
+   "source": "Wuliang Mountains · 无量山 · Region · Cha.fyi",
+   "region": "У Лян Шань, Юньнань"
   },
   "maanshan": {
    "name": "Ма Ан Шань",
    "text": "Чайный район в Линьцане, провинция Юньнань.",
    "url": "https://hojotea.com/en-en/products/d75",
-   "source": "Ma An Shan 2016 Raw Pu-erh Tea, Lincang, Yunnan"
+   "source": "Ma An Shan 2016 Raw Pu-erh Tea, Lincang, Yunnan",
+   "region": "Ма Ан Шань, Линьцан, Юньнань"
   },
   "guogan": {
    "name": "Гуо Ган (Коканг)",
    "text": "Регион на севере штата Шан в Мьянме, граничит с Линьцаном. В местных лесах растут старые чайные деревья.",
    "url": "https://www.thesteepingroom.com/products/2020-gold-leaf-golden-triangle-old-tree-raw-puerh-from-myanmar",
-   "source": "2020 \"Gold Leaf\" Golden Triangle Old Tree Raw Puerh from Myanmar"
+   "source": "2020 \"Gold Leaf\" Golden Triangle Old Tree Raw Puerh from Myanmar",
+   "region": "Коканг, штат Шан, Мьянма"
   },
   "qianjiazhai": {
    "name": "Цяньцзячжай",
    "text": "Район первобытного леса горы Айлао в уезде Чжэньюань, Пуэр. Здесь растёт древнее чайное дерево Цяньцзячжай № 1 высотой 25,6 м.",
    "url": "https://www.yunnanexploration.com/qianjiazhai-no-1-ancient-tea-tree-of-ailao-mountain-in-zhenyuan-county-puer.html",
-   "source": "Qianjiazhai No.1 Ancient Tea Tree of Ailao Mountain in Zhenyuan County"
+   "source": "Qianjiazhai No.1 Ancient Tea Tree of Ailao Mountain in Zhenyuan County",
+   "region": "Цяньцзячжай, Чжэньюань, Пуэр, Юньнань"
   },
   "dayi8582": {
    "name": "8582",
@@ -1982,19 +2040,22 @@
    "name": "Бада",
    "text": "Чайная гора в посёлке Сидин на западе уезда Мэнхай.",
    "url": "https://www.myteapal.com/tea-origins/menghai",
-   "source": "Menghai · Tea Origins"
+   "source": "Menghai · Tea Origins",
+   "region": "Бада, Мэнхай, Юньнань"
   },
   "lincang": {
    "name": "Линьцан",
    "text": "Чайный регион на западе Юньнани, к западу от реки Ланьцанцзян. Здесь выращивают крупнолистовой сорт Мэнку Да Е.",
    "url": "https://puerh.app/article/lincang-region",
-   "source": "Lincang — the western mountains, often overlooked"
+   "source": "Lincang — the western mountains, often overlooked",
+   "region": "Линьцан, Юньнань"
   },
   "hekai": {
    "name": "Хэкай",
    "text": "Район пуэра в уезде Мэнхай, известный старыми чайными садами на высоте около 1 400–1 800 м.",
    "url": "https://teapedia.org/en/Hekai",
-   "source": "Hekai - Teapedia"
+   "source": "Hekai - Teapedia",
+   "region": "Хэкай, Мэнхай, Юньнань"
   },
   "maocha": {
    "name": "Мао ча",
@@ -2006,25 +2067,30 @@
    "name": "Наньбэн Лао Чжай",
    "text": "Старая деревня под управлением комитета Санмай, посёлок Мэнсун, уезд Мэнхай. Здесь есть и старые, и молодые посадки, поэтому возраст деревьев зависит от сада.",
    "url": "https://teahousegu.com/guides/places/new-six/nanben-laozhai/",
-   "source": "Nanben Old Village in Mengsong"
+   "source": "Nanben Old Village in Mengsong",
+   "region": "Наньбэн Лао Чжай, Мэнсун, Мэнхай, Юньнань"
   },
   "mengsong": {
    "name": "Мэнсун",
    "text": "Посёлок на северо-востоке уезда Мэнхай. Чай выращивают на высоте 1 500–2 429 м.",
    "url": "https://cha.fyi/regions/mengsong/",
-   "source": "Mengsong · 勐宋 · Region · Cha.fyi"
+   "source": "Mengsong · 勐宋 · Region · Cha.fyi",
+   "region": "Мэнсун, Мэнхай, Юньнань"
   },
   "mingfeng": {
    "name": "Минфэншань",
    "text": "Чайная гора в Линьцане, где старые крупнолистовые деревья растут на высоте около 2 100 м.",
    "url": "https://www.wufeng-tea.com/ming-feng-shan-puerh-tea-%E9%B8%A3%E5%87%A4%E5%B1%B1/",
-   "source": "Ming Feng Shan 鸣凤山"
+   "source": "Ming Feng Shan 鸣凤山",
+   "region": "Минфэншань, Линьцан, Юньнань"
   },
   "yulanxiang": {
    "name": "Юй Лан Сян",
    "text": "Даньцун из Фэнхуана, уезд Чаоань, Чаочжоу. Название означает «аромат цветка магнолии».",
    "url": "https://us.nannuoshan.org/collections/tea/products/yu-lan-xiang-2021",
-   "source": "Yu Lan Xiang"
+   "source": "Yu Lan Xiang",
+   "region": "Горы Фэнхуан, Чаочжоу, Гуандун",
+   "aroma": "Название означает «аромат цветка магнолии»"
   }
  }
 }

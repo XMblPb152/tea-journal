@@ -46,6 +46,39 @@ async function run(){
   if(shelf>6)await p.click('#stock-all-btn');
   assert.equal(await p.locator('#view-journal .stock-row').count(),shelf);
   assert.match(await p.innerText('#view-journal .stock-list'),/В запасе: \d+ чаёв?.*осталось \d/s);
+  {
+    // Low stock is marked and reordered in the last bought amount; the backup reminder records the copy date.
+    const q=await launch();
+    await nav(q,'mytea');await q.click('#open-settings');await q.fill('#settings-form [name=low]','70');await q.click('#settings-form button');
+    await nav(q,'journal');await q.click('[data-helper-mode=stock]');
+    assert.ok(await q.locator('#view-journal .stock-low').count()>0);
+    assert.match(await q.innerText('#view-journal .stock-list'),/заканчивается: \d+/);
+    assert.equal(await q.locator('.backup-reminder').count(),0);
+    const id=await q.locator('[data-reorder]').first().getAttribute('data-reorder');
+    await q.locator('[data-reorder]').first().click();
+    const cart=(await data(q)).cart;
+    assert.ok(cart[id]>=25,'дозаказ по весу прошлой покупки');
+    assert.match(await q.locator(`[data-reorder="${id}"]`).innerText(),/В корзине: \d+ г/);
+    await nav(q,'mytea');await q.locator('[data-consume][data-delta="7"]:not([disabled])').first().click();
+    await nav(q,'journal');
+    assert.match(await q.innerText('.backup-reminder'),/Дата копии ещё не отмечена/);
+    const [zip]=await Promise.all([q.waitForEvent('download'),q.click('#backup-now')]);
+    assert.match(zip.suggestedFilename(),/^tea-journal-.*\.zip$/);
+    await q.waitForFunction(()=>!document.querySelector('.backup-reminder'));
+    assert.ok(Date.parse(await q.evaluate(()=>localStorage.getItem('uncle-seryozha-tea-v2:last-backup'))));
+    assert.equal((await data(q)).lastBackup,undefined,'дата копии не попадает в дневник');
+    await nav(q,'mytea');await q.click('[data-subtab=analytics]');
+    assert.match(await q.innerText('#backup-last'),/Последняя копия: \d\d\.\d\d\.\d{4}, сегодня/);
+    // Empty passport fields fall back to the attached open sources.
+    await nav(q,'map');await q.fill('#map-search','Шу Пуэр Цзиньмай Шань');
+    await q.waitForFunction(()=>document.querySelectorAll('#view-map .tea-card').length===1);
+    await q.click('#view-map .tea-card [data-open-tea]');await q.waitForSelector('#modal-body .tea-passport');
+    const passport=await q.innerText('#modal-body .tea-passport');
+    assert.match(passport,/Цзинмай, Пуэр, Юньнань \(по открытым источникам\)/);
+    assert.match(await q.innerText('#modal-body .cover-credit'),/Сушка чайного листа в Цзинмае/);
+    await q.click('#modal-close');
+    await q.close();
+  }
   await nav(p,'map');
   await p.click('[data-exp-filter=purchased]');
   const cards=p.locator('#view-map [data-open-tea]');
