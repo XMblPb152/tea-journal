@@ -30,6 +30,8 @@ const TeaBook=(()=>{
       ${info?`<p class="tea-card-cat">${esc(info.source)}. Сведения о стиле не подтверждены для конкретной партии.</p>
       <dl>${fields.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v||empty)}</dd></div>`).join('')}</dl>
       ${info.process!==empty && info.processSource?`<a href="${esc(info.processSource)}" target="_blank" rel="noopener noreferrer" class="tea-card-cat">Источник описания стиля ↗</a>`:''}`:'<p>Личная позиция. Справочных данных пока нет.</p>'}`;
+    const extra=notes(t);
+    if(extra)section.append(extra);
     personal.before(section);
     for(const node of body.querySelectorAll(':scope > .card')) {
       const title=node.querySelector('h3')?.textContent;
@@ -48,5 +50,45 @@ const TeaBook=(()=>{
     const actions=body.querySelector('#tm-brew').parentElement;
     body.querySelector('.badge-row').after(actions);
   }
-  return {index,lookup,organize};
+  const covers=new Map(),facts=new Map();
+  const kinds={style:'Фото стиля, не этой партии',region:'Фото региона происхождения',plant:'Фото растения-добавки'};
+  const safe=url=>/^https:\/\//.test(url||'')?url:'';
+  function useCovers(data){
+    covers.clear();facts.clear();
+    for(const [id,item] of Object.entries(data.facts))if(item&&item.text&&safe(item.url))facts.set(id,item);
+    for(const [id,item] of Object.entries(data.covers)){
+      if(!item)continue;
+      const ok=typeof item.img==='string'&&/^illustrations\/wm-[a-f0-9]{10}\.webp$/.test(item.img)&&safe(item.page);
+      covers.set(id,{...item,img:ok?item.img:'',notes:(item.facts||[]).map(k=>facts.get(k)).filter(Boolean)});
+    }
+  }
+  function cover(id){const item=covers.get(id);return item&&item.img?item:null;}
+  function link(href,text){
+    const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=text;return a;
+  }
+  function credit(item){
+    const p=document.createElement('p');
+    p.className='tea-card-cat cover-credit';
+    p.append(`${kinds[item.kind]||kinds.style}: ${item.subject}. Автор: ${item.author}, `);
+    p.append(safe(item.licenseUrl)?link(item.licenseUrl,item.license):item.license);
+    p.append(', ',link(item.page,'Wikimedia Commons'),'.');
+    return p;
+  }
+  function notes(t){
+    const list=covers.get(t.id)?.notes||[];
+    if(!list.length)return null;
+    const box=document.createElement('div');box.className='tea-notes';
+    const h=document.createElement('h4');h.textContent='Из открытых источников';box.append(h);
+    for(const n of list){
+      const p=document.createElement('p');
+      const b=document.createElement('strong');b.textContent=n.name+'. ';
+      p.append(b,n.text+' ',link(n.url,n.source+' ↗'));
+      box.append(p);
+    }
+    const warn=document.createElement('p');warn.className='tea-card-cat';
+    warn.textContent='Описание стиля или региона. Для этой партии сведения не подтверждены.';
+    box.append(warn);
+    return box;
+  }
+  return {index,lookup,organize,useCovers,cover,credit,notes};
 })();

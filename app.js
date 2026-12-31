@@ -349,6 +349,9 @@
       const photoRev = teaReviews.find(r => safeURL(r.treeImg));
       tea.photo = photoRev ? safeURL(photoRev.treeImg) : '';
       tea.photoAlt = photoRev?.treeTitle || tea.name;
+      // Only the original catalogue reviews have packaged, offline thumbnails.
+      tea.coverReview = app.baseReviews.find(r => r.teaId === tea.id &&
+        ['review-tie-luo-han','review-yu-xiang-lao-cong'].includes(r.id));
 
       const scores = teaReviews.map(r => stars(r.rating)).filter(Boolean);
       tea.avgRating = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : 0;
@@ -391,6 +394,12 @@
     ]);
 
     for (const entry of reference) TeaBook.index.set(entry.teaId,entry);
+    // Style photos and sourced notes are optional: the card keeps category art without them.
+    try {
+      const res=await fetch('data/tea-covers.json',{cache:'no-cache'});
+      const data=res.ok ? await res.json() : null;
+      if (data && typeof data.covers==='object' && typeof data.facts==='object') TeaBook.useCovers(data);
+    } catch {}
     app.offers = catalogText ? parseCatalogTxt(catalogText) : [];
     if (!app.offers.length || missing.length) {
       const alert = document.createElement('div');
@@ -1035,6 +1044,7 @@
       }
     `;
 
+    showTeaCovers(root);
     // Bind events
     root.querySelectorAll('[data-map-mode]').forEach(b => {
       b.onclick = () => {
@@ -1130,9 +1140,44 @@
     }
   }
 
-  function teaIllustration(t) {
+  function teaCover(t) {
     const index = ['Белый','Зелёный','Жёлтый','Улуны','Красный','Шу пуэр','Шэн пуэр','Эксклюзив / Фасовка'].indexOf(t.broadType);
-    return `<img class="tea-art" src="illustrations/tea-${index < 0 ? 8 : index}.webp" width="88" height="88" alt="" loading="lazy" decoding="async">`;
+    const fallback='illustrations/tea-'+(index < 0 ? 8 : index)+'.webp';
+    return `<img class="tea-art" data-cover="${esc(t.id)}" data-fallback="${fallback}" width="88" height="88" alt="" loading="lazy" decoding="async">`;
+  }
+
+  function showTeaCovers(root) {
+    const grouped=new Map();
+    for(const photo of Object.values(saved.photos)){
+      if(photo.status!=='confirmed')continue;
+      if(!grouped.has(photo.teaId))grouped.set(photo.teaId,[]);
+      grouped.get(photo.teaId).push(photo);
+    }
+    for(const img of root.querySelectorAll('img[data-cover]')){
+      const tea=app.teaById.get(img.dataset.cover),review=tea?.coverReview;
+      const fallback=()=>{
+        img.onerror=null;img.alt='';img.src=img.dataset.fallback;
+      };
+      const style=TeaBook.cover(tea?.id);
+      if(review){
+        img.onerror=fallback;img.alt=review.treeTitle;
+        img.src='illustrations/'+review.id+'.webp';
+      }else if(root===modalBody && tea?.photo){
+        img.referrerPolicy='no-referrer';img.onerror=fallback;
+        img.alt=tea.photoAlt;img.src=tea.photo;
+      }else if(style){
+        img.onerror=()=>{fallback();img.nextElementSibling?.classList.contains('cover-credit')&&img.nextElementSibling.remove();};
+        img.alt=style.subject;img.src=style.img;
+        if(root===modalBody)img.after(TeaBook.credit(style));
+      }else fallback();
+      const photos=grouped.get(tea?.id);
+      if(photos){
+        photos.sort((a,b)=>Number(b.kind==='Чай')-Number(a.kind==='Чай'));
+        TeaPhotos.cover(img,photos,tea.displayName).then(next=>{
+          if(next?.nextElementSibling?.classList.contains('cover-credit'))next.nextElementSibling.remove();
+        });
+      }
+    }
   }
 
   function renderTeaCardHTML(t) {
@@ -1141,7 +1186,7 @@
     return `
       <article class="tea-card">
         <div class="tea-card-head">
-          ${teaIllustration(t)}
+          ${teaCover(t)}
           <div>
             <h3 class="tea-card-title">${esc(t.displayName)}</h3>
             <div class="tea-card-cat">${esc(t.category)}</div>
@@ -1580,7 +1625,7 @@
       body.querySelectorAll('[data-confirm-photo]').forEach(b=>b.onclick=()=>{
         const p=photos[b.dataset.confirmPhoto];
         p.status=p.status==='candidate'?'confirmed':'candidate';
-        persist();openGallery(teaId,reviewId);
+        persist();renderCurrentView();openGallery(teaId,reviewId);
       });
     });
   }
@@ -1985,11 +2030,7 @@
       const totalCost = t.purchases.reduce((s, p) => s + p.price, 0);
 
       body.innerHTML = `
-        ${
-          t.photo
-            ? `<img src="${esc(t.photo)}" alt="${esc(t.photoAlt)}" class="tasting-photo" style="border-radius:var(--radius-md);" referrerpolicy="no-referrer" onerror="this.remove()">`
-            : teaIllustration(t)
-        }
+        ${teaCover(t)}
 
         <div class="badge-row">
           <span class="badge badge-sage">${esc(t.broadType)}</span>
@@ -2075,6 +2116,7 @@
         </div>
       `;
 
+      showTeaCovers(body);
       TeaBook.organize(body,t,esc);
       const gallery=document.createElement('button');
       gallery.className='btn-secondary';gallery.id='tm-photos';

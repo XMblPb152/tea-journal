@@ -13,9 +13,9 @@ if (html !== next) {
 const template=fs.readFileSync('scripts/worker.template','utf8');
 const entries=['index.html','avatar.webp','app.webmanifest','icon-192.png','icon-512.png',
   ...Array.from(next.matchAll(/(?:src|href)="([\w.-]+\.(?:css|js)\?v=[a-f0-9]+)"/g),m=>m[1]),
-  ...fs.readdirSync('illustrations').sort().filter(x=>/^tea-\d+\.webp$/.test(x)).map(x=>'illustrations/'+x),
+  ...fs.readdirSync('illustrations').sort().filter(x=>/^(?:tea-\d+|review-[a-z-]+|wm-[a-f0-9]{10})\.webp$/.test(x)).map(x=>'illustrations/'+x),
   'data/purchases.json','data/reviews.json','data/tea-histories.json','data/tea-brewing.json',
-  'data/reference.json','data/sostoyanie-winter-2027.txt'];
+  'data/reference.json','data/tea-covers.json','data/sostoyanie-winter-2027.txt'];
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const files=entries.map(path=>[path,digest(fs.readFileSync(path.split('?')[0]))]);
 const version=digest(JSON.stringify(files)+template).slice(0,16);

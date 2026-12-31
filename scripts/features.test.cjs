@@ -26,6 +26,15 @@ async function run(){
   const p=await launch();
   await nav(p,'map');
   assert.equal(await p.evaluate(()=>TeaBook.index.size),124);
+  // Catalogue cards use attributed style photos; the modal names author, licence and sources.
+  assert.ok(await p.locator('#view-map img.tea-art[src^="illustrations/wm-"]').count()>0);
+  await p.locator('#view-map .tea-card:has(img[src^="illustrations/wm-"]) [data-open-tea]').first().click();
+  await p.waitForFunction(()=>document.querySelector('#modal-body .tea-art')?.complete);
+  const credit=await p.innerText('#modal-body .cover-credit');
+  assert.match(credit,/Автор: .+(CC|Общественное).+Wikimedia Commons/);
+  assert.ok(await p.evaluate(()=>{const i=document.querySelector('#modal-body .tea-art');return i.naturalWidth===256;}));
+  assert.ok(await p.locator('#modal-body .tea-notes a[href^="https://"]').count()>0);
+  await p.click('#modal-close');
   await p.click('[data-exp-filter=purchased]');
   const cards=p.locator('#view-map [data-open-tea]');
   assert.equal(await cards.count(),17);
@@ -40,21 +49,39 @@ async function run(){
   }
   await p.selectOption('#map-score','4');
   assert.equal(await cards.count(),2);await p.selectOption('#map-sort-select','stock');
+  const covers=p.locator('#view-map [data-cover]');
+  const original=await covers.evaluateAll(list=>list.map(img=>img.getAttribute('src')));
+  assert.deepEqual([...original].sort(),['illustrations/review-tie-luo-han.webp','illustrations/review-yu-xiang-lao-cong.webp']);
+  await p.waitForFunction(()=>Array.from(document.querySelectorAll('#view-map [data-cover]')).every(x=>x.naturalWidth===320));
+  if(process.env.QA_DIR){
+    const grid=p.locator('#view-map .tea-grid');
+    await grid.evaluate(el=>window.scrollBy(0,el.getBoundingClientRect().top-document.querySelector('.topbar').getBoundingClientRect().bottom-12));
+    await grid.screenshot({path:process.env.QA_DIR+'/tea-covers.png',animations:'disabled'});
+  }
   await cards.first().click();await p.click('#tm-photos');
   await p.setInputFiles('#photo-form input[type=file]','avatar.webp');
   await p.fill('#photo-form [name=caption]','Example');await p.click('#photo-form button');
   await p.waitForSelector('[data-confirm-photo]');
+  assert.equal(await covers.first().getAttribute('src'),original[0]);
   await p.click('[data-confirm-photo]');
+  const personal=()=>p.waitForFunction(()=>document.querySelector('#view-map [data-cover]')?.src.startsWith('blob:'));
+  await personal();
+  assert.equal(await covers.nth(1).getAttribute('src'),original[1]);
+  await p.click('[data-confirm-photo]');
+  assert.equal(await covers.first().getAttribute('src'),original[0]);
+  await p.click('[data-confirm-photo]');await personal();
   assert.match((await save(p,'#photo-list')).toString(),/Подтверждено владельцем/);
   await p.click('[data-relink]');await p.fill('#photo-form [name=caption]','Updated');
   await p.click('#photo-form button');await p.waitForSelector('[data-confirm-photo]');
   assert.match((await save(p,'#photo-list')).toString(),/Кандидат/);
+  assert.equal(await covers.first().getAttribute('src'),original[0]);
   await p.click('[data-confirm-photo]');await p.click('[data-full]');
   await p.waitForFunction(()=>document.querySelector('.photo-full')?.naturalWidth>0);
   await p.click('#modal-close');
   const photo=Object.values((await data(p)).photos)[0];
   assert.equal(photo.status,'confirmed');assert.equal(photo.sha256.length,64);
   await cards.first().click();
+  await p.waitForFunction(()=>document.querySelector('#modal-body [data-cover]')?.src.startsWith('blob:'));
   await p.waitForFunction(()=>document.querySelector('.personal-photos img')?.naturalWidth>0);
   assert.equal(await p.getAttribute('.personal-photos img','alt'),'Updated');await p.click('#modal-close');
   console.log('PASS 17 reference cards, filtering, gallery, candidate and confirmation');
@@ -117,6 +144,13 @@ async function run(){
   await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
   await p.context().setOffline(true);
   await p.reload({waitUntil:'domcontentloaded'});await p.waitForSelector('#hero-new-tasting');
+  await nav(p,'map');await p.selectOption('#map-score','4');
+  await p.waitForFunction(()=>document.querySelector('#view-map [data-cover][src^="blob:"]')?.naturalWidth>0);
+  const archived=p.locator('#view-map [data-cover][src^="illustrations/review-"]');
+  await archived.scrollIntoViewIfNeeded();
+  await p.waitForFunction(()=>document.querySelector('#view-map [data-cover][src^="illustrations/review-"]')?.naturalWidth===320);
+  console.log('PASS both archived tea covers, candidate excluded, confirmed cover priority, revoke, isolation and offline reload');
+  await nav(p,'journal');
   await p.click('#hero-start-timer');await p.selectOption('#tm-tea-sel','');
   await p.fill('#tm-manual','Offline test');await p.click('#tm-start');await p.click('#tm-finish');
   await p.click('#tasting-form [type=submit]');await backup(p);
