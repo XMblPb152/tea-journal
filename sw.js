@@ -1,10 +1,10 @@
 'use strict';
 const release={
-  "version": "e0c7d34c399afc57",
+  "version": "f32fb1402370d0ac",
   "files": [
     [
       "index.html",
-      "6af0e85709a7327fbc95debfa60967fac048e7f372cffc3ebee5fdb8cc1c9227"
+      "9127e8581c92d47b579dda60084202cd008b46b4189edf76ce226d8dcf33ed0d"
     ],
     [
       "avatar.webp",
@@ -23,8 +23,8 @@ const release={
       "39550bfeacaef97a47d3645a2623531c2f81aeaf7a804bce999abd1a09c0b3e8"
     ],
     [
-      "styles.css?v=c8b0ebef0270",
-      "c8b0ebef027031b7d4ca5b1e0b52b499895102d4f45a85636b4ec357a04e0e8e"
+      "styles.css?v=970ea2679ee9",
+      "970ea2679ee99d11b1acd43bdf6d4f1224cde9598b9f5ecab4da0ebdb807dd59"
     ],
     [
       "topbar-fix.css?v=aa7858c350f9",
@@ -79,8 +79,8 @@ const release={
       "4c96e148d1c5f1fa63d11afb87df749de1c76f03bea4d1ab6388c747778bfb65"
     ],
     [
-      "app.js?v=de84f22097d9",
-      "de84f22097d9f415365e4f6250b694285d19ecf37e1aead2f47470f5f5121d46"
+      "app.js?v=f7bdec38d733",
+      "f7bdec38d733795e51875df1cd8a0a7788fc12a6915358bebff5ae5c3035152c"
     ],
     [
       "illustrations/review-tie-luo-han.webp",
