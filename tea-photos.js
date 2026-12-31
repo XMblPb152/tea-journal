@@ -103,5 +103,24 @@ const TeaPhotos=(()=>{
       img.src=url;
     } catch { img.replaceWith('Файл отсутствует. Восстанови ZIP.'); }
   }
-  return {add,paint,unpack,bundle,download,read,write,digest};
+  async function cover(img,photos,name){
+    for(const photo of photos){
+      if(!img.isConnected)return;
+      let url;
+      try{
+        const row=await read(photo.sha256);
+        if(!row?.thumb||!img.isConnected)continue;
+        url=URL.createObjectURL(row.thumb);
+        const next=img.cloneNode(false);
+        next.loading='eager';next.alt=photo.caption||name;
+        next.src=url;
+        await next.decode();
+        if(img.isConnected)img.replaceWith(next);
+        return;
+      }catch{
+        // Missing or damaged local previews must not hide the catalogue cover.
+      }finally{if(url)URL.revokeObjectURL(url);}
+    }
+  }
+  return {add,paint,cover,unpack,bundle,download,read,write,digest};
 })();

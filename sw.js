@@ -1,10 +1,10 @@
 'use strict';
 const release={
-  "version": "4d262ce6bc6bb788",
+  "version": "c474dc09235d4042",
   "files": [
     [
       "index.html",
-      "5c34103324bfe310b1fa7e53f0c291872580bc660d5a634b53d5d525ee113245"
+      "3f8b06d381fd46d0877d5d0b73d59867545b79a77c4e6f229f660fbe47a63f2b"
     ],
     [
       "avatar.webp",
@@ -39,8 +39,8 @@ const release={
       "c3b34f2e9f5e74d4d7d64e01cac7a0c01954c6c406414d42185c7b53d6875ddf"
     ],
     [
-      "tea-photos.js?v=fc237776d2de",
-      "fc237776d2debdd57fd4644674c5a49be0d9dbdce423587d97f7aa48e89518c0"
+      "tea-photos.js?v=f0ddf80ecbba",
+      "f0ddf80ecbbabb4ecbdd439036f028867a295089ad3f369827141d747122c744"
     ],
     [
       "journal-model.js?v=8c8868e7eccf",
@@ -79,8 +79,16 @@ const release={
       "4c96e148d1c5f1fa63d11afb87df749de1c76f03bea4d1ab6388c747778bfb65"
     ],
     [
-      "app.js?v=07a8c5bdb51d",
-      "07a8c5bdb51d332c0c2a52fec9a7686d002f996fe44a2f0cbd179ebfdf5b016b"
+      "app.js?v=8fb0aafc4062",
+      "8fb0aafc4062f059cb92f82e73fab398433152ed0b1e593988980eecb38a27c6"
+    ],
+    [
+      "illustrations/review-tie-luo-han.webp",
+      "465d4baffb32f6f23fcff757c4145288641879b9839b9bb995c1bacc17cf491f"
+    ],
+    [
+      "illustrations/review-yu-xiang-lao-cong.webp",
+      "094611ddc96260d2c40f35225507913eeacf114361d715e6a18acd77c4e59365"
     ],
     [
       "illustrations/tea-0.webp",
