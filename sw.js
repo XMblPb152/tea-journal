@@ -1,10 +1,10 @@
 'use strict';
 const release={
-  "version": "f32fb1402370d0ac",
+  "version": "4a39b9de1436c130",
   "files": [
     [
       "index.html",
-      "9127e8581c92d47b579dda60084202cd008b46b4189edf76ce226d8dcf33ed0d"
+      "14530def4168857bc5940fe44b2fd713da2be16ef271e59ffd9f1eb3c6c4240a"
     ],
     [
       "avatar.webp",
@@ -23,8 +23,8 @@ const release={
       "39550bfeacaef97a47d3645a2623531c2f81aeaf7a804bce999abd1a09c0b3e8"
     ],
     [
-      "styles.css?v=970ea2679ee9",
-      "970ea2679ee99d11b1acd43bdf6d4f1224cde9598b9f5ecab4da0ebdb807dd59"
+      "styles.css?v=6440a2916edd",
+      "6440a2916eddbcabe283385f829b64095c12c39007f794f398628cc156be7e8e"
     ],
     [
       "topbar-fix.css?v=aa7858c350f9",
@@ -51,24 +51,24 @@ const release={
       "dd45ee15680c01e8ccb8e775fa19015c64dcb7987e1f2f2ed662f74fd45a4aeb"
     ],
     [
-      "journal-backup.js?v=354cb207df57",
-      "354cb207df575cf194cf4768524f06a80025ca03d3d7a179ff0105947fbf8e73"
+      "journal-backup.js?v=1e77fbb8c5a6",
+      "1e77fbb8c5a6c03764399f590cf9d2a83f54dbab429439bac5b61eb20e4401b9"
     ],
     [
       "journal-restore.js?v=94c77ac61ae3",
       "94c77ac61ae3a309918698aebb645b4127a73cc39f769a9dd3e484e24231b766"
     ],
     [
-      "backup-menu.js?v=df4cf92883c3",
-      "df4cf92883c3afbff7cbc0a9c404b61f95f71cfd310ae045a37e5b963eab8331"
+      "backup-menu.js?v=4faaea7b9e3e",
+      "4faaea7b9e3e18d205743345d79481b91d5bd1e4f8b940e7d76f499bc3952a80"
     ],
     [
       "catalog-guide.js?v=2100ec85a5ab",
       "2100ec85a5abdfe738407e53aacbc895a19fa846ae5910d0e28194e03e825527"
     ],
     [
-      "tea-book.js?v=dd1e4ceb5ff7",
-      "dd1e4ceb5ff71d6abb0b106f76411173c45ec68c8b05a36f2a8670cefb1b8cbf"
+      "tea-book.js?v=e0e9a7fdac38",
+      "e0e9a7fdac38490e169317993b0964daf9d5e95d1dd742bdfd62fec9f0ffb30d"
     ],
     [
       "tea-offline.js?v=77ff31038c90",
@@ -79,8 +79,8 @@ const release={
       "4c96e148d1c5f1fa63d11afb87df749de1c76f03bea4d1ab6388c747778bfb65"
     ],
     [
-      "app.js?v=f7bdec38d733",
-      "f7bdec38d733795e51875df1cd8a0a7788fc12a6915358bebff5ae5c3035152c"
+      "app.js?v=80c105eff4d4",
+      "80c105eff4d481f00093db1bf833b601c2089cb0315e6458fe59b4947fc849c6"
     ],
     [
       "illustrations/review-tie-luo-han.webp",
@@ -588,7 +588,7 @@ const release={
     ],
     [
       "data/tea-covers.json",
-      "6a80a4537b9dafd117237a83e6b2f1266bd668ce948c281139fb1d15b1420255"
+      "2c40d060ac3928baf23cbfa3c146e10a465d6fdbee9f87a2af1f06f223fbdb8d"
     ],
     [
       "data/sostoyanie-winter-2027.txt",

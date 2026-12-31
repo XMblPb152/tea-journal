@@ -6,8 +6,9 @@ const TeaBook=(()=>{
     const item=index.get(tea.id);
     const recipe=tea.brewing || guide.brewing;
     const history=tea.history || guide.history;
+    const known=sourced(tea.id);
     return {
-      aliases:item?.aliases||[], region:item?.region||empty, aroma:item?.aroma||empty,
+      aliases:item?.aliases||[], region:item?.region||known.region||empty, aroma:item?.aroma||known.aroma||empty,
       release:item?.release||empty, harvest:item?.harvest||empty,
       process:guide.process || empty, processSource:guide.processSource,
       category:tea.category, source:item?.source||'Справочник стилей',
@@ -62,6 +63,15 @@ const TeaBook=(()=>{
       covers.set(id,{...item,img:ok?item.img:'',notes:(item.facts||[]).map(k=>facts.get(k)).filter(Boolean)});
     }
   }
+  // Empty passport fields borrow the most specific place or aroma named by the attached notes.
+  function sourced(id){
+    const list=covers.get(id)?.notes||[];
+    const pick=key=>{
+      const best=list.filter(n=>n[key]).sort((a,b)=>b[key].split(',').length-a[key].split(',').length)[0];
+      return best?best[key]+' (по открытым источникам)':'';
+    };
+    return {region:pick('region'),aroma:pick('aroma')};
+  }
   function cover(id){const item=covers.get(id);return item&&item.img?item:null;}
   function link(href,text){
     const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=text;return a;
@@ -90,5 +100,5 @@ const TeaBook=(()=>{
     box.append(warn);
     return box;
   }
-  return {index,lookup,organize,useCovers,cover,credit,notes};
+  return {index,lookup,organize,useCovers,cover,credit,notes,sourced};
 })();

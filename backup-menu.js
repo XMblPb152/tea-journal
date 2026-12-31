@@ -56,6 +56,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    try{
      const blob=await TeaPhotos.bundle(window.journalSnapshot());
      TeaPhotos.download(blob,'tea-journal-'+new Date().toISOString().slice(0,10)+'.zip');
+     markJournalBackup();
      status.textContent='Архив подготовлен. Проверь загрузки.';
    } catch(e){status.textContent=e.message;}
    finally{zip.disabled=false;}

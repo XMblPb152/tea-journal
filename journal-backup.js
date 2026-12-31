@@ -59,6 +59,7 @@ if (typeof document !== 'undefined') {
         link.click();
         link.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
+        if (!backup.damaged) markJournalBackup();
         say(inMemory ? 'Скачана копия из памяти вкладки. Проверь файл: в нём может не быть прежних записей браузера.' : backup.damaged
           ? 'Записи повреждены. Скачан исходный текст без изменений.'
           : 'Копия дневника скачана. Проверь файл в загрузках.');
@@ -88,6 +89,12 @@ if (typeof document !== 'undefined') {
     };
     actions.append(original);
   });
+}
+
+// Remember when the journal was last copied, outside the journal itself.
+function markJournalBackup() {
+  try { window.localStorage.setItem('uncle-seryozha-tea-v2:last-backup', new Date().toISOString()); } catch {}
+  document.dispatchEvent(new Event('journal-backup'));
 }
 
 if (typeof module !== 'undefined') module.exports = { buildJournalBackup };
