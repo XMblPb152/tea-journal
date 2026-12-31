@@ -44,7 +44,7 @@ function createTeaModel(registry) {
   // Replacing a known operation adjusts its previous batch instead of charging twice.
   function putUsage(data,usageId,batchId,grams) {
     const next = data.usages.filter(op=>op.usageId!==usageId);
-    if (grams!==0) next.push({usageId,batchId,grams});
+    if (grams!==0) next.push({usageId,batchId,grams,recordedAt:data.usages.find(op=>op.usageId===usageId)?.recordedAt||new Date().toISOString()});
     const sums=totals(next);
     requireValid(Object.values(sums).every(n=>Number.isFinite(n)&&n>=0),'Проверьте возврат веса на полке');
     data.usages=next;
@@ -55,6 +55,22 @@ function createTeaModel(registry) {
     const data=structuredClone(input), old=data.schemaVersion!==2;
     if (!old) requireValid(record(data.consumed) && Array.isArray(data.usages),'Нет истории расхода');
     if (!('dateChecks' in data)) data.dateChecks={};
+    for(const section of ['photos','vessels','recipes','drafts']) {
+      if(!(section in data))data[section]={};
+      requireValid(record(data[section]) && Object.values(data[section]).every(record),'Проверьте раздел '+section);
+    }
+    for(const [id,p] of Object.entries(data.photos))requireValid(p.photoId===id && uuid.test(p.teaId) &&
+      /^[a-f0-9]{64}$/.test(p.sha256) && ['candidate','confirmed'].includes(p.status),'Проверьте данные снимка');
+    const validStages=stages=>Array.isArray(stages)&&stages.every(x=>record(x)&&Number.isInteger(x.step)&&Number.isFinite(x.elapsed));
+    for(const [id,r] of Object.entries(data.recipes))requireValid(id===r.id && typeof r.name==='string' &&
+      uuid.test(r.teaId)&&typeof r.vessel==='string'&&Number.isFinite(r.temp)&&Number.isFinite(r.dose)&&
+      Array.isArray(r.times)&&r.times.length>0&&r.times.every(x=>Number.isInteger(x)&&x>0&&x<=600),'Проверьте рецепт');
+    for(const [id,v] of Object.entries(data.vessels))requireValid(id===v.id && typeof v.name==='string' && Number.isFinite(v.water)&&v.water>0,'Проверьте посуду');
+    for(const d of Object.values(data.drafts))requireValid(record(d.fields)&&record(d.options)&&validStages(d.options.stages)&&Number.isInteger(d.rating),'Повреждён черновик');
+    if(data.preferences)requireValid(Number.isFinite(data.preferences.days)&&data.preferences.days>0&&Number.isFinite(data.preferences.low)&&data.preferences.low>=0,'Проверьте настройки');
+    if(data.session)requireValid(record(data.session)&&Number.isFinite(data.session.left)&&Number.isFinite(data.session.seconds)&&
+      validStages(data.session.log)&&Array.isArray(data.session.times)&&typeof data.session.manual==='string'&&
+      (data.session.deadline===null||Number.isFinite(data.session.deadline)),'Проверьте сеанс');
     requireValid(record(data.dateChecks) && Object.values(data.dateChecks).every(x=>
       record(x) && [x.name,x.harvest,x.labelDate].every(s=>typeof s==='string' && s.trim())),
       'Проверьте даты в сверке');
@@ -122,6 +138,7 @@ function createTeaModel(registry) {
       data.usages=Object.entries(data.consumed).map(([batchId,grams])=>({usageId:'opening:'+batchId,batchId,grams}));
     }
     validateUsage(data);
+    for(const r of data.userReviews)if(r.stages!=null)requireValid(validStages(r.stages),'Неверные проливы');
     const usageById=new Map(data.usages.map(op=>[op.usageId,op]));
     const teaByBatch=new Map(data.userPurchases.flatMap(b=>b.items.map(item=>[item.batchId,item.teaId])));
     for (const review of data.userReviews) if (review.usageId!=null) {

@@ -44,6 +44,23 @@ document.addEventListener('DOMContentLoaded',()=>{
    } catch {status.textContent='Не удалось прочитать копию до перехода.';}
  };
  box.insertBefore(before,close);
+ const zip=save.cloneNode(false);
+ zip.id='journal-archive';
+ zip.textContent='Скачать полный ZIP с фото';
+ zip.setAttribute('aria-label',zip.textContent);
+ zip.title=zip.textContent;
+ save.textContent='Сохранить JSON без файлов фото';
+ zip.onclick=async()=>{
+   zip.disabled=true;
+   status.textContent='Проверяю снимки…';
+   try{
+     const blob=await TeaPhotos.bundle(window.journalSnapshot());
+     TeaPhotos.download(blob,'tea-journal-'+new Date().toISOString().slice(0,10)+'.zip');
+     status.textContent='Архив подготовлен. Проверь загрузки.';
+   } catch(e){status.textContent=e.message;}
+   finally{zip.disabled=false;}
+ };
+ box.insertBefore(zip,restore);
  status.setAttribute('role','status');box.append(status);
  document.body.append(box);bar.prepend(open);
 });

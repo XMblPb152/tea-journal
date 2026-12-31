@@ -58,6 +58,7 @@ window.teaGuide = (name, category) => {
   const fact=facts.find(([pattern])=>pattern.test(n));
   const source=({wuyi,dan:phoenix,white})[key] || (c==='hojo' && key==='shu' ? hojo : base);
   return {
+    style:key, process:profile?.[0] || null, processSource:source,
     history: fact ? {text:fact[1], source:fact[2]} : profile ? {text:profile[0],source} : null,
     brewing: profile ? {
       steeps:profile[1], mug:profile[2], source:base,

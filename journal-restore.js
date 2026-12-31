@@ -99,6 +99,15 @@ function preview(text,current) {
   if (v2) {
     // Never combine two different histories for the same batch by summing snapshots.
     counts.dateChecks=addMissing(next.dateChecks,b.data.dateChecks);
+    counts.library={added:0,kept:0};
+    for(const k of ['preferences','session'])if(b.data[k]){
+      if(!next[k]){next[k]=b.data[k];counts.library.added++;}
+      else if(JSON.stringify(next[k])!==JSON.stringify(b.data[k]))counts.library.kept++;
+    }
+    for(const k of ['photos','vessels','recipes','drafts']){
+      const {added,kept}=addMissing(next[k],b.data[k]);
+      counts.library.added+=added;counts.library.kept+=kept;
+    }
     const byBatch = rows => {
       const map=new Map();
       for (const op of rows) {
@@ -143,18 +152,21 @@ function ask(message,confirmLabel) {
 if(typeof document!=='undefined') document.addEventListener('DOMContentLoaded',()=>{
  const area=document.querySelector('.topbar-actions'); if(!area)return;
  const btn=document.createElement('button'),input=document.createElement('input');
- btn.type='button';btn.id='journal-import';btn.textContent='Импорт JSON';input.type='file';input.accept='.json';input.hidden=true;area.append(btn,input);
+ btn.type='button';btn.id='journal-import';btn.textContent='Импорт';input.type='file';input.accept='.json,.zip';input.hidden=true;area.append(btn,input);
  btn.onclick=()=>input.click();
  input.onchange=async()=>{
  const file=input.files[0];if(!file)return;input.value='';btn.disabled=true;
  try{
- const text=await file.text(),key='uncle-seryozha-tea-v2',raw=localStorage.getItem(key);
+ const pack=/\.zip$/i.test(file.name)?await TeaPhotos.unpack(file):null;
+ const text=pack?.text||await file.text(),key='uncle-seryozha-tea-v2',raw=localStorage.getItem(key);
  const {next,counts:c}=preview(text,raw===null?{}:JSON.parse(raw));
  const dates=c.dateChecks?.added||0;
  const extra=c.flags.added+c.consumed.added+c.cart.added+dates,kept=c.flags.kept+c.consumed.kept+c.cart.kept+(c.dateChecks?.kept||0);
  const msg=`Новых покупок: ${c.userPurchases.added}. Новых дегустаций: ${c.userReviews.added}. Повторов: ${c.userPurchases.duplicates+c.userReviews.duplicates}. Новых пометок: ${c.flags.added}. Записей расхода: ${c.consumed.added}. Позиций корзины: ${c.cart.added}.`+(dates?` Сверка дат: ${dates}.`:'')+(kept?` Отличаются и оставлены как в дневнике: ${kept}.`:'');
- if(!c.userPurchases.added&&!c.userReviews.added&&!extra)return void await ask(msg);
- if(!await ask(msg+'\nДобавить записи?','Добавить'))return;
+ const plus=c.library?.added||0;
+ const details=(plus?' Новых объектов коллекции: '+plus+'.':'')+(c.library?.kept?' Оставлены местные варианты: '+c.library.kept+'.':'')+(pack?' Файлов фото: '+pack.count+'.':'');
+ if(!c.userPurchases.added&&!c.userReviews.added&&!extra&&!plus&&!pack?.count)return void await ask(msg+details);
+ if(!await ask(msg+details+'\nДобавить записи?','Добавить'))return;
  if(localStorage.getItem(key)!==raw)throw Error('Дневник изменился. Повторите импорт.');
  const status=document.querySelector('#journal-save-status')?.dataset.state;
  if(status && status!=='saved')throw Error('Сначала сохраните текущие изменения.');
@@ -165,6 +177,7 @@ if(typeof document!=='undefined') document.addEventListener('DOMContentLoaded',(
  const snapshot=JSON.stringify({key,raw,createdAt:new Date().toISOString()});
  localStorage.setItem(backupKey,snapshot);
  if(localStorage.getItem(backupKey)!==snapshot)throw Error('Копия не подтверждена.');
+ if(pack)await pack.save();
  if(!store.save(next)||localStorage.getItem(key)!==JSON.stringify(next))throw Error(warning||'Запись не подтверждена.');
  await ask('Импорт сохранён. Дневник перезагрузится.');location.reload();
  }catch(e){await ask(e instanceof SyntaxError?'Не удалось прочитать JSON. Проверьте файл копии.':e.message)}finally{btn.disabled=false}

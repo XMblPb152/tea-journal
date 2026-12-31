@@ -1,0 +1,42 @@
+'use strict';
+const release=__RELEASE__;
+const prefix='tea-shell:'+self.registration.scope+':';
+const cacheName=prefix+release.version;
+const url=path=>new URL(path,self.registration.scope).href;
+const urls=new Map(release.files.map(([path,hash])=>[url(path),hash]));
+const home=url('index.html');
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+  const cache=await caches.open(cacheName);
+  await Promise.all([...urls].map(async ([href,hash])=>{
+    const res=await fetch(href,{cache:'reload',credentials:'omit'});
+    if(!res.ok)throw Error('Не получен файл '+href);
+    const digest=await crypto.subtle.digest('SHA-256',await res.clone().arrayBuffer());
+    const actual=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
+    if(actual!==hash)throw Error('Сборка обновляется, не смешиваем версии');
+    await cache.put(href,res);
+  }));
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+  const keys=await caches.keys();
+  await Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==cacheName).map(k=>caches.delete(k)));
+  await self.clients.claim();
+})()));
+self.addEventListener('message',event=>{
+  if(event.data==='apply-update')event.waitUntil((async()=>{
+    const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+    if(windows.filter(c=>c.url.startsWith(self.registration.scope)).length>1){
+      event.source?.postMessage('other-windows');return;
+    }
+    await self.skipWaiting();
+  })());
+});
+self.addEventListener('fetch',event=>{
+  const r=event.request;
+  if(r.method!=='GET')return;
+  const path=new URL(r.url);
+  if(path.origin!==self.location.origin)return;
+  const navigation=r.mode==='navigate' && [url('./'),home].includes(path.origin+path.pathname);
+  const href=navigation?home:r.url;
+  if(!urls.has(href))return;
+  event.respondWith(caches.open(cacheName).then(async cache=>(await cache.match(href))||fetch(r)));
+});
