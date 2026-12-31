@@ -1,0 +1,2030 @@
+{
+ "covers": {
+  "tea_872e22ce-5902-4205-9400-b044914b8dac": {
+   "img": "illustrations/wm-bf1039738c.webp",
+   "subject": "Тайваньский гаошань",
+   "kind": "style",
+   "file": "高山茶 1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E9%AB%98%E5%B1%B1%E8%8C%B6_1.jpg",
+   "author": "Mx. Granger",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "facts": [
+    "baoshan"
+   ]
+  },
+  "tea_205518b3-3c7d-4490-ab1f-5890527cca2f": {
+   "facts": [
+    "bamboo"
+   ]
+  },
+  "tea_bf181d61-5acf-4d44-808f-3c369854c605": {
+   "facts": [
+    "bamboo"
+   ]
+  },
+  "tea_5a8b2cb4-3c86-4e30-b4ef-20367225264e": {
+   "facts": [
+    "bamboo"
+   ]
+  },
+  "tea_38adaeb9-1114-4531-be2a-6ed0592d5f11": {
+   "img": "illustrations/wm-f5ae09bca3.webp",
+   "subject": "Сухой лист Да Хун Пао",
+   "kind": "style",
+   "file": "Daikouhou 1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Daikouhou_1.jpg",
+   "author": "Shizuha",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "facts": [
+    "dahongpao",
+    "xihu_wuyi"
+   ]
+  },
+  "tea_6899ca28-45f9-4ea8-907c-c0f1a0a1aa98": {
+   "img": "illustrations/wm-4a2d532988.webp",
+   "subject": "Блин из деревни Биндао Лаочжай",
+   "kind": "region",
+   "file": "BINDAOMOCHI.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:BINDAOMOCHI.jpg",
+   "author": "Teamaniajp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "shu",
+    "bingdao"
+   ]
+  },
+  "tea_95c142ad-61cb-4ac1-bc96-f40cf4474b0b": {
+   "img": "illustrations/wm-e170e2cf49.webp",
+   "subject": "Лист и настой Да Хун Пао",
+   "kind": "style",
+   "file": "Daikouhou 03.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Daikouhou_03.jpg",
+   "author": "Shizuha",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "facts": [
+    "dahongpao"
+   ]
+  },
+  "tea_0dde44c6-2b98-4d03-aa52-d053d995144a": {
+   "img": "illustrations/wm-1cbcb413e9.webp",
+   "subject": "Тайваньский гаошань Алишань",
+   "kind": "style",
+   "file": "高山茶 3.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E9%AB%98%E5%B1%B1%E8%8C%B6_3.jpg",
+   "author": "Mx. Granger",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "facts": [
+    "baoshan"
+   ]
+  },
+  "tea_3ff33f6b-b746-4b44-a034-389ad2f454b9": {
+   "img": "illustrations/wm-7d126d1e87.webp",
+   "subject": "Сухой лист Те Гуань Инь",
+   "kind": "style",
+   "file": "Tieguanyin3.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tieguanyin3.jpg",
+   "author": "David Spáčil",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "baoshan"
+   ]
+  },
+  "tea_63de63ae-7cf3-4e39-9a81-996da4601d28": {
+   "img": "illustrations/wm-15ffcf5cc2.webp",
+   "subject": "Тайваньский гаошань",
+   "kind": "style",
+   "file": "高山茶 2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E9%AB%98%E5%B1%B1%E8%8C%B6_2.jpg",
+   "author": "Mx. Granger",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "facts": [
+    "baoshan"
+   ]
+  },
+  "tea_ac97e480-258f-4934-8f01-c1279d511dde": {
+   "img": "illustrations/wm-c59938194b.webp",
+   "subject": "Блин шэн пуэра",
+   "kind": "style",
+   "file": "Raw Pu erh.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Raw_Pu_erh.jpg",
+   "author": "Qirille",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "sheng",
+    "huazhu"
+   ]
+  },
+  "tea_e91a075a-b312-42d5-b40c-43cdd0be69a3": {
+   "img": "illustrations/wm-98eeaf4436.webp",
+   "subject": "Шу пуэр",
+   "kind": "style",
+   "file": "Pu-erh tea - July 2023 - Sarah Stierch 01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pu-erh_tea_-_July_2023_-_Sarah_Stierch_01.jpg",
+   "author": "Missvain",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "facts": [
+    "shu",
+    "huazhu"
+   ]
+  },
+  "tea_d19fd8e4-2cc9-406f-80cb-6a0a15d9b7b3": {
+   "img": "illustrations/wm-bed92d54dd.webp",
+   "subject": "Дяньхун крупным планом",
+   "kind": "style",
+   "file": "Yunnan Jig (close-up) 滇红.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Yunnan_Jig_(close-up)_%E6%BB%87%E7%BA%A2.jpg",
+   "author": "A Girl With Tea",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "facts": [
+    "shaihong",
+    "huazhu"
+   ]
+  },
+  "tea_d0ccce62-a968-4b3d-b3ef-341b130601f4": {
+   "img": "illustrations/wm-5211c10e57.webp",
+   "subject": "Серебряные почки юньнаньского белого чая",
+   "kind": "style",
+   "file": "White pu erh silver buds.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:White_pu_erh_silver_buds.jpg",
+   "author": "Qirille",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "yunnanwhite",
+    "yeshen"
+   ]
+  },
+  "tea_79773ae5-7006-46cb-80b1-7af16588fb3d": {
+   "img": "illustrations/wm-e216cc4bbd.webp",
+   "subject": "Серебряные почки юньнаньского белого чая",
+   "kind": "style",
+   "file": "White pu erh silver buds 2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:White_pu_erh_silver_buds_2.jpg",
+   "author": "Qirille",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "yunnanwhite",
+    "huazhu"
+   ]
+  },
+  "tea_3ed54941-8826-4d62-b2ce-c2caf4979bb1": {
+   "img": "illustrations/wm-93e33a13f7.webp",
+   "subject": "Раскрытый блин шэн пуэра",
+   "kind": "style",
+   "file": "Yunnan Sourcing \"Golden Pig\" Raw Pu-erh Tea Cake - opened - WikiTea 01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Yunnan_Sourcing_%22Golden_Pig%22_Raw_Pu-erh_Tea_Cake_-_opened_-_WikiTea_01.jpg",
+   "author": "Ash Crow",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "sheng",
+    "huazhu"
+   ]
+  },
+  "tea_dd59a5e0-1309-425d-9b0f-0c5345741dee": {
+   "img": "illustrations/wm-7f49b2a599.webp",
+   "subject": "Шу пуэр",
+   "kind": "style",
+   "file": "Pu-erh tea - July 2023 - Sarah Stierch 02.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pu-erh_tea_-_July_2023_-_Sarah_Stierch_02.jpg",
+   "author": "Missvain",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "facts": [
+    "shu",
+    "mangfei",
+    "yongde"
+   ]
+  },
+  "tea_83500b10-72aa-41b4-bdb6-74676dc2b014": {
+   "img": "illustrations/wm-7645b390ec.webp",
+   "subject": "Блин пуэра",
+   "kind": "style",
+   "file": "Pu'er - pastilla de té.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pu%27er_-_pastilla_de_t%C3%A9.jpg",
+   "author": "Francesc Fort",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "sheng"
+   ]
+  },
+  "tea_b81bb2ad-cc6b-4f57-bbbb-846fd7ef2b09": {
+   "img": "illustrations/wm-428d8b39e2.webp",
+   "subject": "Шу пуэр",
+   "kind": "style",
+   "file": "Soultea-Pu-erh-first-grade.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Soultea-Pu-erh-first-grade.jpg",
+   "author": "soultea.de/André Helbig",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "facts": [
+    "shu"
+   ]
+  },
+  "tea_e0abfe2a-67fa-476a-af42-fdc915315fcd": {
+   "img": "illustrations/wm-d19d90138a.webp",
+   "subject": "Тайваньский красный чай №18 (Хун Юй)",
+   "kind": "style",
+   "file": "Taiwanese tea no 18.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Taiwanese_tea_no_18.jpg",
+   "author": "Alankang",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "ruby18"
+   ]
+  },
+  "tea_1bcfa528-ab3b-4165-8956-b152abd1e569": {
+   "img": "illustrations/wm-cd23457920.webp",
+   "subject": "Тайваньский улун Дун Дин",
+   "kind": "style",
+   "file": "Dong Ding tea.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Dong_Ding_tea.jpg",
+   "author": "Waliy sherpa",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "dongding"
+   ]
+  },
+  "tea_49e1f928-2fb2-44de-b63f-65177d96ec75": {
+   "img": "illustrations/wm-24a8713211.webp",
+   "subject": "Габа-улун",
+   "kind": "style",
+   "file": "GABA tea 01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:GABA_tea_01.jpg",
+   "author": "Pannet",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "facts": [
+    "gaba",
+    "baoshan"
+   ]
+  },
+  "tea_bc75b98e-5b5d-4c62-8812-5298c7419f09": {
+   "img": "illustrations/wm-edcf2557d0.webp",
+   "subject": "Габа-улун",
+   "kind": "style",
+   "file": "GABA tea 02.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:GABA_tea_02.jpg",
+   "author": "Pannet",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "facts": [
+    "gaba",
+    "baoshan"
+   ]
+  },
+  "tea_a5d7cd30-51cb-4b4e-a649-89d521df0451": {
+   "img": "illustrations/wm-320261e37b.webp",
+   "subject": "Габа-улун",
+   "kind": "style",
+   "file": "GABA tea 04.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:GABA_tea_04.jpg",
+   "author": "Pannet",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "facts": [
+    "gaba",
+    "dahongpao"
+   ]
+  },
+  "tea_a84ef2db-c96c-441b-8901-923934c45ad1": {
+   "img": "illustrations/wm-5b357aecf7.webp",
+   "subject": "Дун Фан Мэй Жэнь",
+   "kind": "style",
+   "file": "동방미인1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%EB%8F%99%EB%B0%A9%EB%AF%B8%EC%9D%B81.jpg",
+   "author": "Gcd822",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "dongfangmeiren",
+    "baoshan"
+   ]
+  },
+  "tea_b0c06c20-bd49-4aa9-a0a0-64b8ab588207": {
+   "img": "illustrations/wm-14bdaa8dc3.webp",
+   "subject": "Габа-улун",
+   "kind": "style",
+   "file": "GABA tea 03.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:GABA_tea_03.jpg",
+   "author": "Pannet",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "facts": [
+    "gaba",
+    "dongfangmeiren"
+   ]
+  },
+  "tea_882493ed-5c47-4f21-b644-d52c35704814": {
+   "facts": [
+    "baoshan"
+   ]
+  },
+  "tea_e00cc33f-3e7e-4e5c-a1c0-140f541dffea": {
+   "img": "illustrations/wm-95b7a7b3bb.webp",
+   "subject": "Рассыпной шэн пуэр",
+   "kind": "style",
+   "file": "Pu-erh cha type sancha.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pu-erh_cha_type_sancha.jpg",
+   "author": "Shizuha",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "facts": [
+    "sheng",
+    "baoshan"
+   ]
+  },
+  "tea_bc2c62e4-4c59-473c-bfb5-d685e20ecd6b": {
+   "img": "illustrations/wm-16deacd287.webp",
+   "subject": "Сухой лист Те Гуань Инь",
+   "kind": "style",
+   "file": "Maxim-2a-TinKuanYinLeaves.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Maxim-2a-TinKuanYinLeaves.JPG",
+   "author": "Maximilian Wimmer",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "facts": [
+    "gaba",
+    "baoshan"
+   ]
+  },
+  "tea_cd652b25-0085-4271-a8f2-333665f51ebd": {
+   "img": "illustrations/wm-2c87e857dc.webp",
+   "subject": "Сухой лист Те Гуань Инь",
+   "kind": "style",
+   "file": "Fulles de Tieguanyin.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Fulles_de_Tieguanyin.jpg",
+   "author": "Francesc Fort",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "gaba",
+    "baoshan"
+   ]
+  },
+  "tea_8e292715-25f7-438f-8fb6-5f524ffeec74": {
+   "img": "illustrations/wm-ea3571925a.webp",
+   "subject": "Сухой лист Те Гуань Инь",
+   "kind": "style",
+   "file": "Té Tieguanyin.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9_Tieguanyin.jpg",
+   "author": "Francesc Fort",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "gaba",
+    "baoshan"
+   ]
+  },
+  "tea_33bb3b3c-804c-4710-bb6b-f4b55d069b3c": {
+   "img": "illustrations/wm-dece5d08e0.webp",
+   "subject": "Лист и чашка Те Гуань Инь",
+   "kind": "style",
+   "file": "Tieguanyin2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tieguanyin2.jpg",
+   "author": "Quelcrime",
+   "license": "Общественное достояние",
+   "licenseUrl": "",
+   "facts": [
+    "baoshan"
+   ]
+  },
+  "tea_1d763a2c-6244-4256-af4e-f6b71cd472df": {
+   "img": "illustrations/wm-8ce449923e.webp",
+   "subject": "Заваренный Те Гуань Инь",
+   "kind": "style",
+   "file": "Tieguanyin.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tieguanyin.jpg",
+   "author": "Laubrau",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "facts": [
+    "baoshan"
+   ]
+  },
+  "tea_87e945c8-075e-4f8b-993a-4f8c9c806b30": {
+   "img": "illustrations/wm-a6c73f5cdc.webp",
+   "subject": "Тайваньский гаошань Алишань",
+   "kind": "style",
+   "file": "高山茶 4.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E9%AB%98%E5%B1%B1%E8%8C%B6_4.jpg",
+   "author": "Mx. Granger",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "facts": [
+    "baoshan"
+   ]
+  },
+  "tea_663cdfd5-1b29-4771-a15f-badb32341b87": {
+   "img": "illustrations/wm-69ddbe4d72.webp",
+   "subject": "Цзинь Цзюнь Мэй",
+   "kind": "style",
+   "file": "Jin Jun Mei tea.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Jin_Jun_Mei_tea.jpg",
+   "author": "Msrasnw",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "facts": [
+    "jinjunmei"
+   ]
+  },
+  "tea_83d00c02-c0c5-4721-b8f9-6c0e55dd74ba": {
+   "img": "illustrations/wm-b08e4bcfc7.webp",
+   "subject": "Плоды цили (Rosa roxburghii)",
+   "kind": "plant",
+   "file": "Rosa roxburghii kz08.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Rosa_roxburghii_kz08.jpg",
+   "author": "Krzysztof Ziarnek, Kenraiz",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "cili"
+   ]
+  },
+  "tea_5ecb982f-fab8-410a-b892-84c67bf9efd2": {
+   "img": "illustrations/wm-6b9524d3e6.webp",
+   "subject": "Дяньхун из золотых почек, весна 2007",
+   "kind": "style",
+   "file": "GoldenDianHong.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:GoldenDianHong.jpg",
+   "author": "Sjschen",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "facts": [
+    "jinzhen",
+    "dianhong"
+   ]
+  },
+  "tea_dcdc6771-0a38-43a6-a6c7-432cec387c8c": {
+   "img": "illustrations/wm-4374174869.webp",
+   "subject": "Дяньхун в музее Фэнцина",
+   "kind": "region",
+   "file": "凤庆滇红茶博物馆-凤庆茶企获奖滇红茶.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%87%A4%E5%BA%86%E6%BB%87%E7%BA%A2%E8%8C%B6%E5%8D%9A%E7%89%A9%E9%A6%86-%E5%87%A4%E5%BA%86%E8%8C%B6%E4%BC%81%E8%8E%B7%E5%A5%96%E6%BB%87%E7%BA%A2%E8%8C%B6.jpg",
+   "author": "瑞丽江的河水",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "dianhong"
+   ]
+  },
+  "tea_4f9bd529-7b23-4bba-b94d-4dd031830777": {
+   "img": "illustrations/wm-9e29dd17b7.webp",
+   "subject": "Дяньхун Цзинь Ло крупным планом",
+   "kind": "style",
+   "file": "Dianhong Jinluo.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Dianhong_Jinluo.jpg",
+   "author": "Shwabb1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "jinluo"
+   ]
+  },
+  "tea_72dcfcec-e521-4dda-ba43-bb831126c08d": {
+   "img": "illustrations/wm-90aba79713.webp",
+   "subject": "Дяньхун Цзинь Ло",
+   "kind": "style",
+   "file": "Dianhong-Jinluo tea.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Dianhong-Jinluo_tea.jpg",
+   "author": "Fumikas Sagisavas",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "facts": [
+    "dianhong"
+   ]
+  },
+  "tea_026dce44-bca2-4b0d-8bd4-f5f5b6bbcef8": {
+   "img": "illustrations/wm-756a84bbb4.webp",
+   "subject": "Чжэншань Сяочжун, Уишань",
+   "kind": "style",
+   "file": "Zhengshan Xiaozhong.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Zhengshan_Xiaozhong.jpg",
+   "author": "Difference engine",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "xiaozhong",
+    "yeshen"
+   ]
+  },
+  "tea_82b8d511-9b13-4a6e-ab96-94a589132b27": {
+   "img": "illustrations/wm-bed92d54dd.webp",
+   "subject": "Дяньхун крупным планом",
+   "kind": "style",
+   "file": "Yunnan Jig (close-up) 滇红.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Yunnan_Jig_(close-up)_%E6%BB%87%E7%BA%A2.jpg",
+   "author": "A Girl With Tea",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "facts": [
+    "shaihong",
+    "huazhu"
+   ]
+  },
+  "tea_bc1d4876-b840-4d75-ace3-893880a1d72b": {
+   "facts": [
+    "yabao",
+    "shaihong"
+   ]
+  },
+  "tea_27761a32-fcbc-42ff-8af3-d99f31d66572": {
+   "img": "illustrations/wm-66729aa97c.webp",
+   "subject": "Красный чай Индэ",
+   "kind": "style",
+   "file": "Yingde Black Tea 2026.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Yingde_Black_Tea_2026.jpg",
+   "author": "Yongjaerim",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "facts": [
+    "yinghong"
+   ]
+  },
+  "tea_6ec06825-df1b-4811-9f39-c072b95ea2b3": {
+   "img": "illustrations/wm-0b857dc070.webp",
+   "subject": "Цзинь Цзюнь Мэй, Тунму, Уишань, 2019",
+   "kind": "style",
+   "file": "Jin Jun Mei.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Jin_Jun_Mei.jpg",
+   "author": "Difference engine",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "jinjunmei",
+    "tongmuguan"
+   ]
+  },
+  "tea_cd0db928-07a2-47c7-8321-a148a1f886d6": {
+   "img": "illustrations/wm-a63ba1a53c.webp",
+   "subject": "Китайский красный чай, сухой лист",
+   "kind": "style",
+   "file": "China Black Tea.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:China_Black_Tea.jpg",
+   "author": "Veganlover1993",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "facts": [
+    "dianhong"
+   ]
+  },
+  "tea_13840fec-b599-4074-bdcf-3a541e6dd2a5": {
+   "img": "illustrations/wm-02e9a6184f.webp",
+   "subject": "Сухой лист Да Хун Пао",
+   "kind": "style",
+   "file": "Daikouhou 02.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Daikouhou_02.jpg",
+   "author": "Shizuha",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "facts": [
+    "dahongpao",
+    "xihu_wuyi"
+   ]
+  },
+  "tea_c66e4da9-288d-4c52-9b50-7d331ce7847b": {
+   "img": "illustrations/wm-1975f41158.webp",
+   "subject": "Сухой лист Да Хун Пао",
+   "kind": "style",
+   "file": "Da Hong Pao Oolong tea leaf.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Da_Hong_Pao_Oolong_tea_leaf.jpg",
+   "author": "Iateasquirrel (английская Википедия)",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "facts": [
+    "dahongpao"
+   ]
+  },
+  "tea_0506a40f-2741-4482-a449-1b33abaf8a02": {
+   "img": "illustrations/wm-651cd4039b.webp",
+   "subject": "Уишаньский Шуй Сянь, Хуанцунь, 2018",
+   "kind": "style",
+   "file": "Shui Xian.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Shui_Xian.jpg",
+   "author": "Difference engine",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "shuixian"
+   ]
+  },
+  "tea_093025ee-1409-4709-a8ce-f8100fc8b27d": {
+   "img": "illustrations/wm-23f2d0675b.webp",
+   "subject": "Сухой лист уишаньского улуна Бань Тянь Яо",
+   "kind": "style",
+   "file": "Ban Tian Yao Oolong tea leaf.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ban_Tian_Yao_Oolong_tea_leaf.jpg",
+   "author": "Iateasquirrel (английская Википедия)",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "facts": [
+    "bantianyao"
+   ]
+  },
+  "tea_85f8de85-0560-427c-b1af-05f9bb891774": {
+   "facts": [
+    "tieluohan"
+   ]
+  },
+  "tea_0e0637e2-7f02-4708-9ead-1159d1fef309": {
+   "img": "illustrations/wm-6eaa2e5fd9.webp",
+   "subject": "Чайные плантации Уишаня",
+   "kind": "region",
+   "file": "China Wuyishan Tea Plantation.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:China_Wuyishan_Tea_Plantation.jpg",
+   "author": "Lennartbj",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "shuixian",
+    "xihu_wuyi"
+   ]
+  },
+  "tea_7d3a7379-0e15-4e0c-8bcd-1f419d58b9e3": {
+   "img": "illustrations/wm-4a03332f84.webp",
+   "subject": "Святилище Да Хун Пао, Уишань",
+   "kind": "region",
+   "file": "大红袍祖庭 - Place of Worship for Dahongpao(Big Red Robe Tea) - 2010.09 - panoramio.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E7%BA%A2%E8%A2%8D%E7%A5%96%E5%BA%AD_-_Place_of_Worship_for_Dahongpao(Big_Red_Robe_Tea)_-_2010.09_-_panoramio.jpg",
+   "author": "rheins",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "facts": [
+    "dahongpao",
+    "tianxin"
+   ]
+  },
+  "tea_28a8a5a6-6e6a-4580-be1a-358105d0480b": {
+   "img": "illustrations/wm-db54be882e.webp",
+   "subject": "Сухой лист Жоу Гуй",
+   "kind": "style",
+   "file": "Rou Gui Oolong tea leaf.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Rou_Gui_Oolong_tea_leaf.jpg",
+   "author": "Iateasquirrel (загрузил на Commons)",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "facts": [
+    "rougui"
+   ]
+  },
+  "tea_321f3dea-7eb3-40ff-939a-2a7ab50c723b": {
+   "img": "illustrations/wm-f2febf3bf7.webp",
+   "subject": "Даньцун Я Ши Сян",
+   "kind": "style",
+   "file": "Duck shit aroma tea 1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Duck_shit_aroma_tea_1.jpg",
+   "author": "Mx. Granger",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "facts": [
+    "yashixiang"
+   ]
+  },
+  "tea_86a80abf-0aa2-4868-98ee-d657beeff76d": {
+   "img": "illustrations/wm-808d15e29b.webp",
+   "subject": "Даньцун Я Ши Сян",
+   "kind": "style",
+   "file": "Duck shit aroma tea 3.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Duck_shit_aroma_tea_3.jpg",
+   "author": "Mx. Granger",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "facts": [
+    "yashixiang"
+   ]
+  },
+  "tea_ddf1e5be-e341-401f-b2b0-a4859f068f59": {
+   "img": "illustrations/wm-482c0f0de5.webp",
+   "subject": "Даньцун Ми Лань Сян, Удун, 2018",
+   "kind": "style",
+   "file": "Mi Lan Xiang Oolong Tea cropped.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mi_Lan_Xiang_Oolong_Tea_cropped.jpg",
+   "author": "Difference engine",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "youhuaxiang",
+    "dancong"
+   ]
+  },
+  "tea_ec340aff-2bba-4894-8b1d-7ece14df8a29": {
+   "img": "illustrations/wm-58dd850386.webp",
+   "subject": "Даньцун Ми Лань Сян, Удун, 2018",
+   "kind": "style",
+   "file": "Mi Lan Xiang Oolong Tea.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mi_Lan_Xiang_Oolong_Tea.jpg",
+   "author": "Difference engine",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "xingrenxiang",
+    "dancong"
+   ]
+  },
+  "tea_3379a7f0-9844-45c3-9212-a4af6e1d548a": {
+   "img": "illustrations/wm-650fd6b81b.webp",
+   "subject": "Даньцун Я Ши Сян",
+   "kind": "style",
+   "file": "Duck shit aroma tea 4.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Duck_shit_aroma_tea_4.jpg",
+   "author": "Mx. Granger",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "facts": [
+    "taorenxiang",
+    "dancong"
+   ]
+  },
+  "tea_aa9c0e0b-929f-45ca-80f0-8dec6593d50a": {
+   "img": "illustrations/wm-0324d368b1.webp",
+   "subject": "Даньцун Я Ши Сян",
+   "kind": "style",
+   "file": "Duck shit aroma tea 5.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Duck_shit_aroma_tea_5.jpg",
+   "author": "Mx. Granger",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "facts": [
+    "baxian",
+    "dancong"
+   ]
+  },
+  "tea_7895ac4c-65e5-4a70-95da-fec6307bf47d": {
+   "img": "illustrations/wm-3c91d04d6a.webp",
+   "subject": "Даньцун Я Ши Сян",
+   "kind": "style",
+   "file": "Duck shit aroma tea 2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Duck_shit_aroma_tea_2.jpg",
+   "author": "Mx. Granger",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "facts": [
+    "huangzhixiang",
+    "dancong"
+   ]
+  },
+  "tea_68ba3441-4d08-4940-a269-5b624ab1203a": {
+   "img": "illustrations/wm-d0f3cb16f3.webp",
+   "subject": "Даньцун Я Ши Сян",
+   "kind": "style",
+   "file": "Duck shit aroma tea 7.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Duck_shit_aroma_tea_7.jpg",
+   "author": "Mx. Granger",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "facts": [
+    "zhuyeqing",
+    "dancong"
+   ]
+  },
+  "tea_05a04914-e0dc-40c8-9587-8278bfa4f280": {
+   "img": "illustrations/wm-771daa4176.webp",
+   "subject": "Даньцун Я Ши Сян",
+   "kind": "style",
+   "file": "Duck shit aroma tea 6.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Duck_shit_aroma_tea_6.jpg",
+   "author": "Mx. Granger",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "facts": [
+    "dongfanghong",
+    "wudong"
+   ]
+  },
+  "tea_7fb6c999-fc0e-4995-a0a2-4341625219dd": {
+   "img": "illustrations/wm-a21dc9ef3e.webp",
+   "subject": "Лунцзин до Цинмина, 2017",
+   "kind": "style",
+   "file": "Longjing tea.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Longjing_tea.jpg",
+   "author": "Difference engine",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "longjing"
+   ]
+  },
+  "tea_d567d9e9-8c5c-46a8-a157-77c68df56cab": {
+   "img": "illustrations/wm-b664e1dd5e.webp",
+   "subject": "Тайпин Хоукуй",
+   "kind": "style",
+   "file": "Taiping houkui 08.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Taiping_houkui_08.jpg",
+   "author": "Pannet",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "facts": [
+    "taiping"
+   ]
+  },
+  "tea_12423661-397f-412e-8d2c-1d71f90c46bd": {
+   "img": "illustrations/wm-47f82ffa69.webp",
+   "subject": "Цзюньшань Иньчжэнь, жёлтый чай",
+   "kind": "style",
+   "file": "Kunzanginshin(1).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kunzanginshin(1).jpg",
+   "author": "Commonsenses (японская Википедия)",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "facts": [
+    "junshan"
+   ]
+  },
+  "tea_62f9e841-0b3a-4dfb-ae95-e41e2933fc19": {
+   "img": "illustrations/wm-44541ce54c.webp",
+   "subject": "Жёлтый чай Хуан Я в гайване",
+   "kind": "style",
+   "file": "Gaiwan-yellow-tea-huang-ya.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Gaiwan-yellow-tea-huang-ya.jpg",
+   "author": "KirillK",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "facts": [
+    "mengding"
+   ]
+  },
+  "tea_7096958b-f275-46cf-8f2d-8b7f68dc2aa3": {
+   "img": "illustrations/wm-c3d7c06577.webp",
+   "subject": "Бай Хао Инь Чжэнь",
+   "kind": "style",
+   "file": "Байхао Иньчжэнь.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D0%B9%D1%85%D0%B0%D0%BE_%D0%98%D0%BD%D1%8C%D1%87%D0%B6%D1%8D%D0%BD%D1%8C.jpg",
+   "author": "Pannet",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "yinzhen"
+   ]
+  },
+  "tea_c1843783-095c-40c7-9ab4-bc7a2782db1c": {
+   "img": "illustrations/wm-19837001a5.webp",
+   "subject": "Плоды цили (Rosa roxburghii)",
+   "kind": "plant",
+   "file": "Rosa roxburghii kz10.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Rosa_roxburghii_kz10.jpg",
+   "author": "Krzysztof Ziarnek, Kenraiz",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "cili"
+   ]
+  },
+  "tea_83b3ffb0-0004-44d0-86a2-7943520f419f": {
+   "facts": [
+    "yueguangbai"
+   ]
+  },
+  "tea_4b5c67e9-a34b-4b1c-9184-a33b2841ac70": {
+   "img": "illustrations/wm-510392ecff.webp",
+   "subject": "Древний чайный лес Цзинмай",
+   "kind": "region",
+   "file": "Old Tea Forest of the Jingmai Mountain.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Old_Tea_Forest_of_the_Jingmai_Mountain.jpg",
+   "author": "919sth",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "yunnanwhite",
+    "jingmai"
+   ]
+  },
+  "tea_e14be81d-6558-4f46-9618-0c767a795f0e": {
+   "img": "illustrations/wm-c72e8c24ff.webp",
+   "subject": "Сухой лист Бай Му Дань",
+   "kind": "style",
+   "file": "Weißer Tee Pai Mu Tan.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Wei%C3%9Fer_Tee_Pai_Mu_Tan.jpg",
+   "author": "soultea.de/André Helbig",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "facts": [
+    "yunnanwhite",
+    "yiwu"
+   ]
+  },
+  "tea_3623d357-0105-45dc-a69e-88e061249d1f": {
+   "img": "illustrations/wm-b61eb2f5eb.webp",
+   "subject": "Бай Му Дань крупным планом",
+   "kind": "style",
+   "file": "Bai Mudan.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Bai_Mudan.jpg",
+   "author": "chaidrakon.ru",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "facts": [
+    "yunnanwhite",
+    "yeshen"
+   ]
+  },
+  "tea_f214dd79-aec3-4081-b412-38fd8656ca77": {
+   "img": "illustrations/wm-7f672563e7.webp",
+   "subject": "Сухой лист Бай Му Дань",
+   "kind": "style",
+   "file": "Baimudan.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Baimudan.JPG",
+   "author": "Badagnani (talk)",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "facts": [
+    "yunnanwhite",
+    "naka"
+   ]
+  },
+  "tea_d6052e10-a038-45ea-bc63-8e9b4c064452": {
+   "img": "illustrations/wm-0128c74aa7.webp",
+   "subject": "Шу пуэр Да И Гун То, Мэнхай, 2010",
+   "kind": "style",
+   "file": "\"Da Yi Gong Tuo\" Pu-erh shou cha, 2010.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%22Da_Yi_Gong_Tuo%22_Pu-erh_shou_cha,_2010.jpg",
+   "author": "Copypaiste",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "facts": [
+    "shu",
+    "menghai"
+   ]
+  },
+  "tea_6c4f60d0-4064-434a-b543-577370efd0f3": {
+   "img": "illustrations/wm-2c7c53f186.webp",
+   "subject": "Шайцин маоча из Биндао Лаочжай",
+   "kind": "region",
+   "file": "著名産地「冰島老寨」の晒青緑茶.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E8%91%97%E5%90%8D%E7%94%A3%E5%9C%B0%E3%80%8C%E5%86%B0%E5%B3%B6%E8%80%81%E5%AF%A8%E3%80%8D%E3%81%AE%E6%99%92%E9%9D%92%E7%B7%91%E8%8C%B6.jpg",
+   "author": "Teamaniajp",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "facts": [
+    "shu",
+    "bingdao"
+   ]
+  },
+  "tea_5fab8f2b-5a9a-4ce7-b251-9bded4c6f229": {
+   "img": "illustrations/wm-f74bd96c0d.webp",
+   "subject": "Тун пуэра Мэнхай 7742, 2006",
+   "kind": "style",
+   "file": "Tong of pu'er tea (2006 7742 recipe by Menghai Tea Factory).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tong_of_pu%27er_tea_(2006_7742_recipe_by_Menghai_Tea_Factory).jpg",
+   "author": "Bearsbearsbears (английская Википедия)",
+   "license": "CC BY-SA 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+   "facts": [
+    "shu",
+    "menghai"
+   ]
+  },
+  "tea_bacdc6c3-149d-4e43-bc0d-56f0764ae41a": {
+   "img": "illustrations/wm-0e50a6df7e.webp",
+   "subject": "Чайные склоны Линьцана",
+   "kind": "region",
+   "file": "Lincang-mountains.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lincang-mountains.jpg",
+   "author": "prat",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "facts": [
+    "shu",
+    "mengku"
+   ]
+  },
+  "tea_a35a0d75-7db8-4e48-adbe-9ddc21f23d80": {
+   "img": "illustrations/wm-70869db3e8.webp",
+   "subject": "Прессованный пуэр крупным планом",
+   "kind": "style",
+   "file": "Pu-erh tea (detail).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pu-erh_tea_(detail).jpg",
+   "author": "Yongxinge",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "facts": [
+    "shu",
+    "huazhu"
+   ]
+  },
+  "tea_a9456b5c-a6e5-4f3d-b21b-9540dd0527ee": {
+   "img": "illustrations/wm-69785cdc4d.webp",
+   "subject": "Шу пуэр",
+   "kind": "style",
+   "file": "Kjdfhjdhf.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Kjdfhjdhf.JPG",
+   "author": "Celióspetro",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "facts": [
+    "shu"
+   ]
+  },
+  "tea_e3c544cf-ad3c-4393-bd37-6ba89896573e": {
+   "img": "illustrations/wm-5c774ea5d5.webp",
+   "subject": "Чайный рынок Биндао",
+   "kind": "region",
+   "file": "冰岛国际茶城 - 2024-10-10.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%86%B0%E5%B2%9B%E5%9B%BD%E9%99%85%E8%8C%B6%E5%9F%8E_-_2024-10-10.jpg",
+   "author": "瑞丽江的河水",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "shu",
+    "bingdao"
+   ]
+  },
+  "tea_0b74829d-f43a-49bc-a442-01bdfc853e88": {
+   "img": "illustrations/wm-8422cea71a.webp",
+   "subject": "Блин пуэра, лицевая сторона",
+   "kind": "style",
+   "file": "Pu-erh tea front.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Pu-erh_tea_front.JPG",
+   "author": "静葉",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "facts": [
+    "shu",
+    "bulang"
+   ]
+  },
+  "tea_e4ab82de-7bb7-4c47-89e3-f137d7c57f40": {
+   "img": "illustrations/wm-5b0f374231.webp",
+   "subject": "Разобранный блин Мэнхай 8542, 2005",
+   "kind": "style",
+   "file": "Cake dissection.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Cake_dissection.jpg",
+   "author": "Bearsbearsbears (английская Википедия)",
+   "license": "CC BY-SA 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+   "facts": [
+    "shu",
+    "menghai"
+   ]
+  },
+  "tea_67d735a3-19c9-4535-b1db-45c405d22078": {
+   "img": "illustrations/wm-d38398c767.webp",
+   "subject": "Пуэр",
+   "kind": "style",
+   "file": "Puer2.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Puer2.JPG",
+   "author": "OM2",
+   "license": "Общественное достояние",
+   "licenseUrl": "",
+   "facts": [
+    "shu",
+    "banpen"
+   ]
+  },
+  "tea_6ea21f7f-2d62-4cfe-af2d-f0e60c32bd75": {
+   "img": "illustrations/wm-3476b147cb.webp",
+   "subject": "Прессованный пуэр",
+   "kind": "style",
+   "file": "2015-Pu-erh-tee.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2015-Pu-erh-tee.jpg",
+   "author": "Ivtorov",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "shu",
+    "mengku"
+   ]
+  },
+  "tea_79b9310d-6746-46cf-8354-05ededd1f188": {
+   "img": "illustrations/wm-6d8dedf050.webp",
+   "subject": "Шу пуэр",
+   "kind": "style",
+   "file": "Pu-erh tea - July 2023 - Sarah Stierch 03.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pu-erh_tea_-_July_2023_-_Sarah_Stierch_03.jpg",
+   "author": "Missvain",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "facts": [
+    "shu",
+    "huazhu"
+   ]
+  },
+  "tea_388d3a7f-9391-4ca6-a296-64d1ed3f5a11": {
+   "img": "illustrations/wm-10f031d45d.webp",
+   "subject": "Пуэр Лао Бань Чжан",
+   "kind": "region",
+   "file": "Laobanzhang - Té Pu'er.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Laobanzhang_-_T%C3%A9_Pu%27er.jpg",
+   "author": "Francesc Fort",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "shu",
+    "banzhang"
+   ]
+  },
+  "tea_c5414095-4829-490a-8b7f-90035000f203": {
+   "img": "illustrations/wm-048a449e6c.webp",
+   "subject": "Шу пуэр в форме тыквы",
+   "kind": "style",
+   "file": "Yunnan Sourcing - 15 Years Aged Melon Ripe Pu-Erh Tea Tuo - WikiTea.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Yunnan_Sourcing_-_15_Years_Aged_Melon_Ripe_Pu-Erh_Tea_Tuo_-_WikiTea.jpg",
+   "author": "Ash Crow",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "shu",
+    "menghai"
+   ]
+  },
+  "tea_6d4381fa-4cb5-430c-ab3b-ac407c581e41": {
+   "img": "illustrations/wm-a98fb1faf7.webp",
+   "subject": "Шу пуэр",
+   "kind": "style",
+   "file": "Pu-erh tea - July 2023 - Sarah Stierch 04.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pu-erh_tea_-_July_2023_-_Sarah_Stierch_04.jpg",
+   "author": "Missvain",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "facts": [
+    "shu",
+    "recipe8592"
+   ]
+  },
+  "tea_e21199c3-0b5c-4dca-a304-63cd443de942": {
+   "img": "illustrations/wm-e95c33ac52.webp",
+   "subject": "Прессованный чай: кирпичи, блины и точа",
+   "kind": "style",
+   "file": "110601 204646.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:110601_204646.jpg",
+   "author": "静葉",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "facts": [
+    "chatou",
+    "wuliang"
+   ]
+  },
+  "tea_e7352ec5-b6ea-4d15-bd62-114b62301c02": {
+   "img": "illustrations/wm-3b350d2dd0.webp",
+   "subject": "Прессованный пуэр",
+   "kind": "style",
+   "file": "Pu-erh tea.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Pu-erh_tea.JPG",
+   "author": "Yongxinge",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "facts": [
+    "sheng",
+    "maanshan"
+   ]
+  },
+  "tea_08d2b5a3-7deb-4cc1-be15-b88f674f0aec": {
+   "img": "illustrations/wm-5de01a1084.webp",
+   "subject": "Блин пуэра",
+   "kind": "style",
+   "file": "Pu'er - pastilla de 330.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pu%27er_-_pastilla_de_330.jpg",
+   "author": "Francesc Fort",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "sheng",
+    "guogan"
+   ]
+  },
+  "tea_de897a64-4f20-4ca8-91fa-838dffac23ab": {
+   "img": "illustrations/wm-4c3f051178.webp",
+   "subject": "Блин пуэра",
+   "kind": "style",
+   "file": "Pu'er - pastilla.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pu%27er_-_pastilla.jpg",
+   "author": "Francesc Fort",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "sheng",
+    "guogan"
+   ]
+  },
+  "tea_8e066e7e-db87-4f40-ba33-a60b6ec99ee1": {
+   "img": "illustrations/wm-c0054bb1a9.webp",
+   "subject": "Блин пуэра",
+   "kind": "style",
+   "file": "Pu'er - pastilla de té 330g.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pu%27er_-_pastilla_de_t%C3%A9_330g.jpg",
+   "author": "Francesc Fort",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "sheng"
+   ]
+  },
+  "tea_c9d3c636-296f-4765-a1fb-7ff151b1615b": {
+   "img": "illustrations/wm-7ab67837c0.webp",
+   "subject": "Изготовление пуэра в Юньнани",
+   "kind": "style",
+   "file": "Making Pu'er tea, Yunnan 03.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Making_Pu%27er_tea,_Yunnan_03.jpg",
+   "author": "Matthieu Lelievre",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "facts": [
+    "sheng",
+    "qianjiazhai"
+   ]
+  },
+  "tea_b5d80d47-0715-4941-a39e-43da7f394b2d": {
+   "img": "illustrations/wm-d8d4e69e9d.webp",
+   "subject": "Блин пуэра",
+   "kind": "style",
+   "file": "Té Pu'er.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9_Pu%27er.jpg",
+   "author": "Francesc Fort",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "gaba",
+    "huazhu"
+   ]
+  },
+  "tea_219d97a7-2c88-4a7f-83d7-aab4621ce2ef": {
+   "img": "illustrations/wm-47567a3192.webp",
+   "subject": "Блин Мэнхай 7542, 2008, 357 г",
+   "kind": "style",
+   "file": "2008 (801) Menghai 7542 357g.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2008_(801)_Menghai_7542_357g.jpg",
+   "author": "teajournaling",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "facts": [
+    "sheng",
+    "dayi8582"
+   ]
+  },
+  "tea_aea31fa5-3f0b-4131-9cd4-1784e6aaecaa": {
+   "img": "illustrations/wm-8105c9a938.webp",
+   "subject": "Чайные поля у Сидина, Мэнхай",
+   "kind": "region",
+   "file": "Tea fields in front of Buddhist symbols.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tea_fields_in_front_of_Buddhist_symbols.jpg",
+   "author": "Taco Witte",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "facts": [
+    "sheng",
+    "bada"
+   ]
+  },
+  "tea_7f656632-1486-4547-9a7f-e29fbff63002": {
+   "img": "illustrations/wm-c2d57798ac.webp",
+   "subject": "Блин пуэра, обратная сторона",
+   "kind": "style",
+   "file": "Pu-erh tea back.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Pu-erh_tea_back.JPG",
+   "author": "静葉",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "facts": [
+    "sheng",
+    "huazhu"
+   ]
+  },
+  "tea_2bf0c678-ce2e-441d-91bf-c8e36e4057c5": {
+   "img": "illustrations/wm-8737b6db82.webp",
+   "subject": "Шэн точа фабрики Линьцан, 2001",
+   "kind": "style",
+   "file": "Yinhao Tuo Cha 2001-1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Yinhao_Tuo_Cha_2001-1.jpg",
+   "author": "Iateasquirrel (английская Википедия)",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "facts": [
+    "sheng"
+   ]
+  },
+  "tea_4ee22279-2c6c-4da6-aaa4-86e80542de7f": {
+   "img": "illustrations/wm-e4afad2475.webp",
+   "subject": "Шэн пуэр фабрики Хайвань, 2005",
+   "kind": "style",
+   "file": "Haiwan bingcha.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Haiwan_bingcha.jpg",
+   "author": "Jason Fasi",
+   "license": "CC BY 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+   "facts": [
+    "sheng",
+    "huazhu"
+   ]
+  },
+  "tea_06cb04a5-71d2-4d33-9be2-4353b8afa825": {
+   "img": "illustrations/wm-3888e3795c.webp",
+   "subject": "Пуэр в музее дяньхуна Фэнцина",
+   "kind": "region",
+   "file": "凤庆滇红茶博物馆-普洱茶1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%87%A4%E5%BA%86%E6%BB%87%E7%BA%A2%E8%8C%B6%E5%8D%9A%E7%89%A9%E9%A6%86-%E6%99%AE%E6%B4%B1%E8%8C%B61.jpg",
+   "author": "瑞丽江的河水",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "sheng",
+    "lincang"
+   ]
+  },
+  "tea_b1ca5807-136d-4f30-a4b1-238f2a944d66": {
+   "img": "illustrations/wm-3eb50c9b1c.webp",
+   "subject": "Фрагменты блина Гуан Юнь 1970-х",
+   "kind": "style",
+   "file": "1970GuangYunPuerh.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:1970GuangYunPuerh.jpg",
+   "author": "Sjschen",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "facts": [
+    "sheng"
+   ]
+  },
+  "tea_f24c33b6-d2c6-4a45-97df-ce1bc62c8009": {
+   "img": "illustrations/wm-9ca1bca824.webp",
+   "subject": "Изготовление пуэра в Юньнани",
+   "kind": "style",
+   "file": "Making Pu'er tea, Yunnan 01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Making_Pu%27er_tea,_Yunnan_01.jpg",
+   "author": "Matthieu Lelievre",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "facts": [
+    "sheng",
+    "hekai"
+   ]
+  },
+  "tea_73952c75-4536-4ade-8e8f-330778c21f11": {
+   "img": "illustrations/wm-11d77391ad.webp",
+   "subject": "Старое чайное дерево в Лао Бань Чжане",
+   "kind": "region",
+   "file": "Laobanzhang.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Laobanzhang.jpg",
+   "author": "Teamaniajp",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "facts": [
+    "sheng",
+    "banzhang"
+   ]
+  },
+  "tea_3426fe02-b7c0-4065-b6a8-4c5ebd9f4c11": {
+   "img": "illustrations/wm-67be9d86ae.webp",
+   "subject": "Завяливание листа для пуэра",
+   "kind": "style",
+   "file": "Pu er sechage.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pu_er_sechage.jpg",
+   "author": "zgware",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "facts": [
+    "maocha",
+    "nanben",
+    "mengsong"
+   ]
+  },
+  "tea_bb1ea792-aefe-4f31-83ad-ca55fcd9e946": {
+   "img": "illustrations/wm-a717f9c685.webp",
+   "subject": "Изготовление пуэра в Юньнани",
+   "kind": "style",
+   "file": "Making Pu'er tea, Yunnan 02.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Making_Pu%27er_tea,_Yunnan_02.jpg",
+   "author": "Matthieu Lelievre",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "facts": [
+    "maocha",
+    "naka",
+    "mengsong"
+   ]
+  },
+  "tea_e2994094-5e4f-4ed4-8188-96cab99ab477": {
+   "img": "illustrations/wm-c1a871a6f0.webp",
+   "subject": "Изготовление пуэра",
+   "kind": "style",
+   "file": "普洱茶制作.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%99%AE%E6%B4%B1%E8%8C%B6%E5%88%B6%E4%BD%9C.jpg",
+   "author": "Martin Moscosa",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "facts": [
+    "maocha",
+    "hekai"
+   ]
+  },
+  "tea_a2aa4aeb-3c69-4d08-918d-29b977978c9d": {
+   "img": "illustrations/wm-09d42b5a29.webp",
+   "subject": "Прессованный пуэр",
+   "kind": "style",
+   "file": "Pu-erh-tee.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pu-erh-tee.jpg",
+   "author": "OldCrow (загрузил на Commons)",
+   "license": "CC BY-SA 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+   "facts": [
+    "maocha",
+    "yongde"
+   ]
+  },
+  "tea_a19ed63a-a097-435a-8e85-382950dae8fd": {
+   "img": "illustrations/wm-423ca682c3.webp",
+   "subject": "Молодой шэн пуэр",
+   "kind": "style",
+   "file": "PuarShincha.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:PuarShincha.jpg",
+   "author": "Teamaniajp",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "facts": [
+    "maocha",
+    "yongde"
+   ]
+  },
+  "tea_2503eead-3465-477f-b875-4e10fa86c4d7": {
+   "img": "illustrations/wm-dc57af1201.webp",
+   "subject": "Цех по изготовлению пуэра",
+   "kind": "style",
+   "file": "Pu-erh factory.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pu-erh_factory.jpg",
+   "author": "zgware",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "facts": [
+    "maocha",
+    "lincang"
+   ]
+  },
+  "tea_5c3c0567-e539-4c54-b5b7-e74436226700": {
+   "img": "illustrations/wm-661ec49356.webp",
+   "subject": "Изготовление пуэра в Юньнани",
+   "kind": "style",
+   "file": "Making Pu'er tea, Yunnan 04.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Making_Pu%27er_tea,_Yunnan_04.jpg",
+   "author": "Matthieu Lelievre",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "facts": [
+    "maocha",
+    "mingfeng"
+   ]
+  },
+  "tea_66933eec-2669-40a5-9a3f-f9c51c71f5ae": {
+   "img": "illustrations/wm-0f65bae5dd.webp",
+   "subject": "Пуэр",
+   "kind": "style",
+   "file": "Puer Tea.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Puer_Tea.jpg",
+   "author": "PanShiBo",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "facts": [
+    "maocha",
+    "yongde"
+   ]
+  },
+  "tea_9fca8b11-ee88-44b4-a72e-dc772aa24f5b": {
+   "facts": [
+    "yabao"
+   ]
+  },
+  "tea_8803f63b-3439-46c2-9eb1-ae0e09d54c01": {
+   "facts": [
+    "yabao"
+   ]
+  },
+  "tea_cdf80e94-be6e-49ac-ac8c-db6c50f04975": {
+   "facts": [
+    "yabao"
+   ]
+  },
+  "tea_e0f361fb-53fa-4a50-83d4-d207e030aa75": {
+   "img": "illustrations/wm-04bf25dfe9.webp",
+   "subject": "Даньцун Я Ши Сян",
+   "kind": "style",
+   "file": "Duck shit aroma tea 8.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Duck_shit_aroma_tea_8.jpg",
+   "author": "Mx. Granger",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "facts": [
+    "dancong"
+   ]
+  },
+  "tea_7a740d0e-c528-4fec-9722-a60c43b5545d": {
+   "facts": [
+    "youhuaxiang",
+    "dancong"
+   ]
+  },
+  "tea_bc94aa83-19b5-42bd-8ddf-8114239aca32": {
+   "img": "illustrations/wm-f2febf3bf7.webp",
+   "subject": "Даньцун Я Ши Сян",
+   "kind": "style",
+   "file": "Duck shit aroma tea 1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Duck_shit_aroma_tea_1.jpg",
+   "author": "Mx. Granger",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "facts": [
+    "yulanxiang",
+    "dancong"
+   ]
+  },
+  "tea_ef3c4c75-1dc3-445e-8925-11b0190196d5": {
+   "img": "illustrations/wm-a5db59a3ca.webp",
+   "subject": "Сухой лист Да Хун Пао крупным планом",
+   "kind": "style",
+   "file": "Da Hong Pao Oolong tea leaf close.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Da_Hong_Pao_Oolong_tea_leaf_close.jpg",
+   "author": "Hemanshu",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "facts": [
+    "dahongpao"
+   ]
+  },
+  "tea_dc4db47b-6a8f-45aa-ae5b-af09f8b8e7ac": {
+   "img": "illustrations/wm-7e47cf333c.webp",
+   "subject": "Материнские кусты Да Хун Пао, Уишань",
+   "kind": "region",
+   "file": "Wuyi Shan Fengjing Mingsheng Qu 2012.08.23 15-10-18.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Wuyi_Shan_Fengjing_Mingsheng_Qu_2012.08.23_15-10-18.jpg",
+   "author": "Zhangzhugang",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "facts": [
+    "dahongpao",
+    "tianxin"
+   ]
+  },
+  "tea_0d391103-c271-4d5c-9a11-9a3274019784": {
+   "img": "illustrations/wm-61b32685b7.webp",
+   "subject": "Чайный лес Цзинмай",
+   "kind": "region",
+   "file": "景迈山 2026-04-06 09.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%99%AF%E8%BF%88%E5%B1%B1_2026-04-06_09.jpg",
+   "author": "xiquinhosilva",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "facts": [
+    "shu",
+    "jingmai"
+   ]
+  },
+  "tea_db2f42bb-8930-4b75-8076-6f7bba209e6a": {
+   "img": "illustrations/wm-41e3f8909d.webp",
+   "subject": "Прессованный пуэр",
+   "kind": "style",
+   "file": "Pu-erh tea 2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pu-erh_tea_2.jpg",
+   "author": "ubahnverleih",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "facts": [
+    "chatou"
+   ]
+  },
+  "tea_77291b64-ba23-4e25-8900-b54c7cbc1abe": {
+   "img": "illustrations/wm-f74bd96c0d.webp",
+   "subject": "Тун пуэра Мэнхай 7742, 2006",
+   "kind": "style",
+   "file": "Tong of pu'er tea (2006 7742 recipe by Menghai Tea Factory).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tong_of_pu%27er_tea_(2006_7742_recipe_by_Menghai_Tea_Factory).jpg",
+   "author": "Bearsbearsbears (английская Википедия)",
+   "license": "CC BY-SA 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+   "facts": [
+    "shu",
+    "menghai"
+   ]
+  }
+ },
+ "facts": {
+  "baoshan": {
+   "name": "Баошань",
+   "text": "Городской округ на западе Юньнани. Чайные сады лежат на склонах Гаолигуншаня в Тэнчуне и Лунлине.",
+   "url": "https://cha.fyi/regions/baoshan/",
+   "source": "Baoshan · 保山 · Region · Cha.fyi"
+  },
+  "bamboo": {
+   "name": "Чай в бамбуковом листе",
+   "text": "Чай, завёрнутый в бамбуковые листья в форме цзунцзы. Источник описывает белый чай из Фудина, который после заворачивания обжаривают на углях.",
+   "url": "https://www.morimatea.com/products/fuding-zongzi-tea",
+   "source": "2017 Fuding Aged Shoumei Zongzi Tea"
+  },
+  "dahongpao": {
+   "name": "Да Хун Пао",
+   "text": "Улун из группы уишаньских скальных чаёв (яньча), гора Уишань, провинция Фуцзянь. Обработка включает завяливание, встряхивание, скручивание и обжарку.",
+   "url": "https://en.wikipedia.org/wiki/Da_Hong_Pao",
+   "source": "Da Hong Pao - Wikipedia"
+  },
+  "xihu_wuyi": {
+   "name": "Уишань",
+   "text": "Чжэнъянь растёт в ядре живописной зоны Уишаня среди пиков даньсяского рельефа. Ущелья отличаются облачностью и короткими часами солнца.",
+   "url": "https://www.mulanteastory.com/yancha/wuyishan-shanchang",
+   "source": "The Wuyi Terroir System: Zhengyan, Half Rock, Zhou Cha and the Three P"
+  },
+  "shu": {
+   "name": "Шу пуэр",
+   "text": "Пуэр, который получают ускоренной влажной ферментацией мао ча в куче (во дуй) в течение 30–60 дней. Метод стандартизировали около 1973 года.",
+   "url": "https://www.encyclopediatea.com/puerh-craft/shou-pu-erh-wodui.html",
+   "source": "Shou Pu-erh: The Wodui Pile, Step by Step"
+  },
+  "bingdao": {
+   "name": "Биндао",
+   "text": "Деревня на западном склоне горы Мэнку, уезд Шуанцзян, Линьцан, на высоте около 1 400–1 700 м.",
+   "url": "https://puerh.app/article/lincang-region",
+   "source": "Lincang — the western mountains, often overlooked"
+  },
+  "sheng": {
+   "name": "Шэн пуэр",
+   "text": "Сырой пуэр из высушенного на солнце мао ча без влажной ферментации в куче. Лист фиксируют, скручивают, сушат на солнце и часто прессуют.",
+   "url": "https://cha.fyi/teas/sheng-puer/",
+   "source": "Sheng pu'er · 生普 · Tea · Cha.fyi"
+  },
+  "huazhu": {
+   "name": "Хуачжу Лянцзы",
+   "text": "Чайная местность в районе Мэнсун, уезд Мэнхай, Сишуанбаньна. Лист из неё используют для пуэра.",
+   "url": "https://tea.community/en-US/encyclopedia/hua-zhu-liang-zi-sheng-cha",
+   "source": "Huazhu Liangzi Shengcha · Tea Community"
+  },
+  "shaihong": {
+   "name": "Шай Хун",
+   "text": "Юньнаньский красный чай, который сушат на солнце, а не горячим воздухом.",
+   "url": "https://bowerytea.com/products/yunnan-sun-dried",
+   "source": "Yunnan Sun-Dried Black Tea (Shai Hong), Loose Leaf"
+  },
+  "yunnanwhite": {
+   "name": "Юньнаньский белый чай",
+   "text": "Белый чай из крупнолистового юньнаньского сырья, в том числе со старых деревьев. Лист подвяливают на солнце, его часто прессуют в блины.",
+   "url": "https://www.chineseteagroup.com/products/2019-yunnan-aged-white-tea-cake",
+   "source": "Yunnan White Tea Cake"
+  },
+  "yeshen": {
+   "name": "Е Шэн",
+   "text": "Термин для чая из дикорастущих деревьев. В Юньнани так называют, например, сырьё Camellia taliensis из лесов горы Да Сюэ Шань.",
+   "url": "https://www.siam-teas.com/product/da-xue-shan-ye-sheng-hong-cha-black-tea/",
+   "source": "Da Xue Shan Ye-Sheng Hong Cha Black Tea - Siam Tea Shop"
+  },
+  "mangfei": {
+   "name": "Ман Фэй",
+   "text": "Местность в уезде Юндэ, Линьцан, провинция Юньнань.",
+   "url": "https://hojotea.com/en-en/products/d156",
+   "source": "Mang Fei Old Tree Ripe Pu-erh Tea 2023, Yongde Lincang"
+  },
+  "yongde": {
+   "name": "Юндэ",
+   "text": "Уезд на западе Линьцана. Сады лежат на склонах Юндэ Дасюэшань на высоте около 1 400–2 400 м.",
+   "url": "https://cha.fyi/regions/yongde/",
+   "source": "Yongde · 永德 · Region · Cha.fyi"
+  },
+  "ruby18": {
+   "name": "Ruby 18",
+   "text": "Тайваньский красный чай из культивара TTES No. 18, выращиваемый у озера Сан Мун. В описаниях часто отмечают ноты корицы и мяты.",
+   "url": "https://www.camerontea.com/products/taiwan-sun-moon-lake-black-tea-ruby-75g",
+   "source": "Taiwan Sun Moon Lake Black Tea - Ruby TTES#18"
+  },
+  "dongding": {
+   "name": "Дун Дин",
+   "text": "Среднеокисленный улун из Лугу, уезд Наньтоу, Тайвань. Чай скручивают в тканевых мешках в шарики и обжаривают.",
+   "url": "https://cha.fyi/teas/dong-ding-oolong/",
+   "source": "Dong Ding oolong · 冻顶乌龙茶 · Tea · Cha.fyi"
+  },
+  "gaba": {
+   "name": "Габа",
+   "text": "Чай, в обработку которого входит анаэробная выдержка листа. В таких условиях глутаминовая кислота переходит в GABA.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10670354/",
+   "source": "Versatile Effects of GABA Oolong Tea on Improvements in Diastolic Bloo"
+  },
+  "dongfangmeiren": {
+   "name": "Дун Фан Мэй Жэнь",
+   "text": "Сильно окисленный тайваньский улун из Синьчжу и Мяоли. Его собирают летом с побегов, повреждённых чайной цикадкой.",
+   "url": "https://howtotea.me/teas/oolong/dong-fang-mei-ren",
+   "source": "Oriental Beauty (Dong Fang Mei Ren) 東方美人"
+  },
+  "jinjunmei": {
+   "name": "Цзинь Цзюнь Мэй",
+   "text": "Красный чай из Тунмугуаня в горах Уишань, провинция Фуцзянь. Собирают только весенние почки.",
+   "url": "https://www.yami.com/us/en/p/2026-jin-jun-mei-black-tea-from-fujian-tongmuguan-classic-tin-50g/5157097161",
+   "source": "ZHENG SHAN TANG 2026 Jin Jun Mei Black Tea from Fujian Tongmuguan Clas"
+  },
+  "cili": {
+   "name": "Цили",
+   "text": "Цили (刺梨) — китайское название шиповника Rosa roxburghii. Его колючие плоды выращивают на юго-западе Китая, больше всего в Гуйчжоу.",
+   "url": "https://en.wikipedia.org/wiki/Rosa_roxburghii",
+   "source": "Rosa roxburghii, Wikipedia"
+  },
+  "jinzhen": {
+   "name": "Да Цзинь Чжэнь",
+   "text": "Разновидность Дянь Хун, «большие золотые иглы». Сырьё: почка с полураскрытым листом.",
+   "url": "https://www.xinanchu.com/product-page/dian-hong-da-jin-zhen",
+   "source": "Dian Hong - Da Jin Zhen 大金针"
+  },
+  "dianhong": {
+   "name": "Дянь Хун",
+   "text": "Юньнаньский красный чай, производство которого началось в начале XX века. Многие сорта отличаются золотистыми почками.",
+   "url": "https://en.wikipedia.org/wiki/Dianhong",
+   "source": "Dianhong - Wikipedia"
+  },
+  "jinluo": {
+   "name": "Цзинь Ло",
+   "text": "Красный чай Дянь Хун из Сымао, Пуэр. Почки сорта Юньнань Да Е вручную скручивают в маленькие золотистые спирали.",
+   "url": "https://en.wikipedia.org/wiki/Dian_Hong_Jin_Luo",
+   "source": "Dian Hong Jin Luo - Wikipedia"
+  },
+  "xiaozhong": {
+   "name": "Сяо Чжун",
+   "text": "Полностью окисленный красный чай из района Тунмугуань в горах Уишань. Некопчёный вариант Чжэншань Сяо Чжун не коптят над сосной.",
+   "url": "https://orientaleaf.com/products/zheng-shan-xiao-zhong-lapsang-souchong",
+   "source": "Authentic Zheng Shan Xiao Zhong"
+  },
+  "yabao": {
+   "name": "Я Бао",
+   "text": "Чай из крупных почек дикорастущих чайных деревьев Юньнани. Собирают только почки, без листьев.",
+   "url": "https://www.littletreetea.com/product/ya-bao/",
+   "source": "Ya Bao - Little Tree Tea - Tea and Tea Tours"
+  },
+  "yinghong": {
+   "name": "Ин Хун № 9",
+   "text": "Культивар, отобранный в Иньдэ, провинция Гуандун, из крупнолистовых растений юньнаньского происхождения. Из него делают большую часть местного красного чая.",
+   "url": "https://teaimporting.com/blog/yingde-black-tea/",
+   "source": "Yingde Black Tea: Yinghong No. 9 and the Red Tea of Northern Guangdong"
+  },
+  "tongmuguan": {
+   "name": "Тунмугуань",
+   "text": "Горная деревня в национальном парке Уишань, место происхождения Лапсанг Сушонга.",
+   "url": "https://cha.fyi/regions/tongmuguan/",
+   "source": "Tongmuguan · 桐木关 · Region · Cha.fyi"
+  },
+  "shuixian": {
+   "name": "Шуй Сян",
+   "text": "Улун, традиционно происходящий из гор Уишань. Лао Цун Шуй Сян делают со старых кустов.",
+   "url": "https://en.wikipedia.org/wiki/Shui_Xian",
+   "source": "Shui Xian - Wikipedia"
+  },
+  "bantianyao": {
+   "name": "Бан Тянь Яо",
+   "text": "Один из четырёх знаменитых кустов уишаньского скального чая. По легенде, куст рос на крутом склоне пика Санхуа.",
+   "url": "https://rooteas.com/blogs/news/the-four-famous-bushes-of-wuyi-rock-tea",
+   "source": "The Four Famous Bushes of Wuyi Rock Tea & Their Legends"
+  },
+  "tieluohan": {
+   "name": "Те Лохань",
+   "text": "Уишаньский скальный улун, который относят к четырём знаменитым кустам. Его связывают с ущельем Хуэйюанькэн.",
+   "url": "https://teadelight.net/tea-types/oolong-tea/tieluohan/",
+   "source": "Tieluohan Tea: The Complete Guide to Tie Luo Han (Iron Arhat ..."
+  },
+  "tianxin": {
+   "name": "Тяньсинь Юнлэ",
+   "text": "Крупнейший буддийский монастырь в горах Уишань, стоит среди чайных садов. Монахи издавна выращивают и обрабатывают скальный чай.",
+   "url": "https://zouzou.app/en/cities/wuyishan/tianxin-yongle-temple",
+   "source": "Tianxin Yongle Temple, Wuyishan: visitor guide · Zouzou"
+  },
+  "rougui": {
+   "name": "Жоу Гуй",
+   "text": "Традиционный культивар уишаньского скального улуна с севера провинции Фуцзянь. Название означает «корица», его связывают с характерным коричным ароматом.",
+   "url": "https://europepmc.org/article/MED/42621005",
+   "source": "Sensomics-based characterization of cinnamon-like aroma in Rougui Wuyi"
+  },
+  "yashixiang": {
+   "name": "Я Ши Сян",
+   "text": "Ароматическая линия даньцуна из района гор Фэнхуан, родиной считают деревню Пин Кэн Тоу. Чай подвяливают, встряхивают, частично окисляют и сушат.",
+   "url": "https://www.teaformeplease.com/ya-shi-xiang-duck-shit-oolong/",
+   "source": "Meet the Tea: Ya Shi Xiang (Duck Shit) Oolong"
+  },
+  "youhuaxiang": {
+   "name": "Ю Хуа Сян",
+   "text": "Ароматическая группа Фэнхуан Дань Цун из Чаочжоу. Название означает «аромат цветов помело».",
+   "url": "https://cha.fyi/teas/fenghuang-you-hua-xiang/",
+   "source": "You Hua Xiang Dancong · 柚花香单丛 · Tea · Cha.fyi"
+  },
+  "dancong": {
+   "name": "Фэнхуан Дань Цун",
+   "text": "Улун с гор Фэнхуан на востоке провинции Гуандун. Сырьё дают кусты Фэнхуан Шуй Сян, а тип аромата зависит от линии куста и обработки.",
+   "url": "https://howtotea.me/teas/oolong/feng-huang-dan-cong",
+   "source": "Feng Huang Dan Cong (Phoenix Oolong): Taste, Aromas, Brewing"
+  },
+  "xingrenxiang": {
+   "name": "Синжэнь Сян",
+   "text": "Ароматическая группа Фэнхуан Дань Цун. Название означает «аромат миндаля».",
+   "url": "https://cha.fyi/teas/fenghuang-xing-ren-xiang/",
+   "source": "Xing Ren Xiang Dancong · 杏仁香单丛 · Tea · Cha.fyi"
+  },
+  "taorenxiang": {
+   "name": "Таожэнь Сян",
+   "text": "Даньцун, название которого означает «аромат персиковой косточки».",
+   "url": "https://www.teaformeplease.com/rooted-rooms-peach-kernel-dan-cong/",
+   "source": "Rooted Rooms Tea & Ceramics Peach Kernel Dan Cong"
+  },
+  "baxian": {
+   "name": "Ба Сян",
+   "text": "Клоновая линия Фэнхуан Дань Цун, связанная с восемью деревьями в Удун Лицзыпин. Её относят к орхидейной группе Чжи Лань Сян.",
+   "url": "https://cha.fyi/teas/fenghuang-ba-xian/",
+   "source": "Ba Xian Dancong · 八仙单丛 · Tea · Cha.fyi"
+  },
+  "huangzhixiang": {
+   "name": "Хуан Чжи Сян",
+   "text": "Ароматическая группа Фэнхуан Дань Цун из сорта Фэнхуан Шуй Сян. Название означает «аромат гардении».",
+   "url": "https://cha.fyi/teas/fenghuang-huang-zhi-xiang/",
+   "source": "Huang Zhi Xiang Dancong · 黄栀香单丛 · Tea · Cha.fyi"
+  },
+  "zhuyeqing": {
+   "name": "Чжу Е",
+   "text": "Даньцун из деревни Удун в горах Фэнхуан, Чаочжоу. Название связано с бамбуковым листом.",
+   "url": "https://onerivertea.com/products/bamboo-leaf-fragrance-dancong",
+   "source": "Bamboo Leaf Fragrance Dancong"
+  },
+  "dongfanghong": {
+   "name": "Дун Фан Хун",
+   "text": "Даньцун из листьев старых деревьев горы Удун, Чаочжоу, провинция Гуандун.",
+   "url": "https://sevencups.com/shop/dongfang-hong-the-east-is-red-dan-cong-wulong/",
+   "source": "Dongfang Hong (The East Is Red) 2026 Wulong - Seven Cups"
+  },
+  "wudong": {
+   "name": "Удун",
+   "text": "Гора в провинции Гуандун, где растёт Фэнхуан Дань Цун. Источник указывает высоту около 1 100 м и кислые вулканические почвы.",
+   "url": "https://yashitea.com/the-science-of-10-dan-cong-aromas/",
+   "source": "The Science of 10 Dan Cong Aromas - YashiTea"
+  },
+  "longjing": {
+   "name": "Лун Цзин",
+   "text": "Зелёный чай, который обжаривают в котле. Классический Сиху Лун Цзин производят у озера Сиху в Ханчжоу, провинция Чжэцзян, листья у него плоские.",
+   "url": "https://en.wikipedia.org/wiki/Longjing_tea",
+   "source": "Longjing tea - Wikipedia"
+  },
+  "taiping": {
+   "name": "Тай Пин Хоу Куй",
+   "text": "Крупнолистовой зелёный чай из района Хуаншань, провинция Аньхой. Побеги расправляют и прессуют на сетках, готовые листья длинные и плоские.",
+   "url": "https://cha.fyi/teas/taiping-houkui/",
+   "source": "Taiping Houkui · 太平猴魁 · Tea · Cha.fyi"
+  },
+  "junshan": {
+   "name": "Цзюньшань Иньчжэнь",
+   "text": "Жёлтый чай с острова Цзюньшань на озере Дунтин, провинция Хунань. Входит в число десяти знаменитых китайских чаёв.",
+   "url": "https://en.wikipedia.org/wiki/Junshan_Yinzhen",
+   "source": "Junshan Yinzhen - Wikipedia"
+  },
+  "mengding": {
+   "name": "Мэн Дин Хуан Я",
+   "text": "Жёлтый чай с горы Мэндин, район Миншань, город Яань, провинция Сычуань. Почки обжаривают и томят под укрытием, после чего они желтеют.",
+   "url": "https://howtotea.me/teas/yellow/meng-ding-huang-ya",
+   "source": "Meng Ding Huang Ya: Sichuan Yellow Tea, Taste & Brewing"
+  },
+  "yinzhen": {
+   "name": "Иньчжэнь",
+   "text": "Белый чай из почек. Юньнаньский Иньчжэнь делают из почек местных крупнолистовых чайных деревьев.",
+   "url": "https://www.tealyra.com/loose-tea/white-tea/imperial-yunnan-silver-needle/",
+   "source": "Silver Needle White Tea (Yunnan Bai Hao Yin Zhen)"
+  },
+  "yueguangbai": {
+   "name": "Юэ Гуан Бай",
+   "text": "Белый чай из Юньнани, название переводят как «лунный свет». Листья сушат без прямого солнца.",
+   "url": "https://us.nannuoshan.org/collections/tea/products/yue-guang-bai-1",
+   "source": "Yue Guang Bai"
+  },
+  "jingmai": {
+   "name": "Цзинмай",
+   "text": "Культурный ландшафт старых чайных лесов в городе Пуэр, объект Всемирного наследия ЮНЕСКО. Чай здесь выращивают под пологом леса, традицию поддерживают народы булан и дай.",
+   "url": "https://whc.unesco.org/document/205726",
+   "source": "Old Tea Forests of the Jingmai Mountain"
+  },
+  "yiwu": {
+   "name": "Иу",
+   "text": "Чайная гора в уезде Мэнла, Сишуанбаньна, на высоте 1 200–1 700 м. В эпоху Цин отсюда отправляли прессованный чай.",
+   "url": "https://chacodex.com/estates/yiwu/",
+   "source": "Yiwu Mountain: Mengla County, Xishuangbanna, Yunnan Tea Estate"
+  },
+  "naka": {
+   "name": "Нака",
+   "text": "Деревня в волости Мэнсун, уезд Мэнхай, Сишуанбаньна. Название указывает на место происхождения.",
+   "url": "https://teadelight.net/tea-types/dark-tea/naka/",
+   "source": "Naka Tea: The Complete Guide to the \"Prince of Menghai\" Pu-erh"
+  },
+  "menghai": {
+   "name": "Мэнхай",
+   "text": "Уезд в Сишуанбаньне, провинция Юньнань, один из главных районов пуэра. Чайные горы вокруг бассейна лежат на высоте 1 300–1 950 м.",
+   "url": "https://cha.fyi/regions/menghai/",
+   "source": "Menghai · 勐海 · Region · Cha.fyi"
+  },
+  "mengku": {
+   "name": "Мэнку",
+   "text": "Чайный район уезда Шуанцзян в округе Линьцан, провинция Юньнань. Река Наньмэн делит его на восточную и западную половины.",
+   "url": "https://teadelight.net/tea-types/dark-tea/mengku/",
+   "source": "Mengku Tea: The Complete Guide to Yunnan's Split-Valley Pu ..."
+  },
+  "bulang": {
+   "name": "Булан Шань",
+   "text": "Чайный район уезда Мэнхай, Сишуанбаньна. Пуэр отсюда известен выраженной горечью, которая переходит в сладость.",
+   "url": "https://chinateasupply.com/bulang-mountain-pu-erh-what-the-bitter-reputation-hides/",
+   "source": "Bulang Mountain Pu-erh: What the Bitter Reputation Hides"
+  },
+  "banpen": {
+   "name": "Баньпэн",
+   "text": "Деревня в горах Булан, уезд Мэнхай. Находится менее чем в трёх километрах от Лао Баньчжана, её населяет народ лаху.",
+   "url": "https://teadelight.net/tea-types/dark-tea/banpen/",
+   "source": "Banpen Tea: The Prince of Bulang Mountain"
+  },
+  "banzhang": {
+   "name": "Лао Баньчжан",
+   "text": "Чайная деревня в районе Булан, уезд Мэнхай. Известна шэн пуэром со старых деревьев с выраженной горечью и долгим послевкусием.",
+   "url": "https://teapedia.org/en/Lao_Ban_Zhang",
+   "source": "Lao Ban Zhang - Teapedia"
+  },
+  "recipe8592": {
+   "name": "8592",
+   "text": "Номер рецепта прессованного шу пуэра Menghai Tea Factory (TAETEA). Совпадение производителя этой партии не проверено.",
+   "url": "https://jinzhiye.com.sg/pu-er-tea/pu-er-compressed-tea-ripe-8592",
+   "source": "Pu'er Compressed Tea - Ripe (8592 - 大益普洱茶 - 熟茶)"
+  },
+  "chatou": {
+   "name": "Ча Тоу",
+   "text": "Плотные комочки листа, которые образуются во время ферментации шу пуэра в куче. Из-за плотности раскрываются медленно.",
+   "url": "https://chinateablog.com/puerh/lao-cha-tou/",
+   "source": "Lao Cha Tou Pu-erh: What \"Old Tea Heads\" Are and How to Brew"
+  },
+  "wuliang": {
+   "name": "У Лян Шань",
+   "text": "Горный массив через уезды Цзиндун, Наньцзян, Чжэньюань и Цзингу. Главная вершина Маотоу Шань, 3 306 м.",
+   "url": "https://cha.fyi/regions/wuliang-shan/",
+   "source": "Wuliang Mountains · 无量山 · Region · Cha.fyi"
+  },
+  "maanshan": {
+   "name": "Ма Ан Шань",
+   "text": "Чайный район в Линьцане, провинция Юньнань.",
+   "url": "https://hojotea.com/en-en/products/d75",
+   "source": "Ma An Shan 2016 Raw Pu-erh Tea, Lincang, Yunnan"
+  },
+  "guogan": {
+   "name": "Гуо Ган (Коканг)",
+   "text": "Регион на севере штата Шан в Мьянме, граничит с Линьцаном. В местных лесах растут старые чайные деревья.",
+   "url": "https://www.thesteepingroom.com/products/2020-gold-leaf-golden-triangle-old-tree-raw-puerh-from-myanmar",
+   "source": "2020 \"Gold Leaf\" Golden Triangle Old Tree Raw Puerh from Myanmar"
+  },
+  "qianjiazhai": {
+   "name": "Цяньцзячжай",
+   "text": "Район первобытного леса горы Айлао в уезде Чжэньюань, Пуэр. Здесь растёт древнее чайное дерево Цяньцзячжай № 1 высотой 25,6 м.",
+   "url": "https://www.yunnanexploration.com/qianjiazhai-no-1-ancient-tea-tree-of-ailao-mountain-in-zhenyuan-county-puer.html",
+   "source": "Qianjiazhai No.1 Ancient Tea Tree of Ailao Mountain in Zhenyuan County"
+  },
+  "dayi8582": {
+   "name": "8582",
+   "text": "Рецепт шэн пуэра фабрики Menghai Tea Factory (Dayi), датируемый 1985 годом. В основе крупный лист 8-й категории.",
+   "url": "https://cha.fyi/recipes/menghai-8582/",
+   "source": "Menghai 8582 · 8582 青饼 · Pu'er recipe · Cha.fyi"
+  },
+  "bada": {
+   "name": "Бада",
+   "text": "Чайная гора в посёлке Сидин на западе уезда Мэнхай.",
+   "url": "https://www.myteapal.com/tea-origins/menghai",
+   "source": "Menghai · Tea Origins"
+  },
+  "lincang": {
+   "name": "Линьцан",
+   "text": "Чайный регион на западе Юньнани, к западу от реки Ланьцанцзян. Здесь выращивают крупнолистовой сорт Мэнку Да Е.",
+   "url": "https://puerh.app/article/lincang-region",
+   "source": "Lincang — the western mountains, often overlooked"
+  },
+  "hekai": {
+   "name": "Хэкай",
+   "text": "Район пуэра в уезде Мэнхай, известный старыми чайными садами на высоте около 1 400–1 800 м.",
+   "url": "https://teapedia.org/en/Hekai",
+   "source": "Hekai - Teapedia"
+  },
+  "maocha": {
+   "name": "Мао ча",
+   "text": "Высушенный на солнце рассыпной лист, сырьё для пуэра до прессования. В рассыпном виде меняется быстрее, чем прессованный чай.",
+   "url": "https://teahq.app/processing/maocha-storage",
+   "source": "Holding maocha before pressing — TeaHQ"
+  },
+  "nanben": {
+   "name": "Наньбэн Лао Чжай",
+   "text": "Старая деревня под управлением комитета Санмай, посёлок Мэнсун, уезд Мэнхай. Здесь есть и старые, и молодые посадки, поэтому возраст деревьев зависит от сада.",
+   "url": "https://teahousegu.com/guides/places/new-six/nanben-laozhai/",
+   "source": "Nanben Old Village in Mengsong"
+  },
+  "mengsong": {
+   "name": "Мэнсун",
+   "text": "Посёлок на северо-востоке уезда Мэнхай. Чай выращивают на высоте 1 500–2 429 м.",
+   "url": "https://cha.fyi/regions/mengsong/",
+   "source": "Mengsong · 勐宋 · Region · Cha.fyi"
+  },
+  "mingfeng": {
+   "name": "Минфэншань",
+   "text": "Чайная гора в Линьцане, где старые крупнолистовые деревья растут на высоте около 2 100 м.",
+   "url": "https://www.wufeng-tea.com/ming-feng-shan-puerh-tea-%E9%B8%A3%E5%87%A4%E5%B1%B1/",
+   "source": "Ming Feng Shan 鸣凤山"
+  },
+  "yulanxiang": {
+   "name": "Юй Лан Сян",
+   "text": "Даньцун из Фэнхуана, уезд Чаоань, Чаочжоу. Название означает «аромат цветка магнолии».",
+   "url": "https://us.nannuoshan.org/collections/tea/products/yu-lan-xiang-2021",
+   "source": "Yu Lan Xiang"
+  }
+ }
+}

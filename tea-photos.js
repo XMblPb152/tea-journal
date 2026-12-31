@@ -115,8 +115,9 @@ const TeaPhotos=(()=>{
         next.loading='eager';next.alt=photo.caption||name;
         next.src=url;
         await next.decode();
-        if(img.isConnected)img.replaceWith(next);
-        return;
+        if(!img.isConnected)return;
+        img.replaceWith(next);
+        return next;
       }catch{
         // Missing or damaged local previews must not hide the catalogue cover.
       }finally{if(url)URL.revokeObjectURL(url);}

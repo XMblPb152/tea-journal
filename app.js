@@ -394,6 +394,12 @@
     ]);
 
     for (const entry of reference) TeaBook.index.set(entry.teaId,entry);
+    // Style photos and sourced notes are optional: the card keeps category art without them.
+    try {
+      const res=await fetch('data/tea-covers.json',{cache:'no-cache'});
+      const data=res.ok ? await res.json() : null;
+      if (data && typeof data.covers==='object' && typeof data.facts==='object') TeaBook.useCovers(data);
+    } catch {}
     app.offers = catalogText ? parseCatalogTxt(catalogText) : [];
     if (!app.offers.length || missing.length) {
       const alert = document.createElement('div');
@@ -1152,17 +1158,24 @@
       const fallback=()=>{
         img.onerror=null;img.alt='';img.src=img.dataset.fallback;
       };
+      const style=TeaBook.cover(tea?.id);
       if(review){
         img.onerror=fallback;img.alt=review.treeTitle;
         img.src='illustrations/'+review.id+'.webp';
       }else if(root===modalBody && tea?.photo){
         img.referrerPolicy='no-referrer';img.onerror=fallback;
         img.alt=tea.photoAlt;img.src=tea.photo;
+      }else if(style){
+        img.onerror=()=>{fallback();img.nextElementSibling?.classList.contains('cover-credit')&&img.nextElementSibling.remove();};
+        img.alt=style.subject;img.src=style.img;
+        if(root===modalBody)img.after(TeaBook.credit(style));
       }else fallback();
       const photos=grouped.get(tea?.id);
       if(photos){
         photos.sort((a,b)=>Number(b.kind==='Чай')-Number(a.kind==='Чай'));
-        TeaPhotos.cover(img,photos,tea.displayName);
+        TeaPhotos.cover(img,photos,tea.displayName).then(next=>{
+          if(next?.nextElementSibling?.classList.contains('cover-credit'))next.nextElementSibling.remove();
+        });
       }
     }
   }

@@ -29,6 +29,10 @@
 .tea-card .tea-price { white-space: normal; }
 .tea-art { width: 88px; height: 88px; border-radius: var(--radius-md); flex: none; object-fit: cover; }
 .modal-body > .tea-art { width: 144px; height: 144px; align-self: center; }
+.cover-credit { text-align: center; margin: -4px auto 0; max-width: 34em; font-size: 12px; overflow-wrap: anywhere; }
+.tea-notes { margin-top: 12px; display: grid; gap: 8px; }
+.tea-notes h4 { margin: 0; font-size: 14px; }
+.tea-notes p { margin: 0; overflow-wrap: anywhere; }
 #view-map .tea-card-head { justify-content: start; gap: var(--space-3); }
 .tea-intro { color: var(--color-text-muted); font-size: var(--text-sm); line-height: 1.55;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }

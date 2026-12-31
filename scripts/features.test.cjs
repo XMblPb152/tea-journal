@@ -26,6 +26,15 @@ async function run(){
   const p=await launch();
   await nav(p,'map');
   assert.equal(await p.evaluate(()=>TeaBook.index.size),124);
+  // Catalogue cards use attributed style photos; the modal names author, licence and sources.
+  assert.ok(await p.locator('#view-map img.tea-art[src^="illustrations/wm-"]').count()>0);
+  await p.locator('#view-map .tea-card:has(img[src^="illustrations/wm-"]) [data-open-tea]').first().click();
+  await p.waitForFunction(()=>document.querySelector('#modal-body .tea-art')?.complete);
+  const credit=await p.innerText('#modal-body .cover-credit');
+  assert.match(credit,/Автор: .+(CC|Общественное).+Wikimedia Commons/);
+  assert.ok(await p.evaluate(()=>{const i=document.querySelector('#modal-body .tea-art');return i.naturalWidth===256;}));
+  assert.ok(await p.locator('#modal-body .tea-notes a[href^="https://"]').count()>0);
+  await p.click('#modal-close');
   await p.click('[data-exp-filter=purchased]');
   const cards=p.locator('#view-map [data-open-tea]');
   assert.equal(await cards.count(),17);
