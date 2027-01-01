@@ -24,6 +24,10 @@ for(const [key,item] of Object.entries(facts)){
   assert.match(item.url,/^https:\/\//,key);
   assert.ok(item.text.length>20&&item.name&&item.source,key);
 }
+const sourced=Object.values(covers).filter(c=>c.facts.some(k=>facts[k].region)).length;
+for(const [key,item] of Object.entries(facts))for(const f of ['region','aroma'])
+  if(f in item)assert.ok(typeof item[f]==='string'&&item[f].length>3&&!/Нет данных/.test(item[f]),key+' '+f);
+assert.ok(sourced>=105,'регион по источникам: '+sourced);
 assert.ok(worker.includes('"data/tea-covers.json"'));
 assert.ok(photos>=110);
 console.log('PASS style photos:',photos,'of 124, notes:',Object.keys(facts).length);

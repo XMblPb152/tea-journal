@@ -543,21 +543,58 @@
   }
 
   // Everything still on the shelf: known remainder first, then purchases without a recorded weight.
+  // The date of the last downloaded copy lives beside the journal, never inside it.
+  const lastBackupKey='uncle-seryozha-tea-v2:last-backup';
+  function backupAge() {
+    let at=null;
+    try{at=localStorage.getItem(lastBackupKey);}catch{}
+    const time=Date.parse(at||'');
+    return Number.isFinite(time)?{date:localDate(new Date(time)),days:Math.max(0,Math.floor((Date.now()-time)/86400000))}:null;
+  }
+  const daysText=n=>n===0?'сегодня':n===1?'вчера':n+' '+(n%10===1&&n%100!==11?'день':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'дня':'дней')+' назад';
+  function backupReminder() {
+    const own=saved.userReviews.length||saved.userPurchases.length||Object.keys(saved.consumed).length;
+    const age=backupAge();
+    if(!own||app.backupLater||(age&&age.days<14))return null;
+    const box=document.createElement('section');
+    box.className='card backup-reminder';box.setAttribute('role','status');
+    box.innerHTML=`<h2 class="section-title">Резервная копия</h2>
+      <p class="tea-card-cat">${age?'Последняя копия сохранена '+daysText(age.days)+'. В дневнике появились записи, которых в ней может не быть.':'Дата копии ещё не отмечена: дневник запоминает её с версии 3.10.0.'} Записи хранятся только в этом браузере.</p>
+      <div class="chip-row" style="margin:0;">
+        <button type="button" class="btn-primary btn-sm" id="backup-now">Сохранить ZIP с фото</button>
+        <button type="button" class="btn-ghost btn-sm" id="backup-later">Позже</button>
+      </div>`;
+    box.querySelector('#backup-now').onclick=()=>(document.getElementById('journal-archive')||document.getElementById('journal-export'))?.click();
+    box.querySelector('#backup-later').onclick=()=>{app.backupLater=true;box.remove();};
+    return box;
+  }
+
+  // Teas running low come first so they can be reordered before the shelf is empty.
+  const lowLimit=()=>saved.preferences?.low??14;
+  const isLow=t=>t.stock!=null&&t.stock>0&&t.stock<=lowLimit();
+  // Weighed teas are reordered in the amount bought last time, as in the shop's default of 25 g.
+  function reorderQty(t) {
+    if(t.unit!=='г')return minQty(t);
+    const last=[...t.purchases].filter(p=>Number.isFinite(p.grams)&&p.grams>0).sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0];
+    return Math.max(minQty(t),Math.min(9999,Math.round(last?.grams||25)));
+  }
   function renderStockList() {
     const list=app.teas.filter(t=>t.isPurchased&&(t.stock>0||t.stock==null)&&(!app.pickCategory||app.pickCategory===t.category))
-      .sort((a,b)=>(b.stock??-1)-(a.stock??-1)||a.displayName.localeCompare(b.displayName,'ru'));
+      .sort((a,b)=>isLow(b)-isLow(a)||(isLow(a)?a.stock-b.stock:(b.stock??-1)-(a.stock??-1))||a.displayName.localeCompare(b.displayName,'ru'));
     const total=list.reduce((n,t)=>n+(t.stock||0),0);
+    const low=list.filter(isLow).length;
     const plural=(n,one,few,many)=>n%10===1&&n%100!==11?one:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?few:many;
     if(!list.length)return '<p class="tea-card-cat stock-empty">В запасе ничего не осталось.</p>';
     return `<div class="stock-list" aria-label="Чаи в запасе">
-      <p class="tea-card-cat">В запасе: ${list.length} ${plural(list.length,'чай','чая','чаёв')}${total?' · '+numFmt(total)+' г':''}</p>
+      <p class="tea-card-cat">В запасе: ${list.length} ${plural(list.length,'чай','чая','чаёв')}${total?' · '+numFmt(total)+' г':''}${low?' · заканчивается: '+low:''}</p>
       ${list.slice(0,app.stockAll?list.length:6).map(t=>`<div class="stock-row">
         <div class="stock-row-text">
-          <strong>${esc(t.displayName)}</strong>
+          <strong>${esc(t.displayName)}</strong>${isLow(t)?' <span class="badge badge-gold stock-low">Заканчивается</span>':''}
           <span class="tea-card-cat">${esc(t.broadType)} · ${t.stock==null?'вес не указан':'осталось '+numFmt(t.stock)+' г'}</span>
         </div>
         <div class="chip-row" style="margin:0;">
           <button type="button" class="btn-primary btn-sm" data-open-timer="${esc(t.id)}">Заварить</button>
+          ${isLow(t)&&t.inStore?`<button type="button" class="btn-gold btn-sm" data-reorder="${esc(t.id)}">${saved.cart[t.id]?'В корзине: '+saved.cart[t.id]+' '+esc(unitLabel(t)):'Дозаказать'}</button>`:''}
           <button type="button" class="btn-secondary btn-sm" data-open-tea="${esc(t.id)}">Подробнее</button>
         </div>
       </div>`).join('')}
@@ -760,6 +797,16 @@
     root.querySelector('#helper-roll-btn').onclick = () => pickTeaHelper(app.helperMode);
     const stockAll=root.querySelector('#stock-all-btn');
     if(stockAll)stockAll.onclick=()=>{app.stockAll=!app.stockAll;renderJournalView();};
+    root.querySelectorAll('[data-reorder]').forEach(btn=>btn.onclick=()=>{
+      const t=app.teaById.get(btn.dataset.reorder);
+      if(!t)return;
+      if(saved.cart[t.id])return openCartModal();
+      saved.cart[t.id]=reorderQty(t);
+      persist();updateCartBadge();renderJournalView();
+      toast(`Добавлено в корзину: ${t.name} (${saved.cart[t.id]} ${unitLabel(t)})`);
+    });
+    const remind=backupReminder();
+    if(remind)root.firstElementChild.after(remind);
 
     root.querySelectorAll('[data-helper-mode]').forEach(btn => {
       btn.onclick = () => {
@@ -1973,6 +2020,7 @@
       <div class="card" style="margin-top:var(--space-4);">
         <h2 class="section-title" style="margin-bottom:var(--space-2);">Резервная копия данных</h2>
         <p class="tea-card-cat" style="margin-bottom:var(--space-3);">JSON сохраняет записи этого браузера, покупки, пометки, расход и корзину. В CSV входят все дегустации, включая архивные.</p>
+        <p class="tea-card-cat" id="backup-last" style="margin-bottom:var(--space-3);">${(age=>age?'Последняя копия: '+esc(formatDate(age.date))+', '+daysText(age.days)+'.':'Дата последней копии ещё не отмечена.')(backupAge())}</p>
         <div class="chip-row" style="margin:0;">
           <button type="button" class="btn-primary btn-sm" id="export-json-btn">Скачать JSON</button>
           <button type="button" class="btn-secondary btn-sm" id="export-csv-btn">Скачать CSV дегустаций</button>
@@ -2015,7 +2063,7 @@
     metric.onchange=()=>{
       const tea=r=>app.teaById.get(r.teaId);
       const getters={
-        type:r=>tea(r)?.broadType,region:r=>tea(r)?.info?.region,month:r=>r.date?.slice(0,7),
+        type:r=>tea(r)?.broadType,region:r=>tea(r)?.info?.region?.replace(/ \(по открытым источникам\)$/,''),month:r=>r.date?.slice(0,7),
         rating:r=>stars(r.rating)?r.rating+' / 5':'Без оценки',tea:r=>tea(r)?.name||r.tea,
         batch:r=>{
           const b=batches.find(b=>b.batchId===r.batchId);
@@ -2964,6 +3012,7 @@
     setInterval(()=>{if(saved.session||!mini.hidden)refreshSession();},250);
     document.addEventListener('visibilitychange',()=>{if(document.hidden)flushDraft?.();refreshSession();});
     window.addEventListener('pagehide',()=>flushDraft?.());
+    document.addEventListener('journal-backup',()=>renderCurrentView());
     refreshSession();
     persist();
     document.querySelector('main').inert=false;
