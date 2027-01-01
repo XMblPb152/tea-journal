@@ -84,6 +84,66 @@ async function run(){
   }
   await nav(p,'map');
   await p.click('[data-exp-filter=purchased]');
+  {
+    // 180 ml clay pot: explicit choice only, rinse apart from drinking steeps, no silent session replacement.
+    const q=await launch(),open=async id=>{await q.locator(`#view-map [data-open-tea="${id}"]`).first().click();await q.waitForSelector('#modal-body .tea-passport');};
+    await nav(q,'map');
+    await open('tea_5fab8f2b-5a9a-4ce7-b251-9bded4c6f229');
+    const card=await q.innerText('#tm-clay');
+    for(const re of [/Глиняный чайник · 180 мл/,/Стартовая рекомендация — подстройте по вкусу/,/5 г на 180 мл/,/100 °C/,/5 с, отдельно, не считается проливом/,/№1 · 10 с.*№8 · 90 с/s,/Источники: hojotea\.com \(H1\)/])assert.match(card,re);
+    assert.ok(await q.locator('#modal-body .card h3',{hasText:'Как заваривать'}).count(),'old recipe kept');
+    assert.equal((await data(q))?.session,undefined,'nothing applied before the choice');
+    await q.click('#clay-start');
+    assert.equal(await q.inputValue('#tm-grams'),'5');assert.equal(await q.inputValue('#tm-temp'),'100');
+    assert.equal(await q.inputValue('#tm-vessel-sel'),'Глиняный чайник 180 мл');
+    assert.equal(await q.innerText('#tm-clock'),'00:05');assert.match(await q.innerText('#tm-steep-lbl'),/Промывка/i);
+    assert.match(await q.innerText('#tm-preset'),/Глиняный чайник · 180 мл · Шу пуэр/);
+    await q.click('#tm-next');assert.equal(await q.innerText('#tm-clock'),'00:10');assert.match(await q.innerText('#tm-steep-lbl'),/№ 1/i);
+    await q.click('#tm-next');await q.click('#tm-next');assert.equal(await q.innerText('#tm-clock'),'00:15');
+    await q.click('#tm-start');
+    let s=(await data(q)).session;assert.equal(s.step,3);assert.deepEqual(s.times,[10,10,15,20,30,45,60,90]);assert.ok(s.deadline);
+    // A running session is not replaced without confirmation; cancel keeps it.
+    await q.click('#tm-mini');await open('tea_5fab8f2b-5a9a-4ce7-b251-9bded4c6f229');await q.click('#clay-start');
+    await q.getByText('Начать новое чаепитие?').waitFor();await answer(q,'Отмена');
+    assert.equal((await data(q)).session.step,3);
+    // Conditional assignment needs the type and format confirmed.
+    await open('tea_83d00c02-c0c5-4721-b8f9-6c0e55dd74ba');
+    assert.match(await q.innerText('#tm-clay'),/Условное назначение.*Цили/s);
+    assert.match(await q.innerText('#tm-clay'),/Целый плод/);
+    assert.ok(await q.isDisabled('#clay-start'));await q.check('#clay-confirm');assert.ok(!await q.isDisabled('#clay-start'));
+    await q.click('#modal-close');
+    // Unresolved: no recipe until a manual choice; the bill's Menhai is not merged with the price list one.
+    await open('tea_77291b64-ba23-4e25-8900-b54c7cbc1abe');
+    assert.match(await q.innerText('#tm-clay'),/Рецепт не назначен.*этикетка или ручной выбор/s);
+    assert.equal(await q.locator('#clay-start').count(),0);
+    await q.selectOption('#clay-manual','sheng');
+    assert.match(await q.innerText('#tm-clay'),/Выбрано вручную: Шэн пуэр.*3 с, отдельно/s);
+    await q.click('#modal-close');
+    // The timer offers the variant for its current tea and keeps elapsed time after confirmation.
+    await q.click('#mini-session');await q.click('#tm-start');
+    await q.selectOption('#tm-tea-sel','tea_83d00c02-c0c5-4721-b8f9-6c0e55dd74ba');await answer(q,'Подтвердить');
+    await q.click('#tm-start');await q.waitForTimeout(1200);await q.click('#tm-start');
+    await q.click('#tm-clay');await q.getByText('Подтвердите тип и формат').waitFor();await answer(q,'Подтвердить');
+    await q.getByText('Заменить параметры сеанса?').waitFor();await answer(q,'Подтвердить');
+    s=(await data(q)).session;
+    assert.equal(s.dose,5);assert.equal(s.temp,90);assert.equal(s.step,0);assert.ok(s.left<s.seconds*1000,'elapsed kept');
+    await q.reload({waitUntil:'domcontentloaded'});await q.waitForSelector('#hero-open-map');
+    assert.match((await data(q)).session.preset,/Красный чай/);
+    await q.close();
+    // A failed load keeps the app working with the old recipe and a clear message.
+    const f=await browser.newPage({viewport:{width:375,height:830},locale:'ru-RU'});
+    await f.route('**/*',route=>route.request().url().includes('tea-brewing-180ml')?route.fulfill({status:404,body:''}):
+      new URL(route.request().url()).origin===new URL(url).origin?route.continue():route.fulfill({body:'',contentType:'text/css'}));
+    f.on('pageerror',e=>errors.push(e.message));
+    await f.goto(url,{waitUntil:'domcontentloaded'});await f.waitForSelector('#hero-open-map');
+    await nav(f,'map');await f.locator('#view-map [data-open-tea="tea_5fab8f2b-5a9a-4ce7-b251-9bded4c6f229"]').first().click();
+    assert.match(await f.innerText('#tm-clay'),/не загрузились.*прежний рецепт и ручные параметры/s);
+    assert.equal(await f.locator('#clay-start').count(),0);
+    await f.click('#tm-brew');assert.equal(await f.innerText('#tm-clock'),'00:08');
+    assert.match(await f.innerText('#tm-clay-error'),/не загрузились/);
+    await f.close();
+    console.log('PASS 180 ml clay pot: card, explicit choice, conditional, unresolved, timer, no silent replace, load failure');
+  }
   const cards=p.locator('#view-map [data-open-tea]');
   assert.equal(await cards.count(),17);
   for(let i=0;i<17;i++){
