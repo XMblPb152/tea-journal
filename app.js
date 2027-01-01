@@ -401,6 +401,12 @@
       const data=res.ok ? await res.json() : null;
       if (data && typeof data.covers==='object' && typeof data.facts==='object') TeaBook.useCovers(data);
     } catch {}
+    // 180 ml clay pot recipes are optional: on failure the card keeps the old recipe and manual timer.
+    try {
+      const res=await fetch('data/tea-brewing-180ml.json',{cache:'no-cache'});
+      if(!res.ok)throw Error();
+      Clay180.use(await res.json());
+    } catch { Clay180.fail(); }
     app.offers = catalogText ? parseCatalogTxt(catalogText) : [];
     if (!app.offers.length || missing.length) {
       const alert = document.createElement('div');
@@ -2193,6 +2199,7 @@
 
       showTeaCovers(body);
       TeaBook.organize(body,t,esc);
+      renderClay(body,t);
       const gallery=document.createElement('button');
       gallery.className='btn-secondary';gallery.id='tm-photos';
       const personalPhotos=Object.values(saved.photos).filter(p=>p.teaId===t.id);
@@ -2254,6 +2261,42 @@
         };
       }
     });
+  }
+
+  function renderClay(body,t,manual=''){
+    const plan=Clay180.plan(t.id,t.name,manual);
+    body.querySelector('#tm-clay')?.remove();
+    if(plan.status==='none')return;
+    const card=document.createElement('section');
+    card.className='card clay-card';card.id='tm-clay';
+    const p=plan.profile||plan.manual;
+    const list=(items,cls)=>items.length?`<ul class="${cls}">${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+    const params=p?`<p class="clay-caution">${esc(Clay180.CAUTION)}</p>
+      ${plan.status==='unresolved'?`<p class="tea-card-cat">Выбрано вручную: ${esc(p.name)}.</p>`:`<p class="tea-card-cat">Профиль: ${esc(p.name)}.</p>`}
+      <dl class="clay-params">
+        <div><dt>Навеска</dt><dd>${esc(p.dose)} г на 180 мл</dd></div>
+        <div><dt>Температура</dt><dd>${esc(p.temp)} °C</dd></div>
+        <div><dt>Промывка</dt><dd>${p.rinse?esc(p.rinse)+' с, отдельно, не считается проливом':'Не предусмотрена'}</dd></div>
+        <div><dt>Питьевые проливы</dt><dd>${p.times.map((x,i)=>`<span class="clay-steep">№${i+1} · ${x} с</span>`).join(' ')}</dd></div>
+      </dl>
+      ${list(Clay180.guidance.slice(0,2),'clay-notes')}
+      ${list(plan.notes.filter(x=>!x.startsWith('Условное')),'clay-notes')}
+      <p class="clay-sources">Источники: ${p.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(Clay180.sourceLabel(s.url))} (${esc(s.id)}) ↗</a>`).join(', ')}</p>
+      ${plan.status==='conditional'?`<label class="clay-confirm"><input type="checkbox" id="clay-confirm"> Я проверил тип, обработку и упаковку; навеска — вес только чайной части</label>`:''}
+      <button type="button" class="btn-primary" id="clay-start" ${plan.status==='conditional'?'disabled':''}>Заварить по этому варианту</button>`:'';
+    card.innerHTML=`<h3 class="section-title" style="margin-bottom:var(--space-2);">${esc(Clay180.LABEL)}</h3>
+      ${plan.status==='error'?`<p class="alert-box" role="status">${esc(plan.message)}</p>`:''}
+      ${plan.status==='conditional'?`<div class="alert-box clay-warn">${esc(plan.notes[0])}</div>`:''}
+      ${plan.status==='unresolved'?`<div class="alert-box clay-warn">Рецепт не назначен: тип этой позиции не определён. Нужна этикетка или ручной выбор.${plan.note?' '+esc(plan.note):''}</div>
+        <label class="form-group">Выбрать профиль вручную<select id="clay-manual" class="select"><option value="">Не выбрано</option>
+        ${plan.choices.map(c=>`<option value="${esc(c.key)}" ${c.key===manual?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>`:''}
+      ${params}`;
+    const personal=body.querySelector('#tm-tried').parentElement;
+    personal.before(card);
+    card.querySelector('#clay-manual')?.addEventListener('change',e=>renderClay(body,t,e.target.value));
+    const confirm=card.querySelector('#clay-confirm'), start=card.querySelector('#clay-start');
+    if(confirm)confirm.onchange=()=>{start.disabled=!confirm.checked;};
+    if(start)start.onclick=()=>openTimerModal(t.id,Clay180.recipe(p));
   }
 
   function openTastingModal(opts = {}) {
@@ -2647,7 +2690,10 @@
       log:[], vessel:recipe?.vessel||vesselNames()[0],dose:recipe?.dose||7,
       temp:recipe?.temp||95, times:recipe?.times||[], recipeId:recipe?.id||'',started:new Date().toISOString()
     };
+    if(s!==current&&recipe?.preset)Clay180.apply(s,recipe,Date.now());
     saved.session=s;
+    const clayPlan=s.teaId?Clay180.plan(s.teaId,app.teaById.get(s.teaId)?.name||''):{status:'none'};
+    const clayProfile=clayPlan.profile&&Clay180.recipe(clayPlan.profile).preset!==s.preset?clayPlan.profile:null;
     openModal('Режим чаепития',body=>{
       const field=q=>body.querySelector('#tm-'+q);
       body.innerHTML=`<div class="form-grid-2">
@@ -2658,6 +2704,9 @@
         <div class="form-grid-2">
         <label class="form-group">Навеска, г<input class="input" type="number" min="0.1" step="0.1" max="100" required id="tm-grams" value="${esc(s.dose)}"></label>
         <label class="form-group">Температура, °C<input class="input" type="number" min="60" max="100" required id="tm-temp" value="${esc(s.temp)}"></label></div>
+        ${s.preset?`<p class="tea-card-cat clay-preset" id="tm-preset">Вариант: ${esc(s.preset)}. ${esc(Clay180.CAUTION)}.</p>`:''}
+        ${clayProfile?`<button type="button" class="btn-secondary btn-sm" id="tm-clay">Подставить: ${esc(Clay180.LABEL)}</button>`:''}
+        ${clayPlan.status==='error'?`<p class="tea-card-cat" id="tm-clay-error">${esc(clayPlan.message)}</p>`:''}
         <div class="timer-dial"><div class="timer-steep" id="tm-steep-lbl"></div><div class="timer-clock" id="tm-clock"></div>
         <div class="timer-controls"><button id="tm-minus" class="btn-secondary">−5 с</button><button id="tm-start" class="btn-gold">Старт</button><button id="tm-plus" class="btn-secondary">+5 с</button></div>
         <div class="timer-controls"><button id="tm-reset" class="btn-secondary">Сброс</button><button id="tm-next" class="btn-secondary">Следующий пролив</button></div></div>
@@ -2671,10 +2720,18 @@
       field('tea-sel').onchange=e=>{
         const next=e.target.value;
         e.target.value=s.teaId;
-        const change=()=>{s.teaId=next;s.manual='';s.recipeId='';s.times=[];s.log=[];s.step=0;s.seconds=8;s.left=8000;s.deadline=null;s.done=false;openTimerModal();};
+        const change=()=>{s.teaId=next;s.manual='';s.recipeId='';s.times=[];delete s.preset;s.log=[];s.step=0;s.seconds=8;s.left=8000;s.deadline=null;s.done=false;openTimerModal();};
         if(s.deadline||s.log.length||s.done||s.left!==s.seconds*1000)
           openConfirmModal('Сменить чай?','Таймер и этапы текущего чаепития будут сброшены.',change);
         else change();
+      };
+      if(field('clay'))field('clay').onclick=()=>{
+        const r=Clay180.recipe(clayProfile);
+        const put=()=>{Clay180.apply(s,r,Date.now());storeSession();openTimerModal();};
+        const started=s.deadline!=null||s.log.length||s.done||s.left!==s.seconds*1000;
+        const replace=()=>started?openConfirmModal('Заменить параметры сеанса?','Навеска, температура и время проливов изменятся на вариант «'+Clay180.LABEL+'». Уже пройденное время и записанные проливы сохранятся.',put):put();
+        if(clayPlan.status==='conditional')openConfirmModal('Подтвердите тип и формат',clayPlan.notes.slice(0,-1).join(' '),replace);
+        else replace();
       };
       for(const [input,key] of [['grams','dose'],['temp','temp'],['manual','manual'],['vessel-sel','vessel']]){
         field(input).oninput=e=>{if(e.target.validity.valid){s[key]=e.target.value;storeSession();}};

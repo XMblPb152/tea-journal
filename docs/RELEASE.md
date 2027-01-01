@@ -9,11 +9,13 @@ PROD: https://dyadya-serezha-tea.pplx.app/ (статический сайт Perp
    `for f in *.js *.cjs personal/*.js scripts/*.cjs; do node --check "$f"; done`,
    `node scripts/assets.cjs`, `npm test`, `npm run test:browser` при запущенном сайте
    (`python3 -m http.server 8173`; другой порт передаётся через `JOURNAL_URL`).
-3. Ручная проверка на ширине 375 и 1280 px: все разделы, карточки чая, офлайн.
+3. Ручная проверка на ширине 375 и 1280 px: все разделы, карточки чая, офлайн. Новые файлы данных
+   добавляются в список офлайн-кеша `scripts/assets.cjs`.
 4. PR в main. Слияние только после зелёных проверок journal, storage и browser и одобрения владельца.
    С 01.01.2027 эти три проверки обязательны в защите ветки main; принудительная перезапись
    и удаление main запрещены.
 5. dev выравнивается по main (`git push origin origin/main:dev`), GitHub Pages обновляет DEV.
+   Если в dev есть свои коммиты (например, подготовленные данные), main вливается в dev обычным слиянием.
 6. Сборка: `bash scripts/package-release.sh origin/main ../tea-releases`. В архив входят только
    статические файлы из Git и `SHA256SUMS`. Записи браузера, фото и тестовые файлы не входят.
 7. Архив распаковывается в каталог сборки PROD, `sha256sum -c SHA256SUMS`, затем публикация

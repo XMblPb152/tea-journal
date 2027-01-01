@@ -1639,3 +1639,18 @@ button:disabled {
     grid-template-columns: 1fr;
   }
 }
+.clay-card {padding:var(--space-4);display:grid;gap:var(--space-2)}
+.clay-card .clay-caution {margin:0;font-weight:600;color:var(--color-gold)}
+.clay-params {margin:0;font-size:var(--text-sm)}
+.clay-params div {display:grid;grid-template-columns:minmax(90px,30%) 1fr;gap:12px;padding:6px 0;border-bottom:1px solid var(--color-border)}
+.clay-params dt {color:var(--color-text-muted)}
+.clay-params dd {margin:0;overflow-wrap:anywhere}
+.clay-steep {display:inline-block;margin:0 6px 4px 0;white-space:nowrap}
+.clay-notes {margin:0;padding-left:1.2em;font-size:var(--text-xs);color:var(--color-text-muted);display:grid;gap:4px}
+.clay-sources {margin:0;font-size:var(--text-xs);overflow-wrap:anywhere}
+.clay-sources a {color:var(--color-gold);text-decoration:underline}
+.clay-confirm {display:flex;gap:8px;align-items:flex-start;font-size:var(--text-sm)}
+.clay-confirm input {margin-top:3px;flex:none}
+.clay-warn {margin:0}
+.clay-preset {margin:0}
+#clay-start:disabled {opacity:.55;cursor:not-allowed}
