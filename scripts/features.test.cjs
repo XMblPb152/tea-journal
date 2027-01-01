@@ -77,6 +77,9 @@ async function run(){
     assert.match(passport,/Цзинмай, Пуэр, Юньнань \(по открытым источникам\)/);
     assert.match(await q.innerText('#modal-body .cover-credit'),/Сушка чайного листа в Цзинмае/);
     await q.click('#modal-close');
+    // Region analytics groups by place, without the source note.
+    await nav(q,'mytea');await q.click('[data-subtab=analytics]');await q.selectOption('#metric','region');
+    assert.doesNotMatch(await q.innerText('#metric-content'),/по открытым источникам/);
     await q.close();
   }
   await nav(p,'map');

@@ -2063,7 +2063,7 @@
     metric.onchange=()=>{
       const tea=r=>app.teaById.get(r.teaId);
       const getters={
-        type:r=>tea(r)?.broadType,region:r=>tea(r)?.info?.region,month:r=>r.date?.slice(0,7),
+        type:r=>tea(r)?.broadType,region:r=>tea(r)?.info?.region?.replace(/ \(по открытым источникам\)$/,''),month:r=>r.date?.slice(0,7),
         rating:r=>stars(r.rating)?r.rating+' / 5':'Без оценки',tea:r=>tea(r)?.name||r.tea,
         batch:r=>{
           const b=batches.find(b=>b.batchId===r.batchId);
