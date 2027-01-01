@@ -2679,6 +2679,14 @@
     modalBody.querySelector('#tm-log').textContent=s.log.length?s.log.map(x=>(x.step?'№'+x.step:'Промывка')+': '+x.seconds+' с').join(' · '):'Каждый пролив запускается вручную';
   }
   function storeSession(){persist();refreshSession();}
+  // New sessions start with the 180 ml clay pot recipe by the owner's decision (3.12.0).
+  // Conditional teas need confirmation before the first start; unresolved and manual teas use the type picker.
+  function clayDefault(s){
+    const plan=s.teaId?Clay180.plan(s.teaId,app.teaById.get(s.teaId)?.name||''):{status:'none'};
+    if(!plan.profile)return;
+    Clay180.apply(s,Clay180.recipe(plan.profile),Date.now());
+    if(plan.status==='conditional')s.needsConfirm=true;
+  }
   function openTimerModal(id='',recipe=null,replace=false){
     const current=saved.session;
     if(!replace&&current&&((id&&id!==current.teaId)||recipe)){
@@ -2691,8 +2699,10 @@
       temp:recipe?.temp||95, times:recipe?.times||[], recipeId:recipe?.id||'',started:new Date().toISOString()
     };
     if(s!==current&&recipe?.preset)Clay180.apply(s,recipe,Date.now());
+    else if(s!==current&&!recipe)clayDefault(s);
     saved.session=s;
     const clayPlan=s.teaId?Clay180.plan(s.teaId,app.teaById.get(s.teaId)?.name||''):{status:'none'};
+    const typeChoice=Clay180.ready&&(!s.teaId||clayPlan.status==='unresolved');
     const clayProfile=clayPlan.profile&&Clay180.recipe(clayPlan.profile).preset!==s.preset?clayPlan.profile:null;
     openModal('Режим чаепития',body=>{
       const field=q=>body.querySelector('#tm-'+q);
@@ -2705,6 +2715,9 @@
         <label class="form-group">Навеска, г<input class="input" type="number" min="0.1" step="0.1" max="100" required id="tm-grams" value="${esc(s.dose)}"></label>
         <label class="form-group">Температура, °C<input class="input" type="number" min="60" max="100" required id="tm-temp" value="${esc(s.temp)}"></label></div>
         ${s.preset?`<p class="tea-card-cat clay-preset" id="tm-preset">Вариант: ${esc(s.preset)}. ${esc(Clay180.CAUTION)}.</p>`:''}
+        ${typeChoice?`<label class="form-group">Тип чая для рецепта 180 мл<select id="tm-type" class="select"><option value="">Без рецепта, ручные параметры</option>
+          ${Clay180.choices().map(c=>`<option value="${esc(c.key)}" ${c.key===s.profileKey?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>`:''}
+        ${s.needsConfirm?`<div class="alert-box clay-warn" id="tm-clay-warn">${esc(clayPlan.notes?.slice(0,-1).join(' ')||'Подтвердите тип и формат.')}</div>`:''}
         ${clayProfile?`<button type="button" class="btn-secondary btn-sm" id="tm-clay">Подставить: ${esc(Clay180.LABEL)}</button>`:''}
         ${clayPlan.status==='error'?`<p class="tea-card-cat" id="tm-clay-error">${esc(clayPlan.message)}</p>`:''}
         <div class="timer-dial"><div class="timer-steep" id="tm-steep-lbl"></div><div class="timer-clock" id="tm-clock"></div>
@@ -2720,14 +2733,25 @@
       field('tea-sel').onchange=e=>{
         const next=e.target.value;
         e.target.value=s.teaId;
-        const change=()=>{s.teaId=next;s.manual='';s.recipeId='';s.times=[];delete s.preset;s.log=[];s.step=0;s.seconds=8;s.left=8000;s.deadline=null;s.done=false;openTimerModal();};
+        const change=()=>{s.teaId=next;s.manual='';s.recipeId='';s.times=[];delete s.preset;delete s.profileKey;delete s.needsConfirm;s.log=[];s.step=0;s.seconds=8;s.left=8000;s.deadline=null;s.done=false;clayDefault(s);openTimerModal();};
         if(s.deadline||s.log.length||s.done||s.left!==s.seconds*1000)
           openConfirmModal('Сменить чай?','Таймер и этапы текущего чаепития будут сброшены.',change);
         else change();
       };
+      if(field('type'))field('type').onchange=e=>{
+        const key=e.target.value;e.target.value=s.profileKey||'';
+        const put=()=>{
+          if(key)Clay180.apply(s,Clay180.recipe(Clay180.profile(key)),Date.now());
+          else {delete s.preset;s.profileKey='';}
+          storeSession();openTimerModal();
+        };
+        const started=s.deadline!=null||s.log.length||s.done||s.left!==s.seconds*1000;
+        if(started&&key)openConfirmModal('Заменить параметры сеанса?','Навеска, температура и время проливов изменятся на общий рецепт «'+Clay180.LABEL+'». Уже пройденное время и записанные проливы сохранятся.',put);
+        else put();
+      };
       if(field('clay'))field('clay').onclick=()=>{
         const r=Clay180.recipe(clayProfile);
-        const put=()=>{Clay180.apply(s,r,Date.now());storeSession();openTimerModal();};
+        const put=()=>{Clay180.apply(s,r,Date.now());delete s.needsConfirm;storeSession();openTimerModal();};
         const started=s.deadline!=null||s.log.length||s.done||s.left!==s.seconds*1000;
         const replace=()=>started?openConfirmModal('Заменить параметры сеанса?','Навеска, температура и время проливов изменятся на вариант «'+Clay180.LABEL+'». Уже пройденное время и записанные проливы сохранятся.',put):put();
         if(clayPlan.status==='conditional')openConfirmModal('Подтвердите тип и формат',clayPlan.notes.slice(0,-1).join(' '),replace);
@@ -2739,6 +2763,7 @@
       const valid=()=>field('grams').reportValidity()&&field('temp').reportValidity()&&(s.teaId||s.manual.trim()||toast('Укажи название чая'));
       field('start').onclick=()=>{
         if(!valid())return;
+        if(s.needsConfirm)return openConfirmModal('Подтвердите тип и формат',(clayPlan.notes||[]).slice(0,-1).join(' '),()=>{delete s.needsConfirm;storeSession();openTimerModal();});
         try{audioContext ||= new (window.AudioContext||window.webkitAudioContext)();audioContext.resume().catch(()=>{});}catch{}
         TeaCore.toggle(s,Date.now());storeSession();
       };
