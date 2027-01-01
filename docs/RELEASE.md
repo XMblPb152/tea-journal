@@ -11,6 +11,8 @@ PROD: https://dyadya-serezha-tea.pplx.app/ (статический сайт Perp
    (`python3 -m http.server 8173`; другой порт передаётся через `JOURNAL_URL`).
 3. Ручная проверка на ширине 375 и 1280 px: все разделы, карточки чая, офлайн.
 4. PR в main. Слияние только после зелёных проверок journal, storage и browser и одобрения владельца.
+   С 01.01.2027 эти три проверки обязательны в защите ветки main; принудительная перезапись
+   и удаление main запрещены.
 5. dev выравнивается по main (`git push origin origin/main:dev`), GitHub Pages обновляет DEV.
 6. Сборка: `bash scripts/package-release.sh origin/main ../tea-releases`. В архив входят только
    статические файлы из Git и `SHA256SUMS`. Записи браузера, фото и тестовые файлы не входят.
