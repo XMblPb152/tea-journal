@@ -8,6 +8,8 @@ const nav=(p,name)=>p.click('button[data-nav='+name+']:visible');
 const backup=p=>p.click('[title="Резервная копия"]');
 const answer=(p,name)=>p.getByRole('button',{name,exact:true}).last().click();
 const errors=[];
+const pick=async(p,id)=>{await p.click('[data-scope=all]');await p.click(`#tm-results [data-pick="${id}"]`);};
+const manual=p=>p.click('[data-scope=manual]');
 let browser;
 async function launch(width=375){
   const p=await browser.newPage({viewport:{width,height:830},locale:'ru-RU'});
@@ -121,7 +123,7 @@ async function run(){
     await q.click('#modal-close');
     // New sessions take the 180 ml recipe by default; conditional teas need confirmation before the first start.
     await q.click('#mini-session');await q.click('#tm-start');
-    await q.selectOption('#tm-tea-sel','tea_83d00c02-c0c5-4721-b8f9-6c0e55dd74ba');await answer(q,'Подтвердить');
+    await pick(q,'tea_83d00c02-c0c5-4721-b8f9-6c0e55dd74ba');await answer(q,'Подтвердить');
     s=(await data(q)).session;
     assert.equal(s.dose,5);assert.equal(s.temp,90);assert.equal(s.step,1);assert.equal(s.seconds,15);assert.ok(s.needsConfirm);
     assert.match(await q.innerText('#tm-preset'),/Красный чай/);assert.match(await q.innerText('#tm-clay-warn'),/Условное назначение/);
@@ -129,13 +131,14 @@ async function run(){
     assert.equal((await data(q)).session.deadline,null,'confirmation does not start the timer');
     await q.click('#tm-start');assert.ok((await data(q)).session.deadline);
     // Manual tea: the type picker gives the general recipe.
-    await q.selectOption('#tm-tea-sel','');await answer(q,'Подтвердить');
+    await manual(q);await answer(q,'Подтвердить');
     assert.equal((await data(q)).session.preset,undefined);
     await q.fill('#tm-manual','Подарок без этикетки');await q.selectOption('#tm-type','green');
     s=(await data(q)).session;assert.equal(s.temp,80);assert.equal(s.step,1);assert.equal(s.seconds,20);assert.equal(s.profileKey,'green');
     assert.equal(await q.inputValue('#tm-manual'),'Подарок без этикетки');
+    await q.selectOption('#tm-type','sheng');assert.equal(await q.innerText('#tm-clock'),'00:03','rinse returns after a type without it');
     // Unresolved: nothing by default, the same picker is offered.
-    await q.selectOption('#tm-tea-sel','tea_77291b64-ba23-4e25-8900-b54c7cbc1abe');
+    await pick(q,'tea_77291b64-ba23-4e25-8900-b54c7cbc1abe');
     s=(await data(q)).session;assert.equal(s.preset,undefined);assert.equal(s.seconds,8);
     assert.ok(await q.locator('#tm-type').count());
     await q.reload({waitUntil:'domcontentloaded'});await q.waitForSelector('#hero-open-map');
@@ -154,6 +157,59 @@ async function run(){
     assert.match(await f.innerText('#tm-clay-error'),/не загрузились/);
     await f.close();
     console.log('PASS 180 ml clay pot: card, explicit choice, conditional, unresolved, timer, no silent replace, load failure');
+  }
+  {
+    // Owner's path: new session, 180 ml pot, search by part of the name, recipe, parameters, close and reopen.
+    const q=await launch(),ses=async()=>(await data(q)).session;
+    await q.click('#hero-start-timer');
+    assert.equal(await q.inputValue('#tm-vessel-sel'),'Глиняный чайник 180 мл');
+    assert.ok(await q.isVisible('#tm-search'));assert.equal(await q.getAttribute('[data-scope=stock]','aria-pressed'),'true');
+    const stock=await q.locator('#tm-results [data-pick]').count();assert.ok(stock>0);
+    await q.click('[data-scope=all]');assert.equal(await q.locator('#tm-results [data-pick]').count(),124);
+    await q.fill('#tm-search','менхай 2018');
+    const names=await q.locator('#tm-results [data-pick]').allInnerTexts();
+    assert.ok(names.some(x=>/Мэнхай/.test(x))&&names.some(x=>/Менхай/.test(x)),'both spellings are found and stay separate');
+    await q.fill('#tm-search','нет такого чая');assert.match(await q.innerText('#tm-found'),/ничего не найдено/);
+    await q.click('[data-scope=stock]');await q.fill('#tm-search','цзиньм');
+    await q.locator('#tm-results [data-pick]').first().click();
+    assert.match(await q.innerText('#tm-tea-name'),/Цзиньм/);
+    await q.selectOption('#tm-recipe','');assert.equal((await ses()).times.length,0);
+    await q.selectOption('#tm-recipe','clay');
+    assert.equal(await q.inputValue('#tm-grams'),'5');assert.equal(await q.inputValue('#tm-temp'),'100');
+    assert.equal(await q.innerText('#tm-clock'),'00:05');assert.match(await q.innerText('#tm-preset'),/10, 10, 15, 20, 30, 45, 60, 90/);
+    const before=await ses();
+    await q.click('#modal-close');await q.reload({waitUntil:'domcontentloaded'});await q.click('#mini-session');
+    assert.deepEqual(await ses(),before);assert.equal(await q.inputValue('#tm-recipe'),'clay');
+    assert.match(await q.innerText('#tm-resumed'),/сохранённый сеанс/);
+    // Own edits survive a tea change and are replaced only with consent.
+    await q.fill('#tm-grams','6.5');
+    await pick(q,'tea_5fab8f2b-5a9a-4ce7-b251-9bded4c6f229');assert.equal(await q.inputValue('#tm-grams'),'6.5');
+    await q.selectOption('#tm-recipe','clay');await q.getByText('Заменить параметры сеанса?').waitFor();await answer(q,'Отмена');
+    assert.equal(await q.inputValue('#tm-grams'),'6.5');
+    // Vessel: an explicit choice is remembered across sessions, reloads and settings, and no recipe overrides it.
+    await q.selectOption('#tm-vessel-sel','Типод 500 мл');
+    await q.click('#tm-stop');await answer(q,'Подтвердить');await q.reload({waitUntil:'domcontentloaded'});
+    await nav(q,'mytea');await q.click('#open-settings');await q.click('#settings-form button');
+    assert.equal((await data(q)).preferences.vessel,'Типод 500 мл');
+    await nav(q,'journal');await q.click('#hero-start-timer');
+    assert.equal(await q.inputValue('#tm-vessel-sel'),'Типод 500 мл');assert.equal((await ses()).preset,undefined);
+    await pick(q,'tea_5fab8f2b-5a9a-4ce7-b251-9bded4c6f229');assert.equal(await q.inputValue('#tm-vessel-sel'),'Типод 500 мл');
+    // A running session is not reset by reopening; a cancelled tea change returns to it.
+    await q.click('#tm-start');const run=await ses();await q.click('#tm-mini');await q.reload({waitUntil:'domcontentloaded'});await q.click('#mini-session');
+    assert.equal((await ses()).deadline,run.deadline);assert.equal((await ses()).vessel,'Типод 500 мл');
+    await pick(q,'tea_83d00c02-c0c5-4721-b8f9-6c0e55dd74ba');await answer(q,'Отмена');
+    assert.equal((await ses()).teaId,run.teaId);assert.ok(await q.isVisible('#tm-clock'));
+    // A session left by 3.10 keeps its gaiwan, says so, and a new one starts with the 180 ml pot.
+    const o=await launch();await o.click('#hero-start-timer');
+    await o.click('#tm-mini');
+    await o.evaluate(k=>{const d=JSON.parse(localStorage.getItem(k));Object.assign(d.session,{vessel:'Гайвань 100 мл',dose:7,temp:95,step:0,seconds:8,left:8000,times:[],started:'2026-12-31T20:00:00.000Z'});
+      for(const x of ['preset','profileKey'])delete d.session[x];window.addEventListener('pagehide',()=>localStorage.setItem(k,JSON.stringify(d)));},key);
+    await o.reload({waitUntil:'domcontentloaded'});await o.click('#mini-session');
+    assert.equal(await o.inputValue('#tm-vessel-sel'),'Гайвань 100 мл');
+    await o.click('#tm-new');assert.equal(await o.inputValue('#tm-vessel-sel'),'Глиняный чайник 180 мл');
+    assert.equal(await o.locator('#tm-resumed').count(),0);
+    await o.close();await q.close();
+    console.log('PASS timer: tea search, scopes, 180 ml default, remembered vessel, own edits, running and old sessions kept');
   }
   const cards=p.locator('#view-map [data-open-tea]');
   assert.equal(await cards.count(),17);
@@ -270,7 +326,7 @@ async function run(){
   await p.waitForFunction(()=>document.querySelector('#view-map [data-cover][src^="illustrations/review-"]')?.naturalWidth===320);
   console.log('PASS both archived tea covers, candidate excluded, confirmed cover priority, revoke, isolation and offline reload');
   await nav(p,'journal');
-  await p.click('#hero-start-timer');await p.selectOption('#tm-tea-sel','');
+  await p.click('#hero-start-timer');await manual(p);
   await p.fill('#tm-manual','Offline test');await p.click('#tm-start');await p.click('#tm-finish');
   await p.click('#tasting-form [type=submit]');await backup(p);
   const file=JSON.parse(await save(p,'#journal-export'));

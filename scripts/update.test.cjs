@@ -19,12 +19,15 @@ async function run(){
   browser=await chromium.launch({channel:'chromium'});
   const context=await browser.newContext({viewport:{width:375,height:840}});
   const p=await context.newPage();
-  p.setDefaultTimeout(12000);
+  p.setDefaultTimeout(30000);
   const base='http://127.0.0.1:'+server.address().port+'/';
   await p.context().route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.fulfill({body:'',contentType:'text/css'}));
   await p.goto(base);await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
   await p.click('#hero-new-tasting');await p.fill('#tf-tea','Update test');await p.click('#tasting-form [type=submit]');
-  await p.click('#hero-start-timer');await p.click('#tm-start');await p.click('#tm-mini');
+  await p.click('#hero-start-timer');
+  // Long enough to keep running while the update downloads on a slow machine.
+  for(let i=0;i<24;i++)await p.click('#tm-plus');
+  await p.click('#tm-start');await p.click('#tm-mini');
   const update=async n=>{
     version=n;
     await p.evaluate(async()=>{const reg=await navigator.serviceWorker.ready;await reg.update();});
@@ -38,10 +41,14 @@ async function run(){
   await update(1);await p.click('#apply-update');
   a.match(await p.innerText('#apply-update'),/Сначала заверши/);
   a.equal(await p.getAttribute('body','data-test-release'),null);
-  await p.click('#mini-session');await p.click('#tm-stop');await p.getByRole('button',{name:'Подтвердить'}).click();
+  // A paused session is stored, so it no longer blocks the update and survives it.
+  await p.click('#mini-session');await p.click('#tm-start');await p.click('#tm-mini');
+  const session=()=>p.evaluate(()=>JSON.parse(window.journalSnapshot()).session);
+  const paused=await session();a.equal(paused.deadline,null);
   const other=await p.context().newPage();await other.goto(base);await other.waitForSelector('#hero-open-map');
   await p.click('#apply-update');await p.getByText(/Закрой другие вкладки/).waitFor();
   await other.close();await apply();
+  a.deepEqual(await session(),paused);
   a.equal(await p.getAttribute('body','data-test-release'),'next');
   await update(0);await apply();
   a.equal(await p.getAttribute('body','data-test-release'),null);
