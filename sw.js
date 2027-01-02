@@ -1,10 +1,10 @@
 'use strict';
 const release={
-  "version": "cdd18330a7d6e0ad",
+  "version": "d2a7d5818ec518e5",
   "files": [
     [
       "index.html",
-      "63a8011e859978be5b16639a6ea1e41bae55d9c5d486d5684eef8921d7da96f3"
+      "5e20d05b811d4fea02ef5d943aee9e0d76835f97e83185d039ac1628c9867a7b"
     ],
     [
       "avatar.webp",
@@ -71,8 +71,8 @@ const release={
       "e0e9a7fdac38490e169317993b0964daf9d5e95d1dd742bdfd62fec9f0ffb30d"
     ],
     [
-      "tea-offline.js?v=77ff31038c90",
-      "77ff31038c90264999a3e1f23049bc4b983be77042ff3371f51c3b49ab61a736"
+      "tea-offline.js?v=b0cf461eda05",
+      "b0cf461eda05451cc50159cd1d24a94a6d968d3ad38796f4fbfd41bf26db3d1c"
     ],
     [
       "tea-clay180.js?v=e71f4bee616e",
@@ -619,21 +619,30 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
     if(actual!==hash)throw Error('Сборка обновляется, не смешиваем версии');
     await cache.put(href,res);
   }));
+  // Open pages keep running their own code; the next load or F5 gets this release.
+  await self.skipWaiting();
 })()));
-self.addEventListener('activate',event=>event.waitUntil((async()=>{
+const ours=()=>self.clients.matchAll({type:'window',includeUncontrolled:true})
+  .then(all=>all.filter(c=>c.url.startsWith(self.registration.scope)));
+const clean=async()=>{
   const keys=await caches.keys();
   await Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==cacheName).map(k=>caches.delete(k)));
+};
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+  // A page that is still loading may need scripts of the previous release.
+  if(!(await ours()).length)await clean();
   await self.clients.claim();
 })()));
 self.addEventListener('message',event=>{
-  if(event.data==='apply-update')event.waitUntil((async()=>{
-    const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
-    if(windows.filter(c=>c.url.startsWith(self.registration.scope)).length>1){
-      event.source?.postMessage('other-windows');return;
-    }
-    await self.skipWaiting();
-  })());
+  if(event.data==='loaded')event.waitUntil(ours().then(all=>all.length>1?undefined:clean()));
 });
+// Scripts and styles carry a content hash, so an older page finds exactly its own files.
+const previous=async href=>{
+  for(const key of await caches.keys())if(key.startsWith(prefix)&&key!==cacheName){
+    const hit=await (await caches.open(key)).match(href);
+    if(hit)return hit;
+  }
+};
 self.addEventListener('fetch',event=>{
   const r=event.request;
   if(r.method!=='GET')return;
@@ -641,6 +650,9 @@ self.addEventListener('fetch',event=>{
   if(path.origin!==self.location.origin)return;
   const navigation=r.mode==='navigate' && [url('./'),home].includes(path.origin+path.pathname);
   const href=navigation?home:r.url;
-  if(!urls.has(href))return;
+  if(!urls.has(href)){
+    if(path.searchParams.has('v'))event.respondWith(previous(href).then(hit=>hit||fetch(r)));
+    return;
+  }
   event.respondWith(caches.open(cacheName).then(async cache=>(await cache.match(href))||fetch(r)));
 });
