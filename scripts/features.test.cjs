@@ -222,6 +222,34 @@ async function run(){
     await o.click('#tm-new');if(await o.getByText('Отмена',{exact:true}).count())await answer(o,'Подтвердить');
     assert.equal(await o.inputValue('#tm-vessel-sel'),'Глиняный чайник 180 мл');
     await o.close();await q.close();
+    // Time steps of 1, 5 and 10 s, and the loud bowl by default.
+    const t=await browser.newPage({viewport:{width:360,height:800},locale:'ru-RU'});
+    await t.route('**/*',r=>new URL(r.request().url()).origin===new URL(url).origin?r.continue():r.fulfill({body:'',contentType:'text/css'}));
+    t.on('pageerror',e=>errors.push(e.message));
+    await t.addInitScript(()=>{window.played=[];const start=AudioBufferSourceNode.prototype.start;
+      AudioBufferSourceNode.prototype.start=function(...x){const d=this.buffer.getChannelData(0);let peak=0;for(const v of d)peak=Math.max(peak,Math.abs(v));window.played.push([this.buffer.duration,peak]);return start.apply(this,x);};});
+    await t.goto(url,{waitUntil:'domcontentloaded'});await t.click('#hero-start-timer');
+    const secs=async()=>(await data(t)).session.seconds,step=d=>t.click(`[data-step="${d}"]`),from=await secs();
+    for(const [d,sum] of [[10,10],[5,15],[1,16],[-1,15],[-5,10],[-10,0]]){await step(d);assert.equal(await secs(),from+sum);}
+    await step(-10);assert.equal(await secs(),1);assert.equal(await t.innerText('#tm-clock'),'00:01');
+    assert.ok(await t.evaluate(()=>[...document.querySelectorAll('[data-step]')].every(b=>b.getBoundingClientRect().height>=44&&b.scrollWidth<=b.clientWidth+1)));
+    assert.equal(await t.inputValue('#tm-sound'),'bowl');
+    await step(1);await t.click('#tm-start');await t.waitForFunction(()=>window.played.length===1);
+    const [length,peak]=(await t.evaluate(()=>window.played))[0];assert.ok(length>5&&peak>.7,'a long and loud bowl');
+    // After the end seconds can only be added, and the steeped time is kept.
+    await step(-1);assert.equal(await secs(),2);assert.equal((await data(t)).session.done,true);
+    await step(1);assert.deepEqual([(await data(t)).session.seconds,(await data(t)).session.left],[3,1000]);
+    // Five steeps give five signals, one each.
+    await t.click('#tm-start');await t.waitForFunction(()=>window.played.length===2);
+    for(let i=3;i<6;i++){await t.click('#tm-next');await t.waitForTimeout(300);await step(-10);await t.waitForFunction(n=>window.played.length===n,i);}
+    await t.waitForTimeout(600);assert.equal(await t.evaluate(()=>window.played.length),5);
+    await t.click('#tm-listen');await t.waitForFunction(()=>window.played.length===6);
+    await t.selectOption('#tm-sound','off');assert.ok(await t.isDisabled('#tm-listen'));
+    await t.click('#tm-next');await t.waitForTimeout(300);await step(-10);await t.waitForFunction(()=>/Готово/i.test(document.querySelector('#tm-steep-lbl').textContent));
+    await t.waitForTimeout(400);assert.equal(await t.evaluate(()=>window.played.length),6);
+    await t.click('#tm-mini');await t.reload({waitUntil:'domcontentloaded'});await t.click('#mini-session');
+    assert.equal(await t.inputValue('#tm-sound'),'off');await t.close();
+    console.log('PASS time steps 1, 5, 10 and the bowl: default, loud, once per steep, off is remembered');
     console.log('PASS timer: tea search, scopes, 180 ml default, remembered vessel, own edits, running and old sessions kept');
   }
   const cards=p.locator('#view-map [data-open-tea]');
