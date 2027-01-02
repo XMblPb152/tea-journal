@@ -16,6 +16,12 @@ const TeaCore=(()=>{
     return norm([t.name,t.displayName,t.category,t.broadType,t.description,t.history?.text,t.brewing?.steeps,
       t.info?.aliases?.join(' '),t.info?.region,t.info?.aroma].join(' ')).includes(norm(q));
   }
+  // Name search for the timer: every typed part must occur; «э» and «е» are equal, so Мэнхай finds Менхай too.
+  function byName(teas,q){
+    const loose=x=>norm(x).replace(/э/g,'е'),parts=loose(q).split(' ').filter(Boolean);
+    return teas.filter(t=>{const name=loose([t.displayName,t.name,...(t.info?.aliases||[])].join(' '));return parts.every(x=>name.includes(x));})
+      .sort((a,b)=>String(a.displayName||a.name).localeCompare(String(b.displayName||b.name),'ru'));
+  }
   function csv(cols,rows){
     const quote=v=>{
       const s=typeof v==='number'?String(v).replace('.',','):String(v??'');
@@ -45,6 +51,6 @@ const TeaCore=(()=>{
     if(s.deadline!=null){tick(s,now);s.deadline=null;}
     else {if(s.left<=0)s.left=s.seconds*1000;s.done=false;s.deadline=now+s.left;}
   }
-  return {matches,search,stock,stale,group,csv,tick,toggle};
+  return {matches,search,byName,stock,stale,group,csv,tick,toggle};
 })();
 if(typeof module!=='undefined')module.exports=TeaCore;

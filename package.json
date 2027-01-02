@@ -1,7 +1,7 @@
 {
   "name": "tea-journal",
   "private": true,
-  "version": "3.12.0",
+  "version": "3.13.0",
   "scripts": {
     "test": "node storage.test.cjs && node backup.test.cjs && node restore.test.cjs && node model.test.cjs && node scripts/core.test.cjs && node scripts/covers.test.cjs && node --test scripts/clay180.test.cjs",
     "test:browser": "node scripts/browser.test.cjs && node scripts/features.test.cjs && node scripts/update.test.cjs"

@@ -1,10 +1,10 @@
 'use strict';
 const release={
-  "version": "fcb146551f04d8c1",
+  "version": "cdd18330a7d6e0ad",
   "files": [
     [
       "index.html",
-      "12f20809ab1f65335c9a76a56024f86fd8a256af56bae57a629fbe254eb2676d"
+      "63a8011e859978be5b16639a6ea1e41bae55d9c5d486d5684eef8921d7da96f3"
     ],
     [
       "avatar.webp",
@@ -23,8 +23,8 @@ const release={
       "39550bfeacaef97a47d3645a2623531c2f81aeaf7a804bce999abd1a09c0b3e8"
     ],
     [
-      "styles.css?v=efe632a2cd69",
-      "efe632a2cd69e63359b27c2998447a1564ddbcad6a327828110b5f998e092677"
+      "styles.css?v=4246691fa064",
+      "4246691fa0649da77d73323ec748d202191c3b52e7e7df619b83850e142504a9"
     ],
     [
       "topbar-fix.css?v=aa7858c350f9",
@@ -75,16 +75,16 @@ const release={
       "77ff31038c90264999a3e1f23049bc4b983be77042ff3371f51c3b49ab61a736"
     ],
     [
-      "tea-clay180.js?v=e6659e782fa9",
-      "e6659e782fa99db59b279d9a142f8d47e47c8063f4108742a1253f0e1848d3c3"
+      "tea-clay180.js?v=e71f4bee616e",
+      "e71f4bee616e43a228f69c01b3282b1fc151b5025ea48afb0fa9a20f4b14b815"
     ],
     [
-      "tea-core.js?v=4c96e148d1c5",
-      "4c96e148d1c5f1fa63d11afb87df749de1c76f03bea4d1ab6388c747778bfb65"
+      "tea-core.js?v=d436837fd1aa",
+      "d436837fd1aa357e862deade2470ca4da815fb45f8637f313e37a39ac29f5751"
     ],
     [
-      "app.js?v=04fc851d8eff",
-      "04fc851d8eff4efe65024a34319b37e97dc7dda8a323ba9a96b5a4ef62efb05f"
+      "app.js?v=32a2b9d504a8",
+      "32a2b9d504a8ecc6fc49128c0989d3199883278fd970def232f09183d8783fa7"
     ],
     [
       "illustrations/review-tie-luo-han.webp",
