@@ -28,31 +28,40 @@ async function run(){
   // Long enough to keep running while the update downloads on a slow machine.
   for(let i=0;i<24;i++)await p.click('#tm-plus');
   await p.click('#tm-start');await p.click('#tm-mini');
-  const update=async n=>{
-    version=n;
-    await p.evaluate(async()=>{const reg=await navigator.serviceWorker.ready;await reg.update();});
-    await p.waitForSelector('#apply-update');
-  };
-  const apply=async()=>{
-    await Promise.all([p.waitForEvent('domcontentloaded'),p.click('#apply-update')]);
-    await p.waitForSelector('#hero-open-map');
-    a.equal(await p.evaluate(()=>JSON.parse(window.journalSnapshot()).userReviews[0].tea),'Update test');
-  };
-  await update(1);await p.click('#apply-update');
-  a.match(await p.innerText('#apply-update'),/Сначала заверши/);
-  a.equal(await p.getAttribute('body','data-test-release'),null);
-  // A paused session is stored, so it no longer blocks the update and survives it.
+  const snap=()=>p.evaluate(()=>JSON.parse(window.journalSnapshot()));
+  const release=(page=p)=>page.getAttribute('body','data-test-release');
+  const caches_=()=>p.evaluate(async()=>(await caches.keys()).filter(k=>k.startsWith('tea-shell:')).length);
+  const settled=async()=>{for(let i=0;i<100&&await caches_()!==1;i++)await p.waitForTimeout(100);a.equal(await caches_(),1);};
+  const check=()=>p.evaluate(async()=>{const reg=await navigator.serviceWorker.ready;await reg.update();});
+  // A running timer is not interrupted: the page stays, only a button appears.
+  await p.evaluate(()=>{window.sameDocument=true;});
+  const running=(await snap()).session;a.ok(running.deadline);
+  version=1;await check();await p.waitForSelector('#apply-update');
+  await p.click('#apply-update');a.match(await p.innerText('#apply-update'),/Обновится после таймера/);
+  a.equal(await p.evaluate(()=>window.sameDocument),true);a.equal(await release(),null);
+  // The open page still gets its own scripts from the previous cache.
+  a.equal(await caches_(),2);
+  // F5 opens the new release and the same timer goes on.
+  await p.reload();await p.waitForSelector('#hero-open-map');
+  a.equal(await release(),'next');
+  const after=await snap();a.deepEqual({...after.session,left:0},{...running,left:0});a.equal(after.userReviews[0].tea,'Update test');
+  await settled();
+  // Pause, then the button reloads at once. A second tab does not block it and keeps running.
   await p.click('#mini-session');await p.click('#tm-start');await p.click('#tm-mini');
-  const session=()=>p.evaluate(()=>JSON.parse(window.journalSnapshot()).session);
-  const paused=await session();a.equal(paused.deadline,null);
-  const other=await p.context().newPage();await other.goto(base);await other.waitForSelector('#hero-open-map');
-  await p.click('#apply-update');await p.getByText(/Закрой другие вкладки/).waitFor();
-  await other.close();await apply();
-  a.deepEqual(await session(),paused);
-  a.equal(await p.getAttribute('body','data-test-release'),'next');
-  await update(0);await apply();
-  a.equal(await p.getAttribute('body','data-test-release'),null);
-  a.equal(await p.evaluate(async()=>(await caches.keys()).filter(k=>k.startsWith('tea-shell:')).length),1);
-  console.log('PASS deferred update during timer and second tab, activation, rollback, journal retained');
+  const paused=(await snap()).session;a.equal(paused.deadline,null);
+  const other=await context.newPage();await other.goto(base);await other.waitForSelector('#hero-open-map');
+  await other.mouse.wheel(0,10);await other.evaluate(()=>{window.sameDocument=true;});
+  version=0;await check();await p.waitForSelector('#apply-update');
+  await Promise.all([p.waitForEvent('domcontentloaded'),p.click('#apply-update')]);await p.waitForSelector('#hero-open-map');
+  a.equal(await release(),null);a.deepEqual((await snap()).session,paused);
+  a.equal(await other.evaluate(()=>window.sameDocument),true);a.equal(await release(other),'next');
+  await other.close();await p.reload();await p.waitForSelector('#hero-open-map');await settled();
+  // Opening the journal is enough when nothing has been touched and no timer runs.
+  version=1;const opened=await context.newPage();await p.close();
+  await opened.goto(base);await opened.waitForSelector('body[data-test-release=next]');
+  await opened.waitForSelector('#hero-open-map');
+  const last=await opened.evaluate(()=>JSON.parse(window.journalSnapshot()));
+  a.deepEqual(last.session,paused);a.equal(last.userReviews[0].tea,'Update test');
+  console.log('PASS update: timer not interrupted, F5 and opening apply it, second tab kept, rollback, journal retained');
 }
 run().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await browser?.close();server.close();});

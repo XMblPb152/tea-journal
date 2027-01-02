@@ -1,6 +1,9 @@
 'use strict';
 const TeaOffline=(()=>{
-  let registration,installEvent,applying=false;
+  let registration,installEvent,touched=false;
+  const first='serviceWorker' in navigator?navigator.serviceWorker.controller:null;
+  for(const type of ['pointerdown','keydown','wheel','touchstart'])
+    window.addEventListener(type,()=>{touched=true;},{capture:true,passive:true});
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;});
   const state={text:'Загрузка офлайн-режима'};
   const refresh=message=>{
@@ -11,29 +14,29 @@ const TeaOffline=(()=>{
   async function enable(allowUpdate){
     if(!('serviceWorker' in navigator))return refresh('Установка недоступна в этом браузере.');
     if(new URLSearchParams(location.search).has('noWorker'))return refresh('Офлайн-режим пропущен.');
+    // The new release is already active: any reload opens it. Never reload under a running timer.
     const show=()=>{
-      if(!registration.waiting||document.getElementById('apply-update'))return;
+      if(document.getElementById('apply-update'))return;
       const button=document.createElement('button');
       button.id='apply-update';button.className='btn-secondary';button.textContent='Доступно обновление дневника';
       button.onclick=()=>{
-        if(!allowUpdate()){button.textContent='Сначала заверши чаепитие и сохрани изменения';return;}
-        applying=true;registration.waiting?.postMessage('apply-update');
+        if(!allowUpdate()){button.textContent='Обновится после таймера и сохранения или при перезагрузке страницы';return;}
+        location.reload();
       };
       document.querySelector('main').before(button);
     };
+    let known=first;
+    const changed=()=>{
+      const before=known;known=navigator.serviceWorker.controller;
+      if(!before||before===known)return;
+      if(!touched&&allowUpdate())location.reload();else show();
+    };
+    navigator.serviceWorker.addEventListener('controllerchange',changed);
+    changed();
     try{
       registration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
-      navigator.serviceWorker.addEventListener('controllerchange',()=>{if(applying)location.reload();});
-      navigator.serviceWorker.addEventListener('message',e=>{
-        if(e.data==='other-windows'){
-          applying=false;
-          const btn=document.getElementById('apply-update');
-          if(btn)btn.textContent='Закрой другие вкладки дневника и повтори';
-        }
-      });
-      const watch=()=>registration.installing?.addEventListener('statechange',()=>setTimeout(show,0));
-      registration.addEventListener('updatefound',watch);watch();show();
       await navigator.serviceWorker.ready;
+      navigator.serviceWorker.controller?.postMessage('loaded');
       refresh('Дневник и справочники доступны без сети.');
     }catch{refresh('Не удалось подготовить офлайн-режим. Проверь подключение.');}
   }
@@ -46,7 +49,7 @@ const TeaOffline=(()=>{
       else area.querySelector('p').textContent='Открой меню браузера и выбери «На экран Домой» или «Установить приложение». В Safari эта команда в меню «Поделиться».';
     };
     area.querySelector('#check-update').onclick=async()=>{
-      try{if(!registration)throw Error();await registration.update();refresh(registration.installing||registration.waiting?'Есть обновление. Закрой настройки для установки.':'Проверка выполнена.');}
+      try{if(!registration)throw Error();await registration.update();refresh(registration.installing||registration.waiting?'Есть обновление. Оно откроется после перезагрузки страницы.':'Проверка выполнена.');}
       catch{refresh('Проверка сейчас недоступна.');}
     };
     body.append(area);
