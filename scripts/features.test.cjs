@@ -103,7 +103,7 @@ async function run(){
     await q.click('#tm-next');assert.match(await q.innerText('#tm-steep-lbl'),/№ 1/i);
     // The next steep starts at once, without a separate start.
     let s=(await data(q)).session;assert.equal(s.seconds,10);assert.ok(s.deadline>Date.now());assert.equal(await q.innerText('#tm-start'),'Пауза');
-    const first=s.deadline;await q.waitForTimeout(1200);assert.match(await q.innerText('#tm-clock'),/00:0[1-9]/);
+    const first=s.deadline;await q.waitForFunction(()=>/00:0[1-9]/.test(document.querySelector('#tm-clock').textContent));
     await q.click('#tm-next');await q.click('#tm-next');
     s=(await data(q)).session;assert.equal(s.seconds,15);assert.ok(s.deadline>first);assert.equal(s.step,3);assert.deepEqual(s.times,[10,10,15,20,30,45,60,90]);assert.ok(s.deadline);
     // A running session is not replaced without confirmation; cancel keeps it.
