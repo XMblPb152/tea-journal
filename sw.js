@@ -1,10 +1,10 @@
 'use strict';
 const release={
-  "version": "d2a7d5818ec518e5",
+  "version": "f82416bfa9382555",
   "files": [
     [
       "index.html",
-      "5e20d05b811d4fea02ef5d943aee9e0d76835f97e83185d039ac1628c9867a7b"
+      "2481975a70a995ca7ff2688c2a5fcc06c91a7eb2bdf0184c9c7ca3c5b9820e81"
     ],
     [
       "avatar.webp",
@@ -83,8 +83,8 @@ const release={
       "d436837fd1aa357e862deade2470ca4da815fb45f8637f313e37a39ac29f5751"
     ],
     [
-      "app.js?v=32a2b9d504a8",
-      "32a2b9d504a8ecc6fc49128c0989d3199883278fd970def232f09183d8783fa7"
+      "app.js?v=3a5afdb5b8af",
+      "3a5afdb5b8af834169011f4ae85ed3f1b5fb85c7e5534837b1408d7c8b4fded3"
     ],
     [
       "illustrations/review-tie-luo-han.webp",

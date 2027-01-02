@@ -2677,7 +2677,7 @@
     el.textContent=clock(s.left);
     modalBody.querySelector('#tm-start').textContent=s.deadline?'Пауза':s.done?'Повторить':'Старт';
     modalBody.querySelector('#tm-steep-lbl').textContent=title+(s.done?' · Готово':'');
-    modalBody.querySelector('#tm-log').textContent=s.log.length?s.log.map(x=>(x.step?'№'+x.step:'Промывка')+': '+x.seconds+' с').join(' · '):'Каждый пролив запускается вручную';
+    modalBody.querySelector('#tm-log').textContent=s.log.length?s.log.map(x=>(x.step?'№'+x.step:'Промывка')+': '+x.seconds+' с').join(' · '):'«Следующий пролив» сразу запускает таймер';
   }
   function storeSession(){persist();refreshSession();}
   // New sessions start with the last vessel the owner picked, or the 180 ml clay pot.
@@ -2844,12 +2844,13 @@
         };
       }
       const valid=()=>field('grams').reportValidity()&&field('temp').reportValidity()&&(s.teaId||s.manual.trim()||toast('Укажи название чая'));
-      field('start').onclick=()=>{
-        if(!valid())return;
-        if(s.needsConfirm)return openConfirmModal('Подтвердите тип и формат',(clayPlan.notes||[]).slice(0,-1).join(' '),()=>{delete s.needsConfirm;storeSession();openTimerModal();},back);
+      const ready=()=>{
+        if(!valid())return false;
+        if(s.needsConfirm){openConfirmModal('Подтвердите тип и формат',(clayPlan.notes||[]).slice(0,-1).join(' '),()=>{delete s.needsConfirm;storeSession();openTimerModal();},back);return false;}
         try{audioContext ||= new (window.AudioContext||window.webkitAudioContext)();audioContext.resume().catch(()=>{});}catch{}
-        TeaCore.toggle(s,Date.now());storeSession();
+        return true;
       };
+      field('start').onclick=()=>{if(ready()){TeaCore.toggle(s,Date.now());storeSession();}};
       for(const [btn,delta] of [['minus',-5],['plus',5]]){
         field(btn).onclick=()=>{
           const next=Math.min(600,Math.max(1,s.seconds+delta));
@@ -2862,10 +2863,10 @@
       field('reset').onclick=()=>{s.deadline=null;s.done=false;s.left=s.seconds*1000;storeSession();};
       const stage=()=>({step:s.step,seconds:s.seconds,elapsed:Math.round((s.seconds*1000-s.left)/1000),done:s.done});
       field('next').onclick=()=>{
-        if(!valid())return;
+        if(!ready())return;
         TeaCore.tick(s,Date.now());s.log.push(stage());s.step++;
         s.seconds=s.times[s.step-1]||(s.step===1?10:Math.min(600,s.seconds+5));
-        field('reset').click();
+        s.deadline=null;s.left=s.seconds*1000;TeaCore.toggle(s,Date.now());storeSession();
       };
       if(field('save-recipe'))field('save-recipe').onclick=()=>{
         if(valid())recipeForm(s.teaId,null,{...s,times:[...s.log,stage()].filter(x=>x.step).map(x=>x.seconds)});
@@ -2873,7 +2874,7 @@
       field('finish').onclick=()=>{
         if(!valid())return;
         TeaCore.tick(s,Date.now());
-        const stages=s.left!==s.seconds*1000?[...s.log,stage()]:s.log;
+        const stages=stage().elapsed>0?[...s.log,stage()]:s.log;
         delete saved.session;
         openTastingModal({teaId:s.teaId,manual:s.manual,dose:s.dose,temp:s.temp,vessel:s.vessel,
           recipeId:s.recipeId,stages,started:s.started,fromSession:true,
