@@ -102,3 +102,13 @@ test('release archive contains every file of the offline cache',()=>{
   a.ok(cached.length>100);
   for(const file of cached)a.ok(listed.includes(file)||listed.includes(file.split('/')[0]),file);
 });
+
+test('type picker: 17 general recipes by profile key for manual and unresolved teas',()=>{
+  clay.use(data);
+  a.equal(clay.choices().length,17);
+  const r=clay.recipe(clay.profile('green'));a.equal(r.profileKey,'green');a.equal(r.temp,80);
+  const s=clay.apply({step:0,seconds:8,left:8000,deadline:null,done:false,log:[],times:[]},r,0);
+  a.equal(s.profileKey,'green');a.equal(s.step,1);a.equal(s.seconds,20);
+  a.equal(clay.profile('nope'),null);
+  clay.fail();a.deepEqual(clay.choices(),[]);clay.use(data);
+});

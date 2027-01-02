@@ -119,16 +119,27 @@ async function run(){
     await q.selectOption('#clay-manual','sheng');
     assert.match(await q.innerText('#tm-clay'),/Выбрано вручную: Шэн пуэр.*3 с, отдельно/s);
     await q.click('#modal-close');
-    // The timer offers the variant for its current tea and keeps elapsed time after confirmation.
+    // New sessions take the 180 ml recipe by default; conditional teas need confirmation before the first start.
     await q.click('#mini-session');await q.click('#tm-start');
     await q.selectOption('#tm-tea-sel','tea_83d00c02-c0c5-4721-b8f9-6c0e55dd74ba');await answer(q,'Подтвердить');
-    await q.click('#tm-start');await q.waitForTimeout(1200);await q.click('#tm-start');
-    await q.click('#tm-clay');await q.getByText('Подтвердите тип и формат').waitFor();await answer(q,'Подтвердить');
-    await q.getByText('Заменить параметры сеанса?').waitFor();await answer(q,'Подтвердить');
     s=(await data(q)).session;
-    assert.equal(s.dose,5);assert.equal(s.temp,90);assert.equal(s.step,0);assert.ok(s.left<s.seconds*1000,'elapsed kept');
+    assert.equal(s.dose,5);assert.equal(s.temp,90);assert.equal(s.step,1);assert.equal(s.seconds,15);assert.ok(s.needsConfirm);
+    assert.match(await q.innerText('#tm-preset'),/Красный чай/);assert.match(await q.innerText('#tm-clay-warn'),/Условное назначение/);
+    await q.click('#tm-start');await q.getByText('Подтвердите тип и формат').waitFor();await answer(q,'Подтвердить');
+    assert.equal((await data(q)).session.deadline,null,'confirmation does not start the timer');
+    await q.click('#tm-start');assert.ok((await data(q)).session.deadline);
+    // Manual tea: the type picker gives the general recipe.
+    await q.selectOption('#tm-tea-sel','');await answer(q,'Подтвердить');
+    assert.equal((await data(q)).session.preset,undefined);
+    await q.fill('#tm-manual','Подарок без этикетки');await q.selectOption('#tm-type','green');
+    s=(await data(q)).session;assert.equal(s.temp,80);assert.equal(s.step,1);assert.equal(s.seconds,20);assert.equal(s.profileKey,'green');
+    assert.equal(await q.inputValue('#tm-manual'),'Подарок без этикетки');
+    // Unresolved: nothing by default, the same picker is offered.
+    await q.selectOption('#tm-tea-sel','tea_77291b64-ba23-4e25-8900-b54c7cbc1abe');
+    s=(await data(q)).session;assert.equal(s.preset,undefined);assert.equal(s.seconds,8);
+    assert.ok(await q.locator('#tm-type').count());
     await q.reload({waitUntil:'domcontentloaded'});await q.waitForSelector('#hero-open-map');
-    assert.match((await data(q)).session.preset,/Красный чай/);
+    assert.equal((await data(q)).session.teaId,'tea_77291b64-ba23-4e25-8900-b54c7cbc1abe');
     await q.close();
     // A failed load keeps the app working with the old recipe and a clear message.
     const f=await browser.newPage({viewport:{width:375,height:830},locale:'ru-RU'});

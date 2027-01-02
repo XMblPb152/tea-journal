@@ -73,12 +73,12 @@ const Clay180=(()=>{
     return {status:conditional?'conditional':'profile',profile:profile(key),notes:notesFor(key,name,conditional)};
   }
   function recipe(p){
-    return {id:'',vessel:VESSEL,dose:p.dose,temp:p.temp,times:[...p.times],rinse:p.rinse,preset:LABEL+' · '+p.name};
+    return {id:'',vessel:VESSEL,dose:p.dose,temp:p.temp,times:[...p.times],rinse:p.rinse,preset:LABEL+' · '+p.name,profileKey:p.key};
   }
   // Applies a chosen recipe to a timer session. Elapsed time of the current steep is kept.
   function apply(s,r,now){
     const fresh=!s.log.length&&s.deadline==null&&!s.done&&s.left===s.seconds*1000;
-    s.vessel=r.vessel;s.dose=r.dose;s.temp=r.temp;s.times=[...r.times];s.recipeId=r.id||'';s.preset=r.preset;
+    s.vessel=r.vessel;s.dose=r.dose;s.temp=r.temp;s.times=[...r.times];s.recipeId=r.id||'';s.preset=r.preset;s.profileKey=r.profileKey||'';
     if(fresh&&s.step===0&&!r.rinse)s.step=1;
     const next=s.step===0?(r.rinse||s.seconds):(r.times[s.step-1]||s.seconds);
     const elapsed=s.seconds*1000-s.left;
@@ -87,7 +87,8 @@ const Clay180=(()=>{
     return s;
   }
   const sourceLabel=u=>{try{const x=new URL(u);return x.hostname.replace(/^www\./,'');}catch{return u;}};
-  return {LABEL,VESSEL,CAUTION,use,fail,plan,recipe,apply,sourceLabel,check,
+  const choices=()=>db?Object.keys(db.data.profiles).map(k=>({key:k,name:NAMES[k]||k})):[];
+  return {LABEL,VESSEL,CAUTION,use,fail,plan,recipe,apply,sourceLabel,check,profile,choices,
     get ready(){return !!db;},get guidance(){return db?db.data.guidance:[];}};
 })();
 if(typeof module!=='undefined')module.exports=Clay180;
