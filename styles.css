@@ -1453,6 +1453,12 @@ button:disabled {
 .timer-controls + .timer-controls {margin-top:12px}
 .timer-controls {flex-wrap:wrap}
 .timer-controls button {min-height:44px}
+#tm-start {min-width:160px;min-height:48px}
+.timer-steps {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;max-width:420px;margin:var(--space-4) auto 0}
+.timer-steps button {min-height:48px;padding:0;justify-content:center;font-variant-numeric:tabular-nums}
+.timer-sound {display:flex;align-items:flex-end;gap:var(--space-2)}
+.timer-sound label {flex:1;min-width:0}
+.timer-sound button {min-height:44px}
 
 .timer-steep {
   font-size: var(--text-xs);
