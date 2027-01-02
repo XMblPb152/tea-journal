@@ -11,7 +11,7 @@ if (html !== next) {
   else throw new Error('Обновите версии скриптов и стилей: node scripts/assets.cjs --write');
 }
 const template=fs.readFileSync('scripts/worker.template','utf8');
-const entries=['index.html','avatar.webp','app.webmanifest','icon-192.png','icon-512.png',
+const entries=['index.html','avatar.webp','app.webmanifest','icon-192.png','icon-512.png','singing-bowl.mp3',
   ...Array.from(next.matchAll(/(?:src|href)="([\w.-]+\.(?:css|js)\?v=[a-f0-9]+)"/g),m=>m[1]),
   ...fs.readdirSync('illustrations').sort().filter(x=>/^(?:tea-\d+|review-[a-z-]+|wm-[a-f0-9]{10})\.webp$/.test(x)).map(x=>'illustrations/'+x),
   'data/purchases.json','data/reviews.json','data/tea-histories.json','data/tea-brewing.json','data/tea-brewing-180ml.json',

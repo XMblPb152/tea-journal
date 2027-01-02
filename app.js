@@ -192,7 +192,7 @@
   const backdrop = document.getElementById('modal-backdrop');
   const modalTitle = document.getElementById('modal-title');
   const modalBody = document.getElementById('modal-body');
-  let audioContext,flushDraft;
+  let flushDraft;
 
   function openModal(title, renderFn) {
     flushDraft?.();flushDraft=null;
@@ -2641,21 +2641,9 @@
     });
   }
 
-  function playChime() {
-    try {
-      const ctx = audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(528, ctx.currentTime);
-      gain.gain.setValueAtTime(0.12, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.8);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.8);
-    } catch {}
-  }
+  const soundKind=()=>TeaSound.KINDS.some(([k])=>k===saved.preferences?.sound)?saved.preferences.sound:'bowl';
+  // After a reload the browser allows sound only after a touch, even if the timer is already running.
+  for(const type of ['pointerdown','keydown'])window.addEventListener(type,()=>{if(saved.session&&soundKind()!=='off')TeaSound.unlock();},{capture:true,passive:true});
 
   const mini=document.createElement('button');
   mini.type='button';mini.id='mini-session';mini.className='btn-primary';mini.hidden=true;
@@ -2668,7 +2656,9 @@
     mini.hidden=!s||(!backdrop.hidden&&!!modalBody.querySelector('#tm-clock'));
     if(!s)return;
     if(TeaCore.tick(s,Date.now())){
-      persist();playChime();toast('Время вышло. Слей настой.');
+      persist();toast('Время вышло. Слей настой.');
+      const kind=soundKind();
+      TeaSound.play(kind).then(x=>{if(!x&&kind!=='off')toast('Время вышло. Браузер не разрешил звук, нажми на страницу.');});
     }
     const title=s.step?'Пролив № '+s.step:'Промывка листа';
     mini.textContent=(app.teaById.get(s.teaId)?.name||s.manual||'Чаепитие')+' · '+clock(s.left)+(s.done?' · Готово':'');
@@ -2785,9 +2775,12 @@
         ${s.needsConfirm?`<div class="alert-box clay-warn" id="tm-clay-warn">${esc(clayPlan.notes?.slice(0,-1).join(' ')||'Подтвердите тип и формат.')}</div>`:''}
         ${clayPlan.status==='error'?`<p class="tea-card-cat" id="tm-clay-error">${esc(clayPlan.message)}</p>`:''}
         <div class="timer-dial"><div class="timer-steep" id="tm-steep-lbl"></div><div class="timer-clock" id="tm-clock"></div>
-        <div class="timer-controls"><button id="tm-minus" class="btn-secondary">−5 с</button><button id="tm-start" class="btn-gold">Старт</button><button id="tm-plus" class="btn-secondary">+5 с</button></div>
+        <div class="timer-steps" role="group" aria-label="Изменить время, секунды">${[-10,-5,-1,1,5,10].map(d=>`<button type="button" class="btn-secondary" data-step="${d}" ${d===-5?'id="tm-minus"':d===5?'id="tm-plus"':''} aria-label="${d<0?'Убавить':'Добавить'} ${Math.abs(d)} с">${d<0?'−':'+'}${Math.abs(d)}</button>`).join('')}</div>
+        <div class="timer-controls"><button id="tm-start" class="btn-gold">Старт</button></div>
         <div class="timer-controls"><button id="tm-reset" class="btn-secondary">Сброс</button><button id="tm-next" class="btn-secondary">Следующий пролив</button></div></div>
         <p class="tea-card-cat" id="tm-log"></p>
+        <div class="timer-sound"><label class="form-group">Сигнал<select id="tm-sound" class="select">${TeaSound.KINDS.map(([k,l])=>`<option value="${k}" ${k===soundKind()?'selected':''}>${l}</option>`).join('')}</select></label>
+        <button type="button" class="btn-secondary" id="tm-listen">Прослушать</button></div>
         <button class="btn-primary" id="tm-finish">Завершить и записать дегустацию</button>
         <div class="chip-row"><button class="btn-secondary" id="tm-mini">Свернуть</button>
         ${s.teaId?'<button class="btn-secondary" id="tm-save-recipe">Сохранить рецепт</button>':''}
@@ -2851,14 +2844,26 @@
       const ready=()=>{
         if(!valid())return false;
         if(s.needsConfirm){openConfirmModal('Подтвердите тип и формат',(clayPlan.notes||[]).slice(0,-1).join(' '),()=>{delete s.needsConfirm;storeSession();openTimerModal();},back);return false;}
-        try{audioContext ||= new (window.AudioContext||window.webkitAudioContext)();audioContext.resume().catch(()=>{});}catch{}
+        if(soundKind()!=='off')TeaSound.unlock();
         return true;
       };
       field('start').onclick=()=>{if(ready()){TeaCore.toggle(s,Date.now());storeSession();}};
-      for(const [btn,delta] of [['minus',-5],['plus',5]]){
-        field(btn).onclick=()=>{
-          const next=Math.min(600,Math.max(1,s.seconds+delta));
-          s.left=Math.max(1000,s.left+(next-s.seconds)*1000);
+      const listen=()=>TeaSound.play(soundKind()).then(x=>{if(!x)toast('Звук недоступен. Проверь громкость и разрешение звука в браузере.');});
+      field('listen').disabled=soundKind()==='off';
+      field('listen').onclick=listen;
+      field('sound').onchange=e=>{
+        saved.preferences={days:30,low:14,...saved.preferences,sound:e.target.value};
+        persist();field('listen').disabled=e.target.value==='off';
+        if(e.target.value==='off')TeaSound.stop();else listen();
+      };
+      for(const btn of body.querySelectorAll('[data-step]')){
+        const delta=Number(btn.dataset.step);
+        btn.onclick=()=>{
+          if(s.done&&delta<0)return toast('Время уже вышло. Можно добавить секунды или начать следующий пролив.');
+          // Time already steeped stays as it is: only the rest gets shorter or longer, at least one second.
+          const left=s.deadline?Math.max(0,s.deadline-Date.now()):s.left,past=s.seconds*1000-left;
+          const next=Math.min(600,Math.max(Math.ceil((past+1000)/1000),s.seconds+delta));
+          s.left=next*1000-past;
           s.edited=true;field('edited').hidden=false;
           s.seconds=next;s.done=false;if(s.deadline)s.deadline=Date.now()+s.left;
           storeSession();

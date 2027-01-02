@@ -10,7 +10,7 @@ const types={js:'text/javascript',css:'text/css',html:'text/html',json:'applicat
 let browser,version=0,broken='';
 const server=http.createServer((req,res)=>{
   const file=new URL(req.url,'http://localhost/').pathname.slice(1)||'index.html';
-  if(!/^(?:(?:illustrations|data)\/)?[a-zA-Z0-9-]+\.[a-z]+$/.test(file)||!fs.existsSync(file)){
+  if(!/^(?:(?:illustrations|data)\/)?[a-zA-Z0-9-]+\.[a-z0-9]+$/.test(file)||!fs.existsSync(file)){
     res.writeHead(404);res.end();return;
   }
   if(file===broken){res.writeHead(503);res.end();return;}
