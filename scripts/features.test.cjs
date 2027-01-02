@@ -100,10 +100,12 @@ async function run(){
     assert.equal(await q.inputValue('#tm-vessel-sel'),'Глиняный чайник 180 мл');
     assert.equal(await q.innerText('#tm-clock'),'00:05');assert.match(await q.innerText('#tm-steep-lbl'),/Промывка/i);
     assert.match(await q.innerText('#tm-preset'),/Глиняный чайник · 180 мл · Шу пуэр/);
-    await q.click('#tm-next');assert.equal(await q.innerText('#tm-clock'),'00:10');assert.match(await q.innerText('#tm-steep-lbl'),/№ 1/i);
-    await q.click('#tm-next');await q.click('#tm-next');assert.equal(await q.innerText('#tm-clock'),'00:15');
-    await q.click('#tm-start');
-    let s=(await data(q)).session;assert.equal(s.step,3);assert.deepEqual(s.times,[10,10,15,20,30,45,60,90]);assert.ok(s.deadline);
+    await q.click('#tm-next');assert.match(await q.innerText('#tm-steep-lbl'),/№ 1/i);
+    // The next steep starts at once, without a separate start.
+    let s=(await data(q)).session;assert.equal(s.seconds,10);assert.ok(s.deadline>Date.now());assert.equal(await q.innerText('#tm-start'),'Пауза');
+    const first=s.deadline;await q.waitForTimeout(1200);assert.match(await q.innerText('#tm-clock'),/00:0[1-9]/);
+    await q.click('#tm-next');await q.click('#tm-next');
+    s=(await data(q)).session;assert.equal(s.seconds,15);assert.ok(s.deadline>first);assert.equal(s.step,3);assert.deepEqual(s.times,[10,10,15,20,30,45,60,90]);assert.ok(s.deadline);
     // A running session is not replaced without confirmation; cancel keeps it.
     await q.click('#tm-mini');await open('tea_5fab8f2b-5a9a-4ce7-b251-9bded4c6f229');await q.click('#clay-start');
     await q.getByText('Начать новое чаепитие?').waitFor();await answer(q,'Отмена');
@@ -270,8 +272,8 @@ async function run(){
   await p.fill('#recipe-form [name=times]','18, 26');await p.click('#recipe-form button');
   await p.click('[data-edit-recipe]');await p.fill('#recipe-form [name=title]','Revised');await p.click('#recipe-form button');
   await p.click('[data-start-recipe]');await p.click('#tm-next');
-  assert.equal(await p.innerText('#tm-clock'),'00:18');
-  await p.click('#tm-start');await p.click('#tm-mini');await p.waitForSelector('#mini-session');
+  {const s=(await data(p)).session;assert.equal(s.seconds,18);assert.ok(s.deadline);}
+  await p.click('#tm-mini');await p.waitForSelector('#mini-session');
   await nav(p,'journal');await p.reload({waitUntil:'domcontentloaded'});await p.click('#mini-session');
   assert.equal(await p.inputValue('#tm-vessel-sel'),'Small');
   assert.equal(await p.innerText('#tm-start'),'Пауза');
