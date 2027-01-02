@@ -79,7 +79,7 @@ const Clay180=(()=>{
   function apply(s,r,now){
     const fresh=!s.log.length&&s.deadline==null&&!s.done&&s.left===s.seconds*1000;
     s.vessel=r.vessel;s.dose=r.dose;s.temp=r.temp;s.times=[...r.times];s.recipeId=r.id||'';s.preset=r.preset;s.profileKey=r.profileKey||'';
-    if(fresh&&s.step===0&&!r.rinse)s.step=1;
+    if(fresh&&s.step<=1)s.step=r.rinse?0:1;
     const next=s.step===0?(r.rinse||s.seconds):(r.times[s.step-1]||s.seconds);
     const elapsed=s.seconds*1000-s.left;
     s.seconds=next;s.left=Math.max(1000,next*1000-elapsed);

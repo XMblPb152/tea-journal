@@ -1654,3 +1654,15 @@ button:disabled {
 .clay-warn {margin:0}
 .clay-preset {margin:0}
 #clay-start:disabled {opacity:.55;cursor:not-allowed}
+
+.tea-pick {display:grid;gap:var(--space-2)}
+.tea-pick>* {margin:0}
+.tea-pick-now {display:grid;gap:2px}
+.tea-pick-now strong {font-size:1.1rem;overflow-wrap:anywhere}
+.tea-pick-list {max-height:216px;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--color-border);border-radius:12px}
+.tea-pick-item {display:grid;gap:2px;width:100%;min-height:48px;padding:8px 12px;text-align:left;color:var(--color-text);background:transparent;border:0;border-bottom:1px solid var(--color-divider);overflow-wrap:anywhere}
+.tea-pick-item:last-child {border-bottom:0}
+.tea-pick-item small {color:var(--color-text-muted);font-size:var(--text-xs)}
+.tea-pick-item:hover,.tea-pick-item[aria-pressed="true"] {background:color-mix(in srgb,var(--color-gold) 16%,transparent)}
+.tea-pick [hidden],#tm-edited[hidden] {display:none}
+.session-note {display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:var(--text-sm);padding:10px 12px;border:1px solid var(--color-border);border-radius:12px}

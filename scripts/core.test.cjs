@@ -38,3 +38,9 @@ test('CSV quoting, formula protection and actual rating denominator',()=>{
   a.equal(csv,'\ufefftea;value\r\n"""one"";two\nthree";"\'  =1+1"\r\n"\'@test";"4,5"');
   a.deepEqual(core.group([{rating:4},{rating:5},{}],()=>'A'),[{key:'A',total:3,n:2,sum:9,mean:4.5}]);
 });
+test('timer name search: parts, case, э/е, aliases, no description matches',()=>{
+  const teas=[{name:'Менхай (2018)',displayName:'Менхай (2018)'},{name:'«Король» Мэнхай (2018)',displayName:'Король'},
+    {name:'Лун Цзин',displayName:'Лун Цзин',description:'пуэр',info:{aliases:['Колодец дракона']}}];
+  a.equal(core.byName(teas,' МЭНХ ').length,2);a.equal(core.byName(teas,'2018 король').length,1);
+  a.equal(core.byName(teas,'дракон').length,1);a.equal(core.byName(teas,'пуэр').length,0);a.equal(core.byName(teas,'').length,3);
+});
