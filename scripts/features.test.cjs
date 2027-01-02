@@ -201,15 +201,26 @@ async function run(){
     assert.equal((await ses()).deadline,run.deadline);assert.equal((await ses()).vessel,'Типод 500 мл');
     await pick(q,'tea_83d00c02-c0c5-4721-b8f9-6c0e55dd74ba');await answer(q,'Отмена');
     assert.equal((await ses()).teaId,run.teaId);assert.ok(await q.isVisible('#tm-clock'));
-    // A session left by 3.10 keeps its gaiwan, says so, and a new one starts with the 180 ml pot.
-    const o=await launch();await o.click('#hero-start-timer');
-    await o.click('#tm-mini');
-    await o.evaluate(k=>{const d=JSON.parse(localStorage.getItem(k));Object.assign(d.session,{vessel:'Гайвань 100 мл',dose:7,temp:95,step:0,seconds:8,left:8000,times:[],started:'2026-12-31T20:00:00.000Z'});
-      for(const x of ['preset','profileKey'])delete d.session[x];window.addEventListener('pagehide',()=>localStorage.setItem(k,JSON.stringify(d)));},key);
-    await o.reload({waitUntil:'domcontentloaded'});await o.click('#mini-session');
-    assert.equal(await o.inputValue('#tm-vessel-sel'),'Гайвань 100 мл');
-    await o.click('#tm-new');assert.equal(await o.inputValue('#tm-vessel-sel'),'Глиняный чайник 180 мл');
+    // An empty session left by an old release is not a choice: the 180 ml pot and its recipe replace it, the tea stays.
+    const o=await launch(),old=async change=>{
+      await o.evaluate(([k,change])=>{const d=JSON.parse(localStorage.getItem(k));
+        d.session={teaId:'tea_5fab8f2b-5a9a-4ce7-b251-9bded4c6f229',manual:'',step:0,seconds:8,left:8000,deadline:null,done:false,log:[],vessel:'Гайвань 100 мл',dose:7,temp:95,times:[],recipeId:'',started:'2026-12-31T20:00:00.000Z',...change};
+        window.addEventListener('pagehide',()=>localStorage.setItem(k,JSON.stringify(d)));},[key,change]);
+      await o.reload({waitUntil:'domcontentloaded'});await o.click('#mini-session');
+    };
+    await o.click('#hero-start-timer');await o.click('#tm-mini');await old({});
+    assert.equal(await o.inputValue('#tm-vessel-sel'),'Глиняный чайник 180 мл');
+    assert.equal(await o.inputValue('#tm-grams'),'5');assert.equal(await o.inputValue('#tm-temp'),'100');
     assert.equal(await o.locator('#tm-resumed').count(),0);
+    assert.equal((await data(o)).session.teaId,'tea_5fab8f2b-5a9a-4ce7-b251-9bded4c6f229');
+    // A changed or started one keeps its gaiwan and says so; a new one starts with the 180 ml pot.
+    for(const change of [{dose:6},{left:5000},{step:1,seconds:10,left:10000,log:[{step:0,seconds:8,elapsed:8}]}]){
+      await o.click('#tm-mini');await old(change);
+      assert.equal(await o.inputValue('#tm-vessel-sel'),'Гайвань 100 мл',JSON.stringify(change));
+      assert.match(await o.innerText('#tm-resumed'),/сохранённый сеанс/);
+    }
+    await o.click('#tm-new');if(await o.getByText('Отмена',{exact:true}).count())await answer(o,'Подтвердить');
+    assert.equal(await o.inputValue('#tm-vessel-sel'),'Глиняный чайник 180 мл');
     await o.close();await q.close();
     console.log('PASS timer: tea search, scopes, 180 ml default, remembered vessel, own edits, running and old sessions kept');
   }

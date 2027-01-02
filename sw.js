@@ -1,10 +1,10 @@
 'use strict';
 const release={
-  "version": "f82416bfa9382555",
+  "version": "5407338bf999701e",
   "files": [
     [
       "index.html",
-      "2481975a70a995ca7ff2688c2a5fcc06c91a7eb2bdf0184c9c7ca3c5b9820e81"
+      "63d9eebaec1dd04b26ffef7882b49bd6458af93cee4e3f08d36578e62b623bb0"
     ],
     [
       "avatar.webp",
@@ -71,8 +71,8 @@ const release={
       "e0e9a7fdac38490e169317993b0964daf9d5e95d1dd742bdfd62fec9f0ffb30d"
     ],
     [
-      "tea-offline.js?v=b0cf461eda05",
-      "b0cf461eda05451cc50159cd1d24a94a6d968d3ad38796f4fbfd41bf26db3d1c"
+      "tea-offline.js?v=f16c731732e1",
+      "f16c731732e1f98a552af08e92b7bcc83a01b9ef8941dbfb1698fe74204a44aa"
     ],
     [
       "tea-clay180.js?v=e71f4bee616e",
@@ -83,8 +83,8 @@ const release={
       "d436837fd1aa357e862deade2470ca4da815fb45f8637f313e37a39ac29f5751"
     ],
     [
-      "app.js?v=3a5afdb5b8af",
-      "3a5afdb5b8af834169011f4ae85ed3f1b5fb85c7e5534837b1408d7c8b4fded3"
+      "app.js?v=42ff20a470b2",
+      "42ff20a470b2eb24886b0dc2125d3fbc5f851668e3411681857a651493a9af34"
     ],
     [
       "illustrations/review-tie-luo-han.webp",
@@ -609,16 +609,25 @@ const cacheName=prefix+release.version;
 const url=path=>new URL(path,self.registration.scope).href;
 const urls=new Map(release.files.map(([path,hash])=>[url(path),hash]));
 const home=url('index.html');
-self.addEventListener('install',event=>event.waitUntil((async()=>{
+const shell=href=>href===home||/\.(?:js|css)\?v=/.test(href);
+const store=async href=>{
   const cache=await caches.open(cacheName);
-  await Promise.all([...urls].map(async ([href,hash])=>{
+  if(await cache.match(href))return;
+  for(let attempt=1;;attempt++)try{
     const res=await fetch(href,{cache:'reload',credentials:'omit'});
     if(!res.ok)throw Error('Не получен файл '+href);
     const digest=await crypto.subtle.digest('SHA-256',await res.clone().arrayBuffer());
     const actual=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
-    if(actual!==hash)throw Error('Сборка обновляется, не смешиваем версии');
-    await cache.put(href,res);
-  }));
+    if(actual!==urls.get(href))throw Error('Сборка обновляется, не смешиваем версии');
+    return await cache.put(href,res);
+  }catch(e){
+    if(attempt===3)throw e;
+    await new Promise(r=>setTimeout(r,attempt*500));
+  }
+};
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+  // Pages, scripts and styles must be complete. A missing picture must not hold back the release.
+  await Promise.all([...urls.keys()].map(href=>store(href).catch(e=>{if(shell(href))throw e;})));
   // Open pages keep running their own code; the next load or F5 gets this release.
   await self.skipWaiting();
 })()));
@@ -626,6 +635,8 @@ const ours=()=>self.clients.matchAll({type:'window',includeUncontrolled:true})
   .then(all=>all.filter(c=>c.url.startsWith(self.registration.scope)));
 const clean=async()=>{
   const keys=await caches.keys();
+  // Leave the cache of a release that is being installed or has already replaced this one.
+  if(self.registration.installing||self.registration.waiting||!['activating','activated'].includes(self.serviceWorker?.state))return;
   await Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==cacheName).map(k=>caches.delete(k)));
 };
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
@@ -634,7 +645,10 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
   await self.clients.claim();
 })()));
 self.addEventListener('message',event=>{
-  if(event.data==='loaded')event.waitUntil(ours().then(all=>all.length>1?undefined:clean()));
+  if(event.data==='loaded')event.waitUntil((async()=>{
+    if((await ours()).length<2)await clean();
+    await Promise.all([...urls.keys()].map(href=>store(href).catch(()=>{})));
+  })());
 });
 // Scripts and styles carry a content hash, so an older page finds exactly its own files.
 const previous=async href=>{
@@ -642,6 +656,16 @@ const previous=async href=>{
     const hit=await (await caches.open(key)).match(href);
     if(hit)return hit;
   }
+};
+// The published page wins, so a failed background install can never pin an old release.
+const page=async r=>{
+  const saved=async()=>(await (await caches.open(cacheName)).match(home))||fetch(r);
+  let timer;
+  const late=new Promise(resolve=>{timer=setTimeout(resolve,3000);});
+  const fresh=fetch(r,{cache:'no-store'}).then(res=>res.ok?res:undefined).catch(()=>{});
+  const res=await Promise.race([fresh,late]);
+  clearTimeout(timer);
+  return res||saved();
 };
 self.addEventListener('fetch',event=>{
   const r=event.request;
@@ -654,5 +678,6 @@ self.addEventListener('fetch',event=>{
     if(path.searchParams.has('v'))event.respondWith(previous(href).then(hit=>hit||fetch(r)));
     return;
   }
+  if(navigation){event.respondWith(page(r));return;}
   event.respondWith(caches.open(cacheName).then(async cache=>(await cache.match(href))||fetch(r)));
 });
