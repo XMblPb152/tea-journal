@@ -26,9 +26,17 @@ const TeaOffline=(()=>{
       document.querySelector('main').before(button);
     };
     let known=first;
-    const changed=()=>{
+    // The page may already come from the new release; then only its offline copy has changed.
+    const current=async()=>{
+      try{
+        const text=await (await fetch('index.html')).text();
+        const list=root=>[...root.querySelectorAll('script[src],link[rel=stylesheet]')].map(x=>x.getAttribute('src')||x.getAttribute('href')).join();
+        return list(new DOMParser().parseFromString(text,'text/html'))===list(document);
+      }catch{return false;}
+    };
+    const changed=async()=>{
       const before=known;known=navigator.serviceWorker.controller;
-      if(!before||before===known)return;
+      if(!before||before===known||await current())return;
       if(!touched&&allowUpdate())location.reload();else show();
     };
     navigator.serviceWorker.addEventListener('controllerchange',changed);

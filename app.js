@@ -1589,7 +1589,7 @@
       body.innerHTML=`<form class="form-stack" id="recipe-form">
        <label>Название<input class="input" name="title" required maxlength="100" value="${esc(r.name)}"></label>
        <label>Чай<select class="select" name="tea" required><option value="">Выбери чай</option>${app.teas.map(t=>`<option value="${esc(t.id)}" ${(r.teaId||teaId)===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select></label>
-       <label>Посуда<select class="select" name="vessel">${[...new Set([...vesselNames(),r.vessel].filter(Boolean))].map(v=>`<option ${v===r.vessel?'selected':''}>${esc(v)}</option>`).join('')}</select></label>
+       <label>Посуда<select class="select" name="vessel">${[...new Set([...vesselNames(),r.vessel].filter(Boolean))].map(v=>`<option ${v===(r.vessel||startVessel())?'selected':''}>${esc(v)}</option>`).join('')}</select></label>
        <div class="form-grid-2"><label>Навеска, г<input class="input" type="number" name="dose" min="0.1" step="0.1" max="100" required value="${esc(r.dose||7)}"></label>
        <label>Температура, °C<input class="input" type="number" name="temp" min="60" max="100" required value="${esc(r.temp||95)}"></label></div>
        <label>Проливы в секундах, без промывки<input class="input" name="times" required value="${esc(r.times?.join(', ')||'10, 15, 20')}"></label>
@@ -2694,6 +2694,9 @@
     Clay180.apply(s,Clay180.recipe(plan.profile),Date.now());
     if(plan.status==='conditional')s.needsConfirm=true;
   }
+  // Releases before 3.12 stored this session on mere opening, always with the gaiwan. Nothing in it was chosen.
+  const untouched=s=>s.vessel==='Гайвань 100 мл'&&saved.preferences?.vessel!==s.vessel&&!s.edited&&!s.manual&&!s.recipeId&&!s.profileKey&&
+    !s.log?.length&&!s.times?.length&&s.deadline==null&&!s.done&&s.step===0&&s.seconds===8&&s.left===8000&&Number(s.dose)===7&&Number(s.temp)===95;
   let teaPick={scope:'stock',query:'',open:true}, newSession='';
   function teaPicker(body,s,change){
     const search=body.querySelector('#tm-search'),list=body.querySelector('#tm-results'),found=body.querySelector('#tm-found');
@@ -2732,6 +2735,7 @@
     draw();
   }
   function openTimerModal(id='',recipe=null,replace=false){
+    if(saved.session&&untouched(saved.session)){id ||= saved.session.teaId;delete saved.session;}
     const current=saved.session;
     if(!replace&&current&&((id&&id!==current.teaId)||recipe)){
       return openConfirmModal('Начать новое чаепитие?','Текущий таймер и проливы будут заменены. Дневник и запасы не изменятся.',()=>openTimerModal(id,recipe,true));
